@@ -105,7 +105,7 @@ def update_household_profile(household_id):
         return jsonify({"error": str(e)}), 403
 
     data = request.get_json(force=True, silent=True) or {}
-    allowed_fields = {"household_head_name"}
+    allowed_fields = {"household_head_name", "lpg_connection", "ration_card_category"}
     updates = {k: v for k, v in data.items() if k in allowed_fields}
     if not updates:
         return jsonify({"error": "No updatable fields supplied"}), 400

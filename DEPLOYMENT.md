@@ -92,8 +92,8 @@ These teammates' pieces run separately and were merged beside it:
 | Household API | `app.py` | `python app.py` (port 5000). This is what `DEPLOYMENT.md` publishes. |
 | Eligibility engine | `Government-Scheme-Navigator/eligibility-engine/app.py` | `python app.py` from that folder (port 5001). `POST /match` with a household profile. The household API already calls this matcher in-process, so production does not need this second server. |
 | Voice intake | `voice/` | `pip install -r voice/requirements.txt`, set `GEMINI_API_KEY`, then `uvicorn main:app --app-dir voice --port 8002`. Do not replace `app.py` with the voice app. |
-| Telegram chatbot | `backend/member5_chatbot/` | Its own FastAPI process. Point `WEBSITE_API_BASE_URL` and `ELIGIBILITY_API_BASE_URL` at `https://<your-deployed-domain>` and set both secrets to the same value as `JANSARTHI_SERVICE_TOKEN`. Set `USE_MOCK_WEBSITE_API` and `USE_MOCK_ELIGIBILITY_API` to `false` only after that HTTPS URL exists. The bot refuses plain `http://` URLs. |
-| Website UI | `index.html`, `package.json` | `npm install` then `npm run dev` once `src/main.tsx` is in the repo. The frontend branch did not include the React source, so the Vite app cannot start yet. |
+| Telegram chatbot | `backend/member5_chatbot/` | Its own FastAPI process. Point both base URLs at the household API and set both secrets to `JANSARTHI_SERVICE_TOKEN`. `http://127.0.0.1:5000` is allowed. Any other host must be `https://`. Set both `USE_MOCK_*` flags to `false` to use the live API. |
+| Website UI | `src/` | `npm install` then `npm run dev` (port 3000). The dev server proxies `/api` to `http://127.0.0.1:5000`. |
 
 `JANSARTHI_SERVICE_TOKEN` is the Bearer token for `GET /api/users/profile` and `POST /api/eligibility/match`. Citizen login still uses the JWT from `POST /api/auth/login`. Login now also returns `success` and `user` for the chatbot, plus the existing `token`.
 

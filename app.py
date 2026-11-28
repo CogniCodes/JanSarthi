@@ -16,7 +16,7 @@ from werkzeug.exceptions import HTTPException
 
 from auth import auth_bp
 from catalogue import seed_government_schemes
-from db import DB_PATH, _connect, close_db, init_db
+from db import DB_PATH, _connect, close_db, ensure_profile_columns, init_db
 from details_api import details_bp
 from family_api import family_bp
 from households_api import households_bp, meta_bp
@@ -52,6 +52,7 @@ def create_app():
     else:
         connection = _connect()
         try:
+            ensure_profile_columns(connection)
             seed_government_schemes(connection)
         finally:
             connection.close()

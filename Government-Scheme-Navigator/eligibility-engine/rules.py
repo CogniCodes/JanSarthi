@@ -1,4 +1,5 @@
 
+import re
 from typing import Any
 
 
@@ -15,7 +16,7 @@ FIELD_PATHS = {
     "employment_status": "employment_status",
     "pregnancy_status": "pregnancy_status",
     "student_status": "student_status",
-    "disability_percentage": "disability.percentage",
+    "disability_percentage": "disability_percentage",
     "bank_account": "bank_account_available",
     "social_security_membership": "social_security_membership",
     "social_economic_category": "social_economic_category",
@@ -38,6 +39,8 @@ FIELD_PATHS = {
 
     # Location
     "state": "location.state",
+    "residence": "location.area_type",
+    "family_income": "household.annual_income",
     "district": "location.district",
     "area_type": "location.area_type",
     "farming_location": "location.farming_location",
@@ -232,6 +235,28 @@ def result(status: str, rule: dict, reason: str, field=None, source: str = "user
     }
 
 
+def _quantity(value):
+    """Turn catalogue phrases such as 8_lakh_per_year into a number."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip().casefold()
+    lakh = re.match(r"(\d+(?:\.\d+)?)_lakh", text)
+    if lakh:
+        return float(lakh.group(1)) * 100000
+    years = re.match(r"(\d+(?:\.\d+)?)_years", text)
+    if years:
+        return float(years.group(1))
+    return value
+
+
+def _as_gender(value):
+    if isinstance(value, list):
+        return [_as_gender(item) for item in value]
+    aliases = {"girl": "female", "woman": "female", "boy": "male", "man": "male"}
+    normalized = normalize(value)
+    return aliases.get(normalized, value)
+
+
 def evaluate_rule(rule: dict, profile: dict, member: dict = None) -> dict:
     """
     Evaluate one scheme rule.
@@ -243,7 +268,13 @@ def evaluate_rule(rule: dict, profile: dict, member: dict = None) -> dict:
     """
     rule_type = rule.get("type")
     operator = rule.get("operator")
-    expected = rule.get("value")
+    expected = _quantity(rule.get("value"))
+    operator = {
+        "maximum": "less_than_or_equal",
+        "minimum": "greater_than_or_equal",
+        "at_most": "less_than_or_equal",
+        "at_least": "greater_than_or_equal",
+    }.get(operator, operator)
 
     # A rule may provide its own field path. Otherwise use FIELD_PATHS.
     field_path = rule.get("field") or FIELD_PATHS.get(rule_type)
@@ -300,15 +331,29 @@ def evaluate_rule(rule: dict, profile: dict, member: dict = None) -> dict:
         "in",
         "greater_than_or_equal",
         "less_than_or_equal",
+        "required",
     }:
-        return result("UNKNOWN", rule, f"Unsupported operator: {operator}", field_path)
-
-    if not field_path:
         return result(
             "UNKNOWN",
             rule,
-            f"No profile field mapping exists for rule type '{rule_type}'.",
+            f"Catalogue note, not a household question: {rule_type}.",
+            field_path,
+            "catalogue",
         )
+
+    if not field_path or operator == "required" and not field_path:
+        return result(
+            "UNKNOWN",
+            rule,
+            f"Catalogue note, not a household question: {rule_type}.",
+            source="catalogue",
+        )
+
+    if operator == "required":
+        actual = get_rule_value(profile, member, rule_type, rule)
+        if actual is None or actual == "" or actual == []:
+            return result("UNKNOWN", rule, f"Missing applicant information: {field_path}.", field_path)
+        return result("PASS", rule, f"{field_path} was provided.", field_path)
 
     if rule_type == "household_head_age" and member is not None:
         family = family_members(profile)
@@ -358,6 +403,10 @@ def evaluate_rule(rule: dict, profile: dict, member: dict = None) -> dict:
             expected = [as_yes_no(item) or item for item in expected]
         else:
             expected = as_yes_no(expected) or expected
+
+    if rule_type == "gender":
+        actual = _as_gender(actual)
+        expected = _as_gender(expected)
 
     if operator in {"equals", "must_be"}:
         passed = values_match(actual, expected)
@@ -425,7 +474,7 @@ def evaluate_all_rules(rules: list, profile: dict, member: dict = None) -> dict:
 
     user_unknown = [
         item for item in results
-        if item["status"] == "UNKNOWN" and item.get("source") != "verification"
+        if item["status"] == "UNKNOWN" and item.get("source") not in {"verification", "catalogue"}
     ]
     failed = [item for item in results if item["status"] == "FAIL"]
 

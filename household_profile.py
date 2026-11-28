@@ -27,7 +27,8 @@ def build_engine_profile(db, household_id: int) -> dict:
     members = []
     member_rows = rows_to_list(db.execute(
         """SELECT member_id, full_name, relation_to_head, gender, date_of_birth,
-                  marital_status, caste_category, is_disabled, is_head_of_family
+                  marital_status, caste_category, is_disabled, is_head_of_family,
+                  disability_percentage, pregnancy_status
            FROM family_members WHERE household_id = ?""",
         (household_id,),
     ).fetchall())
@@ -54,6 +55,8 @@ def build_engine_profile(db, household_id: int) -> dict:
             "social_economic_category": (member["caste_category"] or "").casefold(),
             "disability": "yes" if member["is_disabled"] else "no",
             "is_head": bool(member["is_head_of_family"]) or member["relation_to_head"] == "self",
+            "pregnancy_status": member["pregnancy_status"],
+            "disability_percentage": member["disability_percentage"],
             "income": {
                 "amount": income["monthly_income"] if income else 0,
                 "period": "monthly",
@@ -136,6 +139,16 @@ def build_engine_profile(db, household_id: int) -> dict:
         for member in members:
             if member["is_head"]:
                 member["land_ownership"] = "cultivable_land"
+
+    household_row = db.execute(
+        "SELECT lpg_connection, ration_card_category FROM households WHERE household_id = ?",
+        (household_id,),
+    ).fetchone()
+    if household_row is not None:
+        if household_row["lpg_connection"]:
+            household["lpg_connection"] = household_row["lpg_connection"]
+        if household_row["ration_card_category"]:
+            household["ration_card_category"] = household_row["ration_card_category"]
 
     existing = []
     scheme_ids = {}

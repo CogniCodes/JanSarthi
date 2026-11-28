@@ -64,7 +64,8 @@ def seed_government_schemes(connection: sqlite3.Connection) -> int:
         if not code or not name:
             continue
         scheme_level, state_name = _level_and_state(scheme)
-        active = 1 if str(scheme.get("scheme_status") or "active").strip().casefold() == "active" else 0
+        status = str(scheme.get("scheme_status") or "active").strip().casefold()
+        active = 0 if status in {"inactive", "closed", "discontinued"} else 1
         connection.execute(
             """INSERT INTO government_schemes
                (scheme_name, scheme_code, scheme_level, state_name, department, category,

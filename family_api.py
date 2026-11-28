@@ -72,12 +72,14 @@ def add_member(household_id):
     cur = db.execute(
         """INSERT INTO family_members
            (household_id, full_name, relation_to_head, gender, date_of_birth,
-            marital_status, caste_category, education_level, is_disabled, is_head_of_family)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            marital_status, caste_category, education_level, is_disabled, is_head_of_family,
+            disability_percentage, pregnancy_status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (household_id, data["full_name"], data["relation_to_head"], data["gender"],
          data.get("date_of_birth"), data.get("marital_status"), data["caste_category"],
          data.get("education_level"), int(bool(data.get("is_disabled", False))),
-         int(bool(data.get("is_head_of_family", False)))),
+         int(bool(data.get("is_head_of_family", False))),
+         data.get("disability_percentage"), data.get("pregnancy_status")),
     )
     db.commit()
     member = row_to_dict(db.execute(
@@ -100,7 +102,8 @@ def update_member(household_id, member_id):
 
     data = request.get_json(force=True, silent=True) or {}
     allowed = {"full_name", "relation_to_head", "gender", "date_of_birth", "marital_status",
-               "caste_category", "education_level", "is_disabled", "is_head_of_family"}
+               "caste_category", "education_level", "is_disabled", "is_head_of_family",
+               "disability_percentage", "pregnancy_status"}
     updates = {k: v for k, v in data.items() if k in allowed}
     if not updates:
         return jsonify({"error": "No updatable fields supplied"}), 400

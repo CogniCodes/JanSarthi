@@ -41,11 +41,27 @@ def close_db(_exc=None):
         db.close()
 
 
+def ensure_profile_columns(con):
+    """Add household answers that older database files do not have yet."""
+    household_columns = {row[1] for row in con.execute("PRAGMA table_info(households)")}
+    if "lpg_connection" not in household_columns:
+        con.execute("ALTER TABLE households ADD COLUMN lpg_connection TEXT")
+    if "ration_card_category" not in household_columns:
+        con.execute("ALTER TABLE households ADD COLUMN ration_card_category TEXT")
+    member_columns = {row[1] for row in con.execute("PRAGMA table_info(family_members)")}
+    if "disability_percentage" not in member_columns:
+        con.execute("ALTER TABLE family_members ADD COLUMN disability_percentage REAL")
+    if "pregnancy_status" not in member_columns:
+        con.execute("ALTER TABLE family_members ADD COLUMN pregnancy_status TEXT")
+    con.commit()
+
+
 def init_db():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = _connect()
     con.executescript(SCHEMA_PATH.read_text())
     con.commit()
+    ensure_profile_columns(con)
     from catalogue import seed_government_schemes
     seed_government_schemes(con)
     con.close()

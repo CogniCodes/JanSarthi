@@ -130,6 +130,36 @@ def test_in_operator_accepts_any_listed_occupation():
     assert evaluate_rule(rule, profile)["status"] == "PASS"
 
 
+def test_residence_rule_reads_rural_or_urban():
+    rule = {"type": "residence", "operator": "equals", "value": "rural"}
+    profile = {"location": {"area_type": "rural"}}
+
+    assert evaluate_rule(rule, profile)["status"] == "PASS"
+
+
+def test_family_income_maximum_reads_lakh_amounts():
+    rule = {"type": "family_income", "operator": "maximum", "value": "8_lakh_per_year"}
+    profile = {"household": {"annual_income": 900000}}
+
+    assert evaluate_rule(rule, profile)["status"] == "FAIL"
+
+
+def test_unmapped_catalogue_rule_does_not_block_the_scheme():
+    outcome = evaluate_all_rules([
+        {"type": "occupation", "operator": "equals", "value": "farmer"},
+        {"type": "component", "operator": "in", "value": ["solar_pumps"]},
+    ], {"applicant": {"occupation": "farmer"}})
+
+    assert outcome["status"] == "likely_eligible"
+
+
+def test_girl_matches_female():
+    rule = {"type": "gender", "operator": "equals", "value": "girl"}
+    profile = {"applicant": {"gender": "female"}}
+
+    assert evaluate_rule(rule, profile)["status"] == "PASS"
+
+
 def test_applicant_rule_uses_occupation():
     rule = {"type": "applicant", "operator": "equals", "value": "farmer"}
     profile = {"applicant": {"occupation": "farmer"}}

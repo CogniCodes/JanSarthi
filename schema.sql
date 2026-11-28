@@ -49,6 +49,8 @@ CREATE TABLE IF NOT EXISTS households (
     current_step         TEXT NOT NULL DEFAULT 'household_profile',
     completed_steps_json TEXT NOT NULL DEFAULT '[]',  -- JSON array of step names
     total_household_income REAL NOT NULL DEFAULT 0 CHECK (total_household_income >= 0),
+    lpg_connection        TEXT,                 -- none, one, or more than one
+    ration_card_category  TEXT,                 -- APL, BPL, Antyodaya, Priority Household, or none
     submitted_at          TEXT,
     created_at             TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at             TEXT NOT NULL DEFAULT (datetime('now'))
@@ -81,6 +83,8 @@ CREATE TABLE IF NOT EXISTS family_members (
                             CHECK (caste_category IN ('General','OBC','SC','ST','Other')),
     education_level    TEXT,
     is_disabled        INTEGER NOT NULL DEFAULT 0 CHECK (is_disabled IN (0,1)),
+    disability_percentage REAL CHECK (disability_percentage IS NULL OR (disability_percentage >= 0 AND disability_percentage <= 100)),
+    pregnancy_status   TEXT,
     is_head_of_family  INTEGER NOT NULL DEFAULT 0 CHECK (is_head_of_family IN (0,1)),
     created_at         TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at         TEXT NOT NULL DEFAULT (datetime('now'))

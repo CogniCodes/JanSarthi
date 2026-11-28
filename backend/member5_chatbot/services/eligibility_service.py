@@ -1,7 +1,7 @@
 import logging
 from typing import Dict, List
 import httpx
-from config import settings
+from config import allows_remote_url, settings
 
 logger = logging.getLogger("member5.eligibility_api")
 
@@ -53,8 +53,8 @@ class EligibilityService:
         if settings.USE_MOCK_ELIGIBILITY_API:
             return _MOCK_SCHEMES
 
-        if not settings.ELIGIBILITY_API_BASE_URL.startswith("https://"):
-            raise EligibilityAPIError("Insecure ELIGIBILITY_API_BASE_URL: HTTPS required")
+        if not allows_remote_url(settings.ELIGIBILITY_API_BASE_URL):
+            raise EligibilityAPIError("ELIGIBILITY_API_BASE_URL must be HTTPS, or HTTP on localhost")
 
         headers = {"Authorization": f"Bearer {settings.ELIGIBILITY_API_TOKEN}"}
         try:

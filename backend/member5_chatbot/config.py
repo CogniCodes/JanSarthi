@@ -1,4 +1,6 @@
 ﻿from pathlib import Path
+from urllib.parse import urlparse
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -24,6 +26,15 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+
+def allows_remote_url(url: str) -> bool:
+    """HTTPS anywhere, and HTTP only for this machine."""
+    parsed = urlparse(url)
+    if parsed.scheme == "https":
+        return True
+    host = (parsed.hostname or "").lower()
+    return parsed.scheme == "http" and host in {"localhost", "127.0.0.1"}
 
 
 settings = Settings()

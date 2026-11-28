@@ -2,7 +2,7 @@ import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 import httpx
-from config import settings
+from config import allows_remote_url, settings
 
 logger = logging.getLogger("member5.website_api")
 
@@ -43,8 +43,8 @@ class WebsiteAPIService:
                 return ProfileLookupResult(status="NOT_FOUND")
             return ProfileLookupResult(status="FOUND", profile=account["profile"])
 
-        if not settings.WEBSITE_API_BASE_URL.startswith("https://"):
-            raise WebsiteAPIError("Insecure WEBSITE_API_BASE_URL: HTTPS required")
+        if not allows_remote_url(settings.WEBSITE_API_BASE_URL):
+            raise WebsiteAPIError("WEBSITE_API_BASE_URL must be HTTPS, or HTTP on localhost")
 
         headers = {"Authorization": f"Bearer {settings.WEBSITE_API_SECRET}"}
         try:
