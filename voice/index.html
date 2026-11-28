@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bharat Voice AI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #0f172a; color: #f8fafc; }
+    button { padding: 14px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    #recordBtn { background: #22c55e; color: #052e16; }
+    #recordBtn.recording { background: #ef4444; color: white; }
+    .card { background: #1e293b; padding: 16px; border-radius: 10px; margin-top: 20px; }
+    pre { background: #020617; padding: 12px; border-radius: 6px; overflow-x: auto; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <h2>Bharat Voice AI</h2>
+  <p>Speak in Hindi, Tamil, Telugu, Bengali, Marathi, or English and mention your <b>age, income, state, and occupation</b>.</p>
+
+  <button id="recordBtn">Start Recording</button>
+  <span id="status" style="margin-left: 12px; color: #94a3b8;">Ready</span>
+
+  <div id="results" style="display:none;">
+    <div class="card">
+      <h4>Transcript (<span id="lang"></span>)</h4>
+      <p id="transcript"></p>
+    </div>
+    <div class="card">
+      <h4>Extracted profile</h4>
+      <pre id="jsonOutput"></pre>
+    </div>
+    <div class="card">
+      <h4>Voice reply</h4>
+      <p id="replyText"></p>
+      <audio id="audioPlayer" controls></audio>
+    </div>
+  </div>
+
+  <script>
+    let mediaRecorder, chunks = [];
+    const btn = document.getElementById("recordBtn");
+    const status = document.getElementById("status");
+
+    btn.onclick = async () => {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        chunks = [];
+        mediaRecorder.ondataavailable = e => chunks.push(e.data);
+        mediaRecorder.onstop = async () => {
+          status.textContent = "Processing with Gemini...";
+          const blob = new Blob(chunks, { type: "audio/webm" });
+          const formData = new FormData();
+          formData.append("file", blob, "voice.webm");
+
+          const res = await fetch("/process-voice/", { method: "POST", body: formData });
+          const json = await res.json();
+
+          document.getElementById("results").style.display = "block";
+          document.getElementById("lang").textContent = json.data.language_code;
+          document.getElementById("transcript").textContent = json.data.transcript;
+          document.getElementById("jsonOutput").textContent = JSON.stringify({
+            age: json.data.age,
+            income: json.data.income,
+            state: json.data.state,
+            occupation: json.data.occupation,
+            is_complete: json.data.is_complete
+          }, null, 2);
+          document.getElementById("replyText").textContent = json.data.reply_message;
+
+          const player = document.getElementById("audioPlayer");
+          player.src = json.audio_url + "?t=" + Date.now();
+          player.play();
+          status.textContent = "Done";
+        };
+        mediaRecorder.start();
+        btn.textContent = "Stop and send";
+        btn.classList.add("recording");
+        status.textContent = "Listening...";
+      } else {
+        mediaRecorder.stop();
+        btn.textContent = "Start Recording";
+        btn.classList.remove("recording");
+      }
+    };
+  </script>
+</body>
+</html>

@@ -33,3 +33,9 @@ node_modules/
 build/
 dist/
 coverage/
+
+# Voice recordings generated at runtime
+voice/user_input.wav
+voice/reply.mp3
+user_input.wav
+reply.mp3
