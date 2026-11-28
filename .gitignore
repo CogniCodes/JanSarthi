@@ -27,3 +27,9 @@ htmlcov/
 # OS and editor files
 .DS_Store
 Thumbs.db
+
+# Frontend build output
+node_modules/
+build/
+dist/
+coverage/
