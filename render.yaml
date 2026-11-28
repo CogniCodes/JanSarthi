@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: jansarthi-backend
+    env: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: JANSARTHI_SECRET_KEY
+        generateValue: true
+      - key: JANSARTHI_DB_PATH
+        value: /data/jansarthi.db
+      - key: CORS_ORIGINS
+        value: https://your-frontend-domain.example   # replace with the real frontend origin(s), comma-separated
+      - key: FLASK_ENV
+        value: production
+    disk:
+      name: jansarthi-data
+      mountPath: /data
+      sizeGB: 1
