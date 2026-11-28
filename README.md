@@ -33,6 +33,12 @@ example requests/responses, see **API_DOCUMENTATION.md**.
 | `app.py` | Blueprint wiring, CORS, error handlers |
 | `steps.py` | The 9 questionnaire steps → table mapping (single source of truth) |
 | `Dockerfile`, `Procfile`, `render.yaml` | Deployment configs — see DEPLOYMENT.md |
+| `household_profile.py` | Builds the household JSON the rules engine scores |
+| `profile_api.py` | Service-token profile and `/api/eligibility/match` for the chatbot |
+| `data/schemes.json` | Scheme catalogue and eligibility rules |
+| `Government-Scheme-Navigator/eligibility-engine/` | Rule matcher and direct `POST /match` server |
+| `voice/` | Separate speech intake app. It does not replace `app.py`. |
+| `backend/member5_chatbot/` | Telegram bot. It calls the household API over HTTPS. |
 
 ## Why these 13 tables, and why they're separate
 

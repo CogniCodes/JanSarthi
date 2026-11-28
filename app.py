@@ -19,6 +19,7 @@ from db import DB_PATH, close_db, init_db
 from details_api import details_bp
 from family_api import family_bp
 from households_api import households_bp, meta_bp
+from profile_api import profile_bp
 from recommendations_api import recommendations_bp
 from schemes_api import schemes_bp
 from validators import ValidationError
@@ -55,6 +56,7 @@ def create_app():
     app.register_blueprint(details_bp)
     app.register_blueprint(schemes_bp)
     app.register_blueprint(recommendations_bp)
+    app.register_blueprint(profile_bp)
 
     @app.errorhandler(ValidationError)
     def handle_validation_error(err):

@@ -161,6 +161,7 @@ def match_household(schemes, profile):
             "missing_fields": _missing_fields(state_status, member_results),
             "benefits": scheme.get("benefits", []),
             "benefit_amount": benefit_amount(scheme),
+            "steps": scheme.get("steps", []),
             "documents": annotate_documents(
                 scheme.get("documents", []),
                 prepared.get("documents") if "documents" in profile else None,

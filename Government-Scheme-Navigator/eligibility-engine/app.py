@@ -7,7 +7,11 @@ from matcher import load_schemes, match_household
 
 
 app = Flask(__name__)
-SCHEMES_FILE = Path(__file__).resolve().parent.parent / "data" / "schemes.json"
+_ENGINE_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _ENGINE_DIR.parents[1]
+_CATALOGUE = _REPO_ROOT / "data" / "schemes.json"
+_SAMPLE = _ENGINE_DIR.parent / "data" / "schemes.json"
+SCHEMES_FILE = _CATALOGUE if _CATALOGUE.exists() else _SAMPLE
 
 
 @app.after_request
@@ -86,5 +90,5 @@ def match():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "5000"))
+    port = int(os.environ.get("PORT", "5001"))
     app.run(host="127.0.0.1", port=port)

@@ -7,6 +7,8 @@ services:
     envVars:
       - key: JANSARTHI_SECRET_KEY
         generateValue: true
+      - key: JANSARTHI_SERVICE_TOKEN
+        generateValue: true
       - key: JANSARTHI_DB_PATH
         value: /data/jansarthi.db
       - key: CORS_ORIGINS

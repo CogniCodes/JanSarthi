@@ -5,91 +5,19 @@ recommendation_engine.generate(), and persists whatever comes back into
 `recommendations`. The model process (if external) never sees a DB
 connection or household_id-to-table mapping — just the JSON payload.
 """
-import datetime
-
-from flask import Blueprint, g, jsonify, request
+from flask import Blueprint, jsonify, request
 
 from auth import assert_owns_household, token_required
 from db import get_db, row_to_dict, rows_to_list, transaction
+from household_profile import build_engine_profile
 import recommendation_engine
 
 recommendations_bp = Blueprint("recommendations", __name__, url_prefix="/api/households/<int:household_id>")
 
 
-def _age_from_dob(dob: str | None) -> int | None:
-    if not dob:
-        return None
-    try:
-        birth = datetime.date.fromisoformat(dob)
-    except ValueError:
-        return None
-    today = datetime.date.today()
-    return today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
-
-
 def build_recommendation_input(db, household_id: int) -> dict:
-    """Assemble the minimal, de-identified-where-possible JSON the model needs.
-    No phone numbers, passwords, or document numbers — document availability
-    is already Yes/No only at the source."""
-    household = row_to_dict(db.execute(
-        "SELECT household_id, total_household_income, questionnaire_status FROM households WHERE household_id = ?",
-        (household_id,),
-    ).fetchone())
-
-    members_rows = rows_to_list(db.execute(
-        "SELECT member_id, gender, date_of_birth, caste_category, is_disabled FROM family_members WHERE household_id = ?",
-        (household_id,),
-    ).fetchall())
-    members = []
-    for m in members_rows:
-        access = row_to_dict(db.execute(
-            "SELECT has_bank_account FROM member_financial_access WHERE member_id = ?",
-            (m["member_id"],),
-        ).fetchone())
-        members.append({
-            "member_id": m["member_id"],
-            "gender": m["gender"],
-            "age": _age_from_dob(m["date_of_birth"]),
-            "caste_category": m["caste_category"],
-            "is_disabled": bool(m["is_disabled"]),
-            "has_bank_account": (access or {}).get("has_bank_account", "No"),
-        })
-
-    documents = rows_to_list(db.execute(
-        "SELECT document_type, member_id, is_available FROM government_documents WHERE household_id = ?",
-        (household_id,),
-    ).fetchall())
-
-    assets = rows_to_list(db.execute(
-        "SELECT asset_type, ownership_status, estimated_value FROM household_assets WHERE household_id = ?",
-        (household_id,),
-    ).fetchall())
-
-    loans = rows_to_list(db.execute(
-        "SELECT loan_type, outstanding_amount, repayment_status FROM loans WHERE household_id = ?",
-        (household_id,),
-    ).fetchall())
-
-    existing_schemes = rows_to_list(db.execute(
-        """SELECT hs.scheme_id, hs.enrollment_status FROM household_schemes hs
-           WHERE hs.household_id = ?""",
-        (household_id,),
-    ).fetchall())
-
-    candidate_schemes = rows_to_list(db.execute(
-        "SELECT scheme_id, scheme_name, category, scheme_level FROM government_schemes WHERE is_active = 1"
-    ).fetchall())
-
-    return {
-        "household_id": household["household_id"],
-        "total_household_income": household["total_household_income"],
-        "members": members,
-        "documents_available": documents,
-        "assets": assets,
-        "loans": loans,
-        "existing_schemes": existing_schemes,
-        "candidate_schemes": candidate_schemes,
-    }
+    """Household JSON for the rules engine. Document values stay Yes/No."""
+    return build_engine_profile(db, household_id)
 
 
 @recommendations_bp.post("/recommendations/generate")
@@ -118,7 +46,7 @@ def generate_recommendations(household_id):
                 """INSERT INTO recommendations
                    (household_id, scheme_id, member_id, confidence_score, rationale, model_version)
                    VALUES (?, ?, ?, ?, ?, ?)""",
-                (household_id, s["scheme_id"], s.get("member_id"), s["confidence_score"],
+                (household_id, s.get("scheme_id"), s.get("member_id"), s["confidence_score"],
                  s["rationale"], recommendation_engine.MODEL_VERSION),
             )
 

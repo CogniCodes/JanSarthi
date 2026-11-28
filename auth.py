@@ -14,6 +14,7 @@ from flask import Blueprint, current_app, g, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import get_db, row_to_dict, transaction
+from household_profile import public_user_profile
 from validators import ValidationError, require_fields
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
@@ -161,6 +162,8 @@ def login():
         "token": token,
         "user_id": user["user_id"],
         "role": user["role"],
+        "success": True,
+        "user": public_user_profile(db, user["user_id"]),
     }), 200
 
 
