@@ -130,6 +130,13 @@ def test_in_operator_accepts_any_listed_occupation():
     assert evaluate_rule(rule, profile)["status"] == "PASS"
 
 
+def test_applicant_rule_uses_occupation():
+    rule = {"type": "applicant", "operator": "equals", "value": "farmer"}
+    profile = {"applicant": {"occupation": "farmer"}}
+
+    assert evaluate_rule(rule, profile)["status"] == "PASS"
+
+
 def test_unknown_ration_card_category_needs_a_recognized_value():
     rule = {
         "type": "ration_card_category",

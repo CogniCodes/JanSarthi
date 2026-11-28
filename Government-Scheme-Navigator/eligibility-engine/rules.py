@@ -11,6 +11,7 @@ FIELD_PATHS = {
     "max_age": "age",
     "gender": "gender",
     "occupation": "occupation",
+    "applicant": "occupation",
     "employment_status": "employment_status",
     "pregnancy_status": "pregnancy_status",
     "student_status": "student_status",

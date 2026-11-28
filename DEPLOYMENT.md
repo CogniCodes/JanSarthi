@@ -97,7 +97,7 @@ These teammates' pieces run separately and were merged beside it:
 
 `JANSARTHI_SERVICE_TOKEN` is the Bearer token for `GET /api/users/profile` and `POST /api/eligibility/match`. Citizen login still uses the JWT from `POST /api/auth/login`. Login now also returns `success` and `user` for the chatbot, plus the existing `token`.
 
-Scheme rules are read from `data/schemes.json`. Saved recommendations link to a row in `government_schemes` only when `scheme_code` (or the scheme name) matches. The household database does not yet import that catalogue, so `scheme_id` can be null until those rows exist. The scheme text is still stored in `rationale`.
+Scheme rules are read from `data/schemes.json`. On startup the API copies each scheme's code, name, category, and links into `government_schemes`, so a saved recommendation gets a real `scheme_id`. The matcher still scores the JSON rules; it does not read that table.
 
 ## After deploying: connect the frontend
 

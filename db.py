@@ -46,6 +46,8 @@ def init_db():
     con = _connect()
     con.executescript(SCHEMA_PATH.read_text())
     con.commit()
+    from catalogue import seed_government_schemes
+    seed_government_schemes(con)
     con.close()
 
 

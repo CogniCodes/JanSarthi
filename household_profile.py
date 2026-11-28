@@ -140,7 +140,7 @@ def build_engine_profile(db, household_id: int) -> dict:
     existing = []
     scheme_ids = {}
     for scheme in rows_to_list(db.execute(
-        "SELECT scheme_id, scheme_code, scheme_name FROM government_schemes WHERE is_active = 1"
+        "SELECT scheme_id, scheme_code, scheme_name FROM government_schemes"
     ).fetchall()):
         if scheme["scheme_code"]:
             scheme_ids[scheme["scheme_code"]] = scheme["scheme_id"]

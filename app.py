@@ -15,7 +15,8 @@ from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
 from auth import auth_bp
-from db import DB_PATH, close_db, init_db
+from catalogue import seed_government_schemes
+from db import DB_PATH, _connect, close_db, init_db
 from details_api import details_bp
 from family_api import family_bp
 from households_api import households_bp, meta_bp
@@ -35,7 +36,9 @@ def create_app():
 
     # CORS: restrict to the frontend origin(s) via env var, comma-separated.
     # Example: CORS_ORIGINS="https://jansarthi.vercel.app,http://localhost:5173"
-    cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+    cors_origins = [o.strip() for o in os.environ.get(
+        "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
+    ).split(",") if o.strip()]
     CORS(
         app,
         resources={r"/api/*": {"origins": cors_origins}},
@@ -46,6 +49,12 @@ def create_app():
 
     if not DB_PATH.exists():
         init_db()
+    else:
+        connection = _connect()
+        try:
+            seed_government_schemes(connection)
+        finally:
+            connection.close()
 
     app.teardown_appcontext(close_db)
 
