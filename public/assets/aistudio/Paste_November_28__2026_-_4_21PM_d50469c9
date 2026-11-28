@@ -1,0 +1,1228 @@
+# JANSARTHI — COMPLETE MASTER PROMPT
+## Frontend Design & Development Specification
+
+Act as a world-class UI/UX designer, product architect and senior frontend engineer.
+
+Design and develop **JanSarthi**, a modern Indian government welfare scheme discovery and personalized recommendation platform.
+
+JanSarthi helps Indian citizens discover government schemes, understand their benefits, explore application requirements and identify potentially relevant welfare programmes based on their household circumstances.
+
+The platform should deliver an accessible, trustworthy and easy-to-use experience for citizens across India.
+
+---
+
+# 1. PROJECT SCOPE — STRICTLY FRONTEND
+
+This project is exclusively for frontend development.
+
+The backend and AI/model will be developed separately.
+
+The backend/model will supply:
+- Government scheme information.
+- Scheme categories.
+- Central and State scheme information.
+- Scheme updates.
+- Government departments.
+- Languages and translations.
+- State and district information.
+- Scheme eligibility information.
+- Personalized recommendations.
+- User authentication services.
+- Household information storage and processing.
+
+Frontend responsibilities:
+- Design and develop all website pages.
+- Implement navigation and routing.
+- Build all forms and interactions.
+- Implement frontend validation.
+- Display backend-provided information.
+- Build clean integration interfaces for the future backend.
+- Handle loading, error, empty and success states.
+- Ensure responsive behaviour.
+
+Do not develop:
+- Backend servers.
+- Databases.
+- AI models.
+- Recommendation algorithms.
+- Authentication servers.
+- Unrequested features.
+
+Use mock data only for development previews. Keep mock data separate from production integration logic.
+
+# 2. BRAND IDENTITY AND VISUAL DESIGN
+
+**Brand name: JanSarthi**
+
+**Tagline: जन योजनाओं तक आपका साथी**
+
+Use the supplied JanSarthi homepage and household information screenshots as the primary visual references.
+
+Do not reuse the previous JanKalyanGuide dark theme.
+
+### Visual direction
+
+Create a bright, welcoming, professional Indian civic technology platform.
+
+Use:
+- White and warm cream backgrounds.
+- Deep indigo/navy as the primary brand colour.
+- Saffron orange for primary actions.
+- Indian green as a secondary accent.
+- Soft pastel category backgrounds.
+- Rounded cards and subtle shadows.
+- Modern typography.
+- Clean icons.
+- Generous spacing.
+- Subtle Indian tricolour-inspired decorative elements.
+
+Suggested colour palette:
+
+| Colour | Hex |
+|---|---|
+| Primary Indigo | #22256F |
+| Secondary Navy | #171B54 |
+| Saffron | #F28C28 |
+| Green | #16834B |
+| Background | #FFFCF7 |
+| White | #FFFFFF |
+| Main Text | #252A42 |
+| Secondary Text | #68718A |
+| Border | #E5E7EF |
+
+Use Inter or Manrope typography.
+
+Use Indian architectural illustrations sparingly, such as India Gate, Parliament and subtle tricolour waves.
+
+Maintain the same visual identity across every page.
+
+**Important:** Clearly identify JanSarthi as an independent citizen information platform, not an official Government of India website. Do not create an impression of government ownership or endorsement.
+
+# 3. MAIN NAVIGATION
+
+Create a consistent navigation header with:
+
+- JanSarthi logo and Hindi tagline.
+- Home.
+- All Schemes.
+- Central.
+- States.
+- About.
+- Language selector.
+- Login button.
+
+After login, replace the Login button with a profile avatar and dropdown.
+
+Profile dropdown:
+- My Profile.
+- Household Information.
+- Recommended Schemes.
+- Logout.
+
+Keep the header consistent across all pages.
+
+The footer should contain:
+- Brand identity and description.
+- Explore links.
+- States.
+- About and Help.
+- Legal information.
+- Privacy policy.
+- Terms of use.
+- Disclaimer.
+- Data sources.
+- Accessibility.
+
+---
+
+# 4. HOMEPAGE — `/`
+
+Follow the supplied JanSarthi homepage design.
+
+The homepage should display all the major features in one cohesive, well-organized layout.
+
+### Section A — Information strip
+
+Display a clear disclaimer:
+
+"JanSarthi is an independent citizen information platform and is not an official website of the Government of India."
+
+Include:
+- Helpline information, if provided.
+- Accessibility.
+- Sitemap.
+
+### Section B — Navigation
+
+Display the JanSarthi logo, navigation links, language selector and Login button.
+
+### Section C — Hero
+
+Main heading:
+
+**"Government schemes, made simple for every citizen."**
+
+Supporting description:
+
+"Explore, understand and apply for Central and State government welfare schemes — all in one place, in your language."
+
+Include:
+- Large scheme search bar.
+- Search button.
+- Search suggestions when appropriate.
+- Popular search chips.
+
+Popular searches:
+- Farmer.
+- Scholarship.
+- Women.
+- Housing.
+- Loan.
+- Skill Training.
+
+Use a relevant Indian government-building illustration in the hero area.
+
+### Section D — Latest Updates
+
+Display recently added or updated government schemes.
+
+Each item should include:
+- Scheme name.
+- State, where applicable.
+- Last updated date.
+- Navigation to scheme details.
+
+All information must come from the backend.
+
+### Section E — Platform Statistics
+
+Display:
+- Total indexed schemes.
+- Total States and Union Territories.
+- Supported languages.
+
+Use dynamic backend-provided values.
+
+### Section F — Data Sources
+
+Display relevant information sources supplied by the project/backend.
+
+Use clean icons and restrained styling.
+
+### Section G — Browse by Category
+
+Display category cards using backend-provided information.
+
+Examples of categories:
+- Agriculture.
+- Education.
+- Health.
+- Employment.
+- Women & Child.
+- Housing.
+- Social Security.
+- Finance.
+- Skill Development.
+- Infrastructure.
+
+Each card should display a category name, icon and scheme count.
+
+### Section H — Featured Schemes
+
+Display selected scheme cards.
+
+Each card should contain:
+- Scheme name.
+- Ministry or department.
+- Short description.
+- Benefit information, if available.
+- Central/State badge.
+- View Details button.
+- Apply button, where an official application link exists.
+
+### Section I — Browse by State / UT
+
+Display an attractive state exploration section with a relevant India illustration.
+
+Provide an Explore States button.
+
+### Section J — Personalized Recommendations
+
+Heading:
+
+**"Get Personalised Scheme Recommendations"**
+
+Description:
+
+"Create an account, share your household details, and discover schemes that may be relevant to your profile, occupation and needs."
+
+Buttons:
+- Login / Create Account.
+- How It Works.
+
+### Section K — Mission
+
+Heading:
+
+**"One Nation. One Platform. Your Scheme Partner."**
+
+Explain the mission of JanSarthi.
+
+Display four principles:
+- Unified.
+- Multilingual.
+- Verified Sources.
+- Free & Open.
+
+### Section L — Footer
+
+Include brand identity, relevant navigation links, help resources, legal information and the independent-platform disclaimer.
+
+Do not add unrelated promotional sections or unnecessary homepage features.
+
+---
+
+# 5. GOVERNMENT SCHEME DIRECTORY
+
+Create these pages:
+
+### A. All Schemes — `/schemes`
+
+Include:
+- Scheme search.
+- Central/State filter.
+- Category filter.
+- State filter.
+- Beneficiary filter, where supported.
+- Sorting.
+- Scheme results.
+- Pagination or Load More.
+
+Use reusable scheme cards.
+
+### B. Central Schemes — `/central`
+
+Display Central Government schemes.
+
+Include search, category filters and scheme listings.
+
+### C. States — `/states`
+
+Display all 28 States and 8 Union Territories in a searchable grid.
+
+Each card should display:
+- State/UT name.
+- Abbreviation.
+- Available languages.
+- Scheme count.
+
+### D. Individual State — `/states/:state`
+
+Display:
+- State name.
+- Short introduction.
+- State scheme count.
+- Scheme search.
+- Category filters.
+- Scheme cards.
+
+### E. Category Pages — `/categories/:category`
+
+Display schemes associated with the selected category.
+
+### F. Scheme Details — `/schemes/:id`
+
+Display:
+- Scheme name.
+- Ministry/department.
+- Scheme type.
+- Category.
+- Description.
+- Benefits.
+- Eligibility criteria.
+- Required documents, when supplied.
+- How to apply.
+- Official application link.
+- Frequently asked questions, when supplied.
+
+Include View Details and Visit Official Portal actions as appropriate.
+
+Never fabricate government scheme information or eligibility conditions.
+
+---
+
+# 6. EMAIL AND PASSWORD AUTHENTICATION
+
+Authentication must use **EMAIL AND PASSWORD ONLY**.
+
+Do not implement:
+- Mobile number authentication.
+- Phone OTP.
+- SMS verification.
+- Google login.
+- Social login.
+
+### Login — `/login`
+
+Fields:
+- Email address.
+- Password.
+- Show/hide password.
+- Remember me.
+
+Actions:
+- Login.
+- Forgot Password.
+- Create Account.
+
+### Registration — `/register`
+
+Fields:
+- Full name.
+- Email address.
+- Password.
+- Confirm password.
+
+Password requirements:
+- Minimum 8 characters.
+- At least one uppercase letter.
+- At least one lowercase letter.
+- At least one number.
+- At least one special character.
+
+Include:
+- Password strength indicator.
+- Password visibility toggle.
+- Inline validation.
+- Clear error messages.
+
+### Forgot Password — `/forgot-password`
+
+Allow the user to enter their registered email address and request a password-reset link.
+
+Password recovery must use an email reset link, not OTP.
+
+The backend will provide actual authentication services. Build the complete frontend experience and integration interfaces.
+
+# 7. HOUSEHOLD INFORMATION COLLECTION
+
+Route: `/profile/setup`
+
+This is a core feature of JanSarthi.
+
+After successful registration or login, users who have not completed their household profile should be redirected to this page.
+
+## Overall page design
+
+Use the supplied household information collection screenshot as the primary design reference.
+
+Heading:
+
+**"Let's understand your household."**
+
+Description:
+
+"Tell us a little about your family, living conditions and current situation so we can suggest government schemes that may be relevant for you."
+
+### Layout
+
+**Desktop:**
+- Left-side vertical progress tracker.
+- Main form card on the right.
+- Clear step title and description.
+- Spacious input fields.
+- Consistent card styling.
+
+**Mobile:**
+- Stacked progress tracker.
+- Full-width form.
+- Single-column inputs.
+- Mobile-friendly controls.
+
+### Questionnaire structure
+
+Create exactly 9 steps:
+
+1. Family Details.
+2. Occupation & Income.
+3. Household Conditions.
+4. Location Details.
+5. Government Documents.
+6. Existing Government Benefits.
+7. Loans & Financial Status.
+8. Assets & Vehicles.
+9. Review & Submit.
+
+Every step must have:
+- Progress indication.
+- Back button.
+- Continue button.
+- Save and Continue Later.
+- Field validation.
+- Clear error messages.
+
+Do not display all questions on one large page.
+
+---
+
+# 8. STEP-BY-STEP HOUSEHOLD INFORMATION
+
+## STEP 1 — FAMILY DETAILS
+
+Collect information about every household member.
+
+### Required information
+
+- Number of family members.
+- Name or relationship of each member.
+- Age of each member.
+- Gender, where relevant.
+- Marital status, where relevant.
+- Caste / Social Category.
+- Disability status, where relevant.
+- Disability percentage, if applicable.
+- Student status, where applicable.
+- Pregnancy status, if applicable.
+
+### Caste / Social Category
+
+Add a caste/category field for each relevant family member.
+
+Suggested options:
+- General.
+- SC.
+- ST.
+- OBC.
+- Other.
+- Prefer not to disclose.
+
+Make this field optional.
+
+Explain briefly that this information may help identify schemes with specific category-related eligibility conditions.
+
+Never infer a person's caste or category.
+
+### Student Status
+
+Allow the user to indicate whether each relevant member is currently a student.
+
+### Pregnancy Status
+
+Provide an optional, confidential field for the relevant household member.
+
+Options:
+- Yes.
+- No.
+- Prefer not to disclose.
+
+Do not ask every family member this question indiscriminately.
+
+### Disability Information
+
+Collect:
+- Disability status.
+- Disability percentage, if applicable.
+
+Only request a percentage when relevant.
+
+### Household Head
+
+Allow the user to identify the household head from the added family members.
+
+The household head's age should be obtained from that member's age field rather than duplicating the information.
+
+### Interface design
+
+Ask:
+
+"How many members are there in your household?"
+
+Provide a numeric selector with minus and plus controls.
+
+Create a dynamic family-member table/card system.
+
+Suggested table columns:
+- Member number.
+- Name / Relationship.
+- Age.
+- Gender.
+- Marital Status.
+- Caste / Social Category.
+- Disability Status.
+
+Additional member-specific fields can expand when selected or when relevant.
+
+Include:
+- Add Another Member.
+- Edit Member.
+- Remove Member.
+
+The interface should be easy to use even for households with many members.
+
+---
+
+## STEP 2 — OCCUPATION & INCOME
+
+Collect information for each family member.
+
+Fields:
+- Occupation.
+- Employment status.
+- Monthly or annual income.
+- Source of income.
+
+### Occupation options
+
+- Government employee.
+- Private employee.
+- Farmer.
+- Self-employed.
+- Business owner.
+- Daily wage worker.
+- Labourer.
+- Homemaker.
+- Student.
+- Unemployed.
+- Retired.
+- Other.
+
+### Employment status
+
+- Employed.
+- Self-employed.
+- Unemployed.
+- Student.
+- Homemaker.
+- Retired.
+
+### Income source
+
+- Salary.
+- Farming.
+- Business.
+- Labour.
+- Pension.
+- Other.
+
+### Income input
+
+Allow users to choose between:
+- Monthly income.
+- Annual income.
+
+Use INR formatting.
+
+Automatically calculate:
+
+**Total Annual Household Income = Sum of Annualized Income of All Family Members**
+
+Show the calculated annual household income prominently.
+
+Do not force income entry when the amount is unknown or not applicable.
+
+---
+
+## STEP 3 — HOUSEHOLD CONDITIONS
+
+Collect the following information:
+
+### Basic needs
+
+Question:
+
+"Is your family able to meet its basic needs?"
+
+Options:
+- Able to meet all basic needs.
+- Able to meet essential needs with difficulty.
+- Struggles to meet basic needs.
+
+### Type of house
+
+- Pucca.
+- Semi-pucca.
+- Kutcha.
+
+### House ownership
+
+- Own house.
+- Rented house.
+
+### Number of rooms
+
+Numeric input.
+
+### Electricity availability
+
+- Yes.
+- No.
+
+### Water availability
+
+- Yes.
+- No.
+
+### Ration card category
+
+Ask whether the household has a ration card.
+
+When applicable, display relevant categories supplied by the backend.
+
+Allow:
+- No ration card.
+- Not sure.
+- Available category selections.
+
+Do not assume a single set of ration card categories applies uniformly across India.
+
+---
+
+## STEP 4 — LOCATION DETAILS
+
+Collect separate permanent, current and working locations.
+
+### Permanent Residence
+
+- Village/Town/City.
+- District.
+- State.
+- Rural/Urban classification.
+
+### Current Residence
+
+- Village/Town/City.
+- District.
+- State.
+- Rural/Urban classification.
+
+### Workplace Location
+
+- Village/Town/City.
+- District.
+- State.
+- Rural/Urban classification, where applicable.
+
+Support cases where permanent and current addresses differ.
+
+Allow different workplaces for earning family members when necessary.
+
+Use dependent state/district selectors when backend data is available.
+
+Do not demand GPS coordinates or detailed street addresses.
+
+---
+
+## STEP 5 — GOVERNMENT DOCUMENT AVAILABILITY
+
+**CRITICAL REQUIREMENT: THIS SECTION MUST COLLECT AVAILABILITY ONLY.**
+
+The purpose is to determine whether the household possesses particular government documents.
+
+For every document, show ONLY two selectable options:
+
+**YES / NO**
+
+Documents to include:
+
+1. Aadhaar Card.
+2. Caste Certificate.
+3. Income Certificate.
+4. Domicile Certificate.
+5. Ration Card.
+6. Disability Certificate, if applicable.
+7. Land Ownership Documents.
+
+### Strict restrictions
+
+- Do not implement document upload.
+- Do not request photographs.
+- Do not request PDF files.
+- Do not implement document scanning.
+- Do not ask for Aadhaar numbers.
+- Do not ask for certificate numbers.
+- Do not request document identification details.
+- Do not create upload buttons or attachments.
+- Do not add document verification workflows.
+
+Use simple Yes/No radio buttons, segmented controls or selection cards.
+
+Example:
+
+Aadhaar Card
+
+[ YES ] [ NO ]
+
+Caste Certificate
+
+[ YES ] [ NO ]
+
+Income Certificate
+
+[ YES ] [ NO ]
+
+Repeat the same layout for all applicable documents.
+
+The user must be able to edit these selections before submitting the household profile.
+
+**Only the availability status is collected and submitted to the backend.**
+
+---
+
+## STEP 6 — EXISTING GOVERNMENT BENEFITS
+
+Collect the following:
+
+- Government schemes already applied for.
+- Schemes currently receiving benefits from.
+- Applications pending.
+- Applications rejected.
+- Previous government assistance.
+- Previous benefits received.
+
+Use a searchable multi-select scheme selector populated by backend scheme data.
+
+For each selected scheme, allow the user to specify:
+
+- Family member who applied or receives the benefit.
+- Application status.
+- Whether benefits are currently being received.
+- Whether benefits were received previously.
+
+Clearly distinguish:
+- Applied.
+- Approved.
+- Pending.
+- Rejected.
+- Currently receiving benefits.
+- Previously received benefits.
+
+Include a None of the Above option.
+
+Avoid duplicating the same scheme across different records unnecessarily.
+
+---
+
+## STEP 7 — LOANS & FINANCIAL STATUS
+
+Ask:
+
+"Does any family member currently have an active loan?"
+
+Provide Yes/No selection.
+
+When Yes is selected, display additional loan details.
+
+Collect:
+- Family member with the loan.
+- Loan type.
+- Outstanding amount (optional).
+- Bank or financial institution (optional).
+
+### Loan types
+
+- Education.
+- Agriculture.
+- Housing.
+- Personal.
+- Vehicle.
+- Business.
+- Other.
+
+Allow users to add multiple loans.
+
+### Bank Account Availability
+
+Additionally collect:
+
+"Does the family member have a bank account available for receiving government benefits?"
+
+Options:
+- Yes.
+- No.
+
+This should be an availability question only.
+
+Do not request bank account numbers, IFSC codes, PINs, passwords or banking credentials.
+
+---
+
+## STEP 8 — ASSETS & VEHICLES
+
+Collect information about significant household assets.
+
+Display attractive selectable cards for:
+
+- Bicycle.
+- Two-wheeler.
+- Four-wheeler.
+- Tractor.
+- Agricultural land.
+- Other significant assets.
+
+Allow multiple selections.
+
+### Vehicle information
+
+Where applicable, collect:
+- Vehicle type.
+- Number of vehicles.
+- Owning family member, if relevant.
+
+Do not collect vehicle registration numbers.
+
+### Agricultural Land
+
+Include:
+- Whether the household owns agricultural land.
+- Landholding area in acres.
+- Ownership details, where relevant.
+
+Make land information optional when the household does not own agricultural land.
+
+### Other Assets
+
+Provide a simple optional field to describe other significant household assets.
+
+Include a clear None of the Above selection where applicable.
+
+---
+
+## STEP 9 — REVIEW & SUBMIT
+
+Create a comprehensive review page.
+
+Display all information in eight organized sections:
+
+1. Family Details.
+2. Occupation & Income.
+3. Household Conditions.
+4. Location Details.
+5. Government Documents.
+6. Existing Government Benefits.
+7. Loans & Financial Status.
+8. Assets & Vehicles.
+
+Include:
+- Total family members.
+- Household head.
+- Total annual household income.
+- Family occupation summary.
+- Household condition summary.
+- Permanent/current/workplace locations.
+- Government document Yes/No availability.
+- Applied and received schemes.
+- Loans.
+- Assets and vehicles.
+
+Provide an Edit button for every section.
+
+Include a clearly written consent checkbox explaining how household information will be processed to identify potentially relevant government schemes.
+
+Submission button:
+
+**Submit Household Information**
+
+After successful submission, show a confirmation screen:
+
+"Your household information has been submitted successfully."
+
+Provide a button:
+
+**Explore Recommended Schemes**
+
+---
+
+# 9. PERSONALIZED SCHEME RECOMMENDATIONS
+
+Route: `/recommendations`
+
+Display recommendation results supplied by the backend model.
+
+Use a clean, personalized dashboard.
+
+Sections should be generated based on the actual recommendations received.
+
+Potential recommendation groupings include:
+- Schemes relevant to your household.
+- Agriculture-related schemes.
+- Education and scholarship schemes.
+- Healthcare and maternal welfare schemes.
+- Housing and welfare assistance.
+- Financial assistance.
+- Schemes based on residential location.
+
+Each recommendation card should display:
+- Scheme name.
+- Short description.
+- Benefit information.
+- Relevant family member, when supplied.
+- Why the scheme was recommended.
+- Eligibility information, when supplied.
+- View Details.
+- Official Application Portal.
+
+Clearly distinguish potentially relevant schemes from officially verified eligibility.
+
+Do not invent recommendation scores or eligibility decisions.
+
+---
+
+# 10. USER PROFILE
+
+Route: `/profile`
+
+Create an organized profile dashboard.
+
+Allow authenticated users to:
+- View personal information.
+- View household information.
+- View family members.
+- Edit household details.
+- Update occupation and income.
+- Update household conditions.
+- Update locations.
+- Update government document availability.
+- Update existing benefits.
+- Update loans and financial information.
+- Update assets and vehicles.
+
+Include logout and appropriate account controls.
+
+Allow users to request deletion of their profile and household information through the relevant backend integration.
+
+---
+
+# 11. REUSABLE COMPONENT ARCHITECTURE
+
+Create reusable components to maintain consistency.
+
+### Common components
+- Header.
+- Footer.
+- Navigation.
+- SearchBar.
+- SchemeCard.
+- CategoryCard.
+- StateCard.
+- UpdateCard.
+- StatisticsCard.
+- RecommendationCard.
+- Breadcrumbs.
+- LanguageSelector.
+
+### Authentication
+- LoginForm.
+- RegistrationForm.
+- PasswordInput.
+- ForgotPasswordForm.
+- ProfileDropdown.
+
+### Household forms
+- HouseholdProgressTracker.
+- MultiStepForm.
+- FamilyMemberCard.
+- FamilyMemberTable.
+- IncomeInput.
+- IncomeSummary.
+- HouseholdConditionSelector.
+- LocationSelector.
+- DocumentAvailabilitySelector.
+- SchemeMultiSelect.
+- LoanForm.
+- BankAvailabilitySelector.
+- AssetSelector.
+- ReviewSummary.
+- ConsentCheckbox.
+
+### UI states
+- LoadingSkeleton.
+- EmptyState.
+- ErrorState.
+- SuccessState.
+- ConfirmationDialog.
+
+Keep components modular and reusable.
+
+---
+
+# 12. BACKEND INTEGRATION ARCHITECTURE
+
+The frontend must be ready to consume backend/model-provided data.
+
+Create clean, separate data services and interfaces.
+
+Required data structures:
+
+- Scheme.
+- Category.
+- State.
+- User.
+- FamilyMember.
+- HouseholdProfile.
+- Occupation.
+- Income.
+- HouseholdConditions.
+- Location.
+- GovernmentDocumentAvailability.
+- AppliedScheme.
+- Loan.
+- BankAccountAvailability.
+- Asset.
+- Recommendation.
+
+Provide frontend integration interfaces for:
+
+- User registration.
+- User login.
+- Password reset.
+- Household profile retrieval.
+- Household profile submission.
+- Household profile update.
+- Scheme information retrieval.
+- Search and filtering.
+- Recommendation retrieval.
+
+All dynamic content must be rendered from backend data.
+
+Do not hard-code:
+- Scheme counts.
+- Scheme descriptions.
+- Government statistics.
+- Ministries.
+- Latest update dates.
+- Recommendation results.
+- Translations.
+
+Use separate mock data only for development.
+
+Handle:
+- Loading.
+- Empty results.
+- Network errors.
+- Validation failures.
+- Missing optional fields.
+- Submission failures.
+- Successful responses.
+
+Do not claim that backend actions succeeded before receiving a successful response.
+
+---
+
+# 13. PRIVACY AND ACCESSIBILITY
+
+Household details include personal, financial and potentially sensitive information.
+
+Implement:
+- Clear explanations for data collection.
+- Optional fields wherever appropriate.
+- Informed consent before household information submission.
+- Accessible form labels.
+- Visible validation messages.
+- Secure handling of authenticated form data.
+- No exposure of personal information through public pages or URLs.
+- Profile editing and deletion controls.
+
+Caste, disability and pregnancy information must be handled carefully, collected only where relevant, and never inferred.
+
+Do not make optional sensitive fields compulsory.
+
+Never collect unnecessary identification numbers, bank credentials or document copies.
+
+Support keyboard navigation, screen readers, visible focus states and sufficient contrast.
+
+---
+
+# 14. RESPONSIVE DESIGN
+
+Optimize the entire platform for desktop, laptop, tablet and mobile.
+
+### Desktop
+- Maximum content width around 1240px.
+- Multi-column homepage sections.
+- Three-column scheme cards where appropriate.
+- Left progress tracker and right-side form layout.
+
+### Tablet
+- Two-column layouts.
+- Adapted navigation.
+- Collapsible filters.
+- Flexible form widths.
+
+### Mobile
+- Single-column cards.
+- Mobile navigation drawer.
+- Full-width inputs and buttons.
+- Stacked progress indicator.
+- Responsive tables converted into member cards where necessary.
+- No horizontal overflow.
+
+---
+
+# 15. FINAL DEVELOPMENT RULES
+
+The final project must be an actual interactive website, not a collection of static screenshots.
+
+Follow these principles:
+
+1. Preserve the approved JanSarthi visual identity.
+2. Build all specified pages.
+3. Implement all specified questionnaire fields.
+4. Use exactly nine household form steps.
+5. Keep government document collection strictly Yes/No.
+6. Never implement document uploads or document-number inputs.
+7. Include caste/social category in Family Details.
+8. Keep household information consistent across all steps.
+9. Automatically calculate annual household income.
+10. Implement conditional fields where applicable.
+11. Use backend-provided scheme and recommendation data.
+12. Build reusable components.
+13. Ensure responsive behaviour.
+14. Keep mock data separate from backend integration.
+15. Do not introduce unrequested questionnaire fields or unrelated functionality.
+
+## FINAL EXPECTED DELIVERABLE
+
+A complete JanSarthi frontend consisting of:
+
+**Public platform**
+- Homepage.
+- All Schemes.
+- Central Schemes.
+- States and Union Territories.
+- Individual State pages.
+- Category pages.
+- Scheme Details.
+- About.
+
+**Authentication**
+- Login.
+- Registration.
+- Forgot Password.
+
+**Personalized platform**
+- Nine-step Household Information Collection.
+- User Profile.
+- Household Information Editing.
+- Personalized Scheme Recommendations.
+
+**Critical household data requirements**
+
+The household questionnaire must cover all specified information:
+
+- Family members, age, gender, marital status, caste and disability.
+- Occupation, employment and income.
+- Household conditions, housing, rooms, electricity, water and ration card.
+- Permanent, current and workplace locations.
+- Government document availability through Yes/No only.
+- Previously applied schemes and government benefits.
+- Active loans and financial status.
+- Bank account availability.
+- Vehicles, agricultural land and other significant assets.
+- Student status.
+- Pregnancy status, where applicable.
+- Disability percentage, where applicable.
+- Age of the household head.
+- Landholding area in acres.
+- Previous government assistance.
+
+The finished website should feel like a polished, credible, accessible Indian citizen-focused platform, retaining the approved JanSarthi design and ready for integration with the separately developed backend and AI recommendation model.
