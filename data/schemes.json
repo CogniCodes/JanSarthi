@@ -1,0 +1,2217 @@
+[
+  {
+    "scheme_code": "PMKISAN",
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi",
+    "description": "Income support scheme for eligible landholding farmer families.",
+    "category": "Agriculture",
+    "subcategory": "Farmer Financial Assistance",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "target_beneficiaries": [
+      "Landholding Farmer Families"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmkisan.gov.in/",
+    "rules": [
+      {
+        "type": "occupation",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must belong to an eligible landholding farmer family."
+      },
+      {
+        "type": "land_ownership",
+        "operator": "equals",
+        "value": "cultivable_land",
+        "description": "Cultivable land ownership as per state land records."
+      },
+      {
+        "type": "exclusion_check",
+        "operator": "must_pass",
+        "value": "official_exclusion_criteria",
+        "description": "Institutional landholders and specified higher-economic-status categories are excluded."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Annual income support through three instalments.",
+        "amount": 6000,
+        "frequency": "yearly"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Land Ownership Records",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit the official PM-KISAN portal."
+      },
+      {
+        "instruction": "Select New Farmer Registration."
+      },
+      {
+        "instruction": "Complete Aadhaar authentication and enter the required details."
+      },
+      {
+        "instruction": "Submit the application and track its status."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PM-KISAN Operational Guidelines",
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "PM-KISAN Portal",
+        "url": "https://pmkisan.gov.in/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMKUSUM",
+    "scheme_name": "PM KUSUM",
+    "description": "Scheme to promote solar pumps and decentralized grid-connected renewable energy in agriculture.",
+    "category": "Agriculture",
+    "subcategory": "Solar Agriculture",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of New and Renewable Energy",
+    "target_beneficiaries": [
+      "Farmers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmkusum.mnre.gov.in/",
+    "rules": [
+      {
+        "type": "applicant",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must be an eligible farmer."
+      },
+      {
+        "type": "component",
+        "operator": "in",
+        "value": [
+          "standalone_solar_pumps",
+          "solarisation",
+          "solar_power_plants"
+        ],
+        "description": "Support is available under one of the scheme components."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial_support",
+        "description": "Central and state subsidies for eligible solar pumps and plants.",
+        "amount": null,
+        "frequency": "as_per_component"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Land Records",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Check the applicable component and eligibility with the state nodal agency."
+      },
+      {
+        "instruction": "Apply through the state portal or designated authority."
+      },
+      {
+        "instruction": "Complete technical verification and farmer contribution."
+      },
+      {
+        "instruction": "Complete installation and submit commissioning documents."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PM KUSUM official portal",
+        "url": "https://pmkusum.mnre.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "KCC",
+    "scheme_name": "Kisan Credit Card",
+    "description": "Short-term institutional credit facility for farmers for crop and allied agricultural activities.",
+    "category": "Agriculture",
+    "subcategory": "Agricultural Credit",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Financial Services",
+    "target_beneficiaries": [
+      "Farmers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://www.nabard.org/content1.aspx?id=593&catid=23&mid=530",
+    "rules": [
+      {
+        "type": "applicant",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must be an eligible farmer or cultivator."
+      },
+      {
+        "type": "identity",
+        "operator": "required",
+        "value": "land_lease_or_income_proof",
+        "description": "Required cultivation or eligibility documents must be provided."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "credit",
+        "description": "Flexible credit at concessional terms with interest subvention subject to repayment terms.",
+        "amount": null,
+        "frequency": "credit_cycle"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Identity and Address Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Landholding or Cultivation Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Passport-size Photographs",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit a participating bank or apply through its official channel."
+      },
+      {
+        "instruction": "Submit the application and supporting documents."
+      },
+      {
+        "instruction": "Complete bank verification and credit assessment."
+      },
+      {
+        "instruction": "Receive the Kisan Credit Card and access sanctioned credit."
+      }
+    ],
+    "sources": [
+      {
+        "name": "NABARD Kisan Credit Card",
+        "url": "https://www.nabard.org/content1.aspx?id=593&catid=23&mid=530",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "SOILHEALTH",
+    "scheme_name": "Soil Health Card",
+    "description": "Provides soil nutrient status and fertilizer recommendations to farmers.",
+    "category": "Agriculture",
+    "subcategory": "Soil and Crop Management",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "target_beneficiaries": [
+      "Farmers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://soilhealth.dac.gov.in/",
+    "rules": [
+      {
+        "type": "applicant",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must be a farmer or landholder."
+      },
+      {
+        "type": "sampling",
+        "operator": "required",
+        "value": "soil_sample",
+        "description": "A soil sample must be collected for testing."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "technical",
+        "description": "Periodic soil test report and crop-wise nutrient recommendations.",
+        "amount": null,
+        "frequency": "as_per_testing_cycle"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Land Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Soil Sample",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Approach the local agriculture department or soil testing laboratory."
+      },
+      {
+        "instruction": "Provide land and identity details."
+      },
+      {
+        "instruction": "Allow collection of a soil sample."
+      },
+      {
+        "instruction": "Receive the Soil Health Card and recommendations."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Soil Health Card portal",
+        "url": "https://soilhealth.dac.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "NSP",
+    "scheme_name": "National Scholarship Portal Scholarships",
+    "description": "Common digital portal for eligible pre-matric, post-matric and higher-education scholarships.",
+    "category": "Education",
+    "subcategory": "Scholarships",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Higher Education",
+    "target_beneficiaries": [
+      "Students"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://scholarships.gov.in/",
+    "rules": [
+      {
+        "type": "applicant",
+        "operator": "equals",
+        "value": "student",
+        "description": "Applicant must meet the eligibility criteria of a listed scholarship."
+      },
+      {
+        "type": "academic",
+        "operator": "required",
+        "value": "current_enrollment",
+        "description": "Current enrolment and academic progress must be demonstrated."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Scholarship amount varies by scheme and category.",
+        "amount": null,
+        "frequency": "yearly_or_as_per_scheme"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Income Certificate",
+        "mandatory": 1
+      },
+      {
+        "name": "Educational Certificates",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Register on the National Scholarship Portal."
+      },
+      {
+        "instruction": "Find and select an applicable scholarship scheme."
+      },
+      {
+        "instruction": "Complete the online application and upload documents."
+      },
+      {
+        "instruction": "Track verification and payment status on the portal."
+      }
+    ],
+    "sources": [
+      {
+        "name": "National Scholarship Portal",
+        "url": "https://scholarships.gov.in/",
+        "type": "official_scheme_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMUSP",
+    "scheme_name": "Pradhan Mantri Uchchatar Shiksha Abhiyan",
+    "description": "Support program for quality and equity improvements in higher education institutions.",
+    "category": "Education",
+    "subcategory": "Higher Education",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Education",
+    "target_beneficiaries": [
+      "Higher Education Institutions",
+      "Students"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pm-usha.education.gov.in/",
+    "rules": [
+      {
+        "type": "institution",
+        "operator": "eligible",
+        "value": "participating_higher_education_institution",
+        "description": "Benefits apply through participating institutions and approved components."
+      },
+      {
+        "type": "state",
+        "operator": "required",
+        "value": "approved_project",
+        "description": "Projects require state and institutional approval."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "institutional_support",
+        "description": "Infrastructure and quality improvement support through approved projects.",
+        "amount": null,
+        "frequency": "project_based"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Institution Registration Documents",
+        "mandatory": 1
+      },
+      {
+        "name": "Approved Project Proposal",
+        "mandatory": 1
+      },
+      {
+        "name": "Utilisation and Financial Records",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Participating institutions coordinate with the state higher education authority."
+      },
+      {
+        "instruction": "Prepare an approved project proposal."
+      },
+      {
+        "instruction": "Complete central and state monitoring requirements."
+      },
+      {
+        "instruction": "Use sanctioned funds for approved components."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PM-USHA portal",
+        "url": "https://pm-usha.education.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "AICTEPRAGATI",
+    "scheme_name": "AICTE Pragati Scholarship",
+    "description": "Scholarship support for meritorious girl students pursuing technical education.",
+    "category": "Education",
+    "subcategory": "Technical Education Scholarship",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Education",
+    "target_beneficiaries": [
+      "Meritorious Girl Students"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+    "rules": [
+      {
+        "type": "gender",
+        "operator": "equals",
+        "value": "girl",
+        "description": "Applicant must be a girl student."
+      },
+      {
+        "type": "course",
+        "operator": "equals",
+        "value": "AICTE_approved_technical_course",
+        "description": "The course and institution must meet AICTE eligibility conditions."
+      },
+      {
+        "type": "family_income",
+        "operator": "maximum",
+        "value": "8_lakh_per_year",
+        "description": "Family income must satisfy the scheme limit."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "scholarship",
+        "description": "Financial assistance for tuition and other incidental expenses subject to scheme rules.",
+        "amount": 50000,
+        "frequency": "yearly"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Admission Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Income Certificate",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Check eligibility on the AICTE scheme portal."
+      },
+      {
+        "instruction": "Apply through the prescribed National Scholarship Portal process."
+      },
+      {
+        "instruction": "Upload required documents and institutional details."
+      },
+      {
+        "instruction": "Track application verification and payment status."
+      }
+    ],
+    "sources": [
+      {
+        "name": "AICTE student development schemes",
+        "url": "https://www.aicte-india.org/schemes/students-development-schemes",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "SSY",
+    "scheme_name": "Sukanya Samriddhi Yojana",
+    "description": "Small-savings scheme for the education and marriage expenses of a girl child.",
+    "category": "Women",
+    "subcategory": "Girl Child Savings",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Economic Affairs",
+    "target_beneficiaries": [
+      "Girl Child",
+      "Parents or Guardians"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Account.aspx",
+    "rules": [
+      {
+        "type": "account_owner",
+        "operator": "equals",
+        "value": "girl_child",
+        "description": "The account is opened in the name of a girl child."
+      },
+      {
+        "type": "age",
+        "operator": "maximum",
+        "value": "10_years_at_opening",
+        "description": "The girl must meet the opening-age criterion."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "savings",
+        "description": "Interest-bearing account with tax benefits subject to prevailing rules.",
+        "amount": null,
+        "frequency": "ongoing"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Girl Child Birth Certificate",
+        "mandatory": 1
+      },
+      {
+        "name": "Parent or Guardian Identity Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Address Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Photographs",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit an authorised post office or participating bank."
+      },
+      {
+        "instruction": "Submit the account-opening application and documents."
+      },
+      {
+        "instruction": "Deposit the initial amount."
+      },
+      {
+        "instruction": "Operate the account according to scheme and tax rules."
+      }
+    ],
+    "sources": [
+      {
+        "name": "India Post Sukanya Samriddhi Account",
+        "url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Account.aspx",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "LAKHPATIDI",
+    "scheme_name": "Lakhpati Didi",
+    "description": "Community-led initiative to support women in rural Self-Help Groups in achieving sustainable annual household income.",
+    "category": "Women",
+    "subcategory": "Women Livelihoods",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Rural Development",
+    "target_beneficiaries": [
+      "Women in Rural Self-Help Groups"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://aajeevika.gov.in/lakhpati-didi",
+    "rules": [
+      {
+        "type": "membership",
+        "operator": "equals",
+        "value": "rural_self_help_group",
+        "description": "The beneficiary should be connected with a rural SHG."
+      },
+      {
+        "type": "livelihood",
+        "operator": "required",
+        "value": "sustainable_income_activity",
+        "description": "The woman should pursue or develop an eligible livelihood activity."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "livelihood_support",
+        "description": "Training, credit linkage and enterprise support for rural women-led livelihoods.",
+        "amount": null,
+        "frequency": "programme_based"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Identity Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "SHG Membership or Identification",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Contact the local Cluster-Level Federation or State Rural Livelihoods Mission."
+      },
+      {
+        "instruction": "Complete SHG and household eligibility assessment."
+      },
+      {
+        "instruction": "Select a suitable livelihood activity and training pathway."
+      },
+      {
+        "instruction": "Use credit, market or enterprise support and build annual income."
+      }
+    ],
+    "sources": [
+      {
+        "name": "DAY-NRLM Lakhpati Didi",
+        "url": "https://aajeevika.gov.in/lakhpati-didi",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMAYG",
+    "scheme_name": "Pradhan Mantri Awas Yojana - Gramin",
+    "description": "Financial assistance for eligible rural households to construct pucca housing.",
+    "category": "Housing",
+    "subcategory": "Rural Housing",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Rural Development",
+    "target_beneficiaries": [
+      "Eligible Rural Households"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmayg.nic.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "rural",
+        "description": "The applicant household must be eligible under rural housing parameters."
+      },
+      {
+        "type": "housing",
+        "operator": "must_not_have",
+        "value": "pucca_house",
+        "description": "Household must not own an eligible pucca house under scheme criteria."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Housing assistance with central and state shares for approved beneficiaries.",
+        "amount": null,
+        "frequency": "construction_installments"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "MGNREGA Job Card if Applicable",
+        "mandatory": 0
+      },
+      {
+        "name": "Land or Housing Eligibility Records",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Check inclusion in the permanent wait list and local gram panchayat process."
+      },
+      {
+        "instruction": "Complete beneficiary identification and verification."
+      },
+      {
+        "instruction": "Link required documents and bank account."
+      },
+      {
+        "instruction": "Receive assistance in approved construction stages."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMAY-G official portal",
+        "url": "https://pmayg.nic.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMAYU",
+    "scheme_name": "Pradhan Mantri Awas Yojana - Urban",
+    "description": "Urban housing mission supporting affordable housing through several components.",
+    "category": "Housing",
+    "subcategory": "Urban Housing",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "target_beneficiaries": [
+      "Eligible Urban Households"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmay-urban.gov.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "urban",
+        "description": "Applicant household must be in an eligible statutory town or city."
+      },
+      {
+        "type": "housing",
+        "operator": "must_not_have",
+        "value": "pucca_house",
+        "description": "Household must meet the scheme's housing-ownership exclusion criteria."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "housing_support",
+        "description": "Support through Credit Linked Subsidy or one of the mission's approved components.",
+        "amount": null,
+        "frequency": "component_based"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Income Certificate",
+        "mandatory": 1
+      },
+      {
+        "name": "Address and Identity Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Identify the relevant component and local implementing authority."
+      },
+      {
+        "instruction": "Submit the application through the official PMAY-U channel."
+      },
+      {
+        "instruction": "Complete income and housing verification."
+      },
+      {
+        "instruction": "Receive support or subsidy under the approved component."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMAY-U official portal",
+        "url": "https://pmay-urban.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMVISHWAKARMA",
+    "scheme_name": "PM Vishwakarma",
+    "description": "Support package for traditional artisans and craftspeople, including training and credit.",
+    "category": "Employment",
+    "subcategory": "Artisan Livelihoods",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Micro, Small and Medium Enterprises",
+    "target_beneficiaries": [
+      "Traditional Artisans and Craftspeople"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmvishwakarma.gov.in/",
+    "rules": [
+      {
+        "type": "occupation",
+        "operator": "equals",
+        "value": "traditional_artisan_or_craftperson",
+        "description": "Applicant must belong to an eligible trade category."
+      },
+      {
+        "type": "age",
+        "operator": "minimum",
+        "value": "18_years",
+        "description": "Applicant must meet the age requirement."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "livelihood_support",
+        "description": "Recognition, skill training, toolkit incentive and credit support subject to scheme stages.",
+        "amount": 15000,
+        "frequency": "stage_and_component_based"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Mobile Number",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Trade or Occupation Proof",
+        "mandatory": 0
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Register on the PM Vishwakarma portal."
+      },
+      {
+        "instruction": "Complete Aadhaar and mobile verification."
+      },
+      {
+        "instruction": "Choose the relevant trade and village or urban local body verification."
+      },
+      {
+        "instruction": "Complete training and credit stages and receive applicable benefits."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PM Vishwakarma official portal",
+        "url": "https://pmvishwakarma.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMKVY",
+    "scheme_name": "Pradhan Mantri Kaushal Vikas Yojana",
+    "description": "Short-term skill development programme for Indian youth.",
+    "category": "Employment",
+    "subcategory": "Skill Development",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "target_beneficiaries": [
+      "Youth and Job Seekers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://www.pmkvyofficial.org/",
+    "rules": [
+      {
+        "type": "applicant",
+        "operator": "equals",
+        "value": "job_seeker_or_student",
+        "description": "Applicant must meet the eligibility criteria of the selected training type."
+      },
+      {
+        "type": "course",
+        "operator": "required",
+        "value": "approved_training_programme",
+        "description": "Training must be taken through an approved training partner."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "skill_training",
+        "description": "Industry-oriented training, assessment and placement support under approved courses.",
+        "amount": null,
+        "frequency": "course_based"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Educational Certificates",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Passport-size Photograph",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Find an approved training centre and course."
+      },
+      {
+        "instruction": "Register through the official PMKVY or SDMS channel."
+      },
+      {
+        "instruction": "Complete training and assessment."
+      },
+      {
+        "instruction": "Receive certification and use placement support."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMKVY official portal",
+        "url": "https://www.pmkvyofficial.org/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMJAY",
+    "scheme_name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana",
+    "description": "Health assurance scheme providing coverage for secondary and tertiary hospital care.",
+    "category": "Health",
+    "subcategory": "Health Insurance",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Health and Family Welfare",
+    "target_beneficiaries": [
+      "Eligible Families"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmjay.gov.in/",
+    "rules": [
+      {
+        "type": "family_status",
+        "operator": "in",
+        "value": [
+          "SECC_eligible",
+          "other_state_notified_category"
+        ],
+        "description": "Eligibility is determined by national or applicable state beneficiary lists."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "health_cover",
+        "description": "Cashless treatment coverage for eligible hospitalisation under approved packages.",
+        "amount": 500000,
+        "frequency": "family_per_year"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Ration Card or Other Eligibility Record",
+        "mandatory": 1
+      },
+      {
+        "name": "Registered Mobile Number",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Check eligibility on the PM-JAY portal or at a facilitation centre."
+      },
+      {
+        "instruction": "Complete identity verification."
+      },
+      {
+        "instruction": "Obtain or locate the Ayushman card."
+      },
+      {
+        "instruction": "Use empanelled hospitals for eligible cashless treatment."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PM-JAY official portal",
+        "url": "https://pmjay.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMBJP",
+    "scheme_name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+    "description": "Program providing quality generic medicines at affordable prices through Janaushadhi Kendras.",
+    "category": "Health",
+    "subcategory": "Affordable Medicines",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Pharmaceuticals",
+    "target_beneficiaries": [
+      "General Public",
+      "Pharmacists",
+      "Entrepreneurs"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://janaushadhi.gov.in/",
+    "rules": [
+      {
+        "type": "purchase",
+        "operator": "required",
+        "value": "prescription_for_medicines",
+        "description": "Medicines should be dispensed according to a valid prescription where required."
+      },
+      {
+        "type": "availability",
+        "operator": "at_store",
+        "value": "Janaushadhi_Kendra",
+        "description": "The requested medicine must be listed and in stock."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "healthcare_access",
+        "description": "Generic medicines and medical products at lower prices.",
+        "amount": null,
+        "frequency": "per_purchase"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Valid Prescription if Required",
+        "mandatory": 0
+      },
+      {
+        "name": "Identity Proof for Store Processes",
+        "mandatory": 0
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Locate an authorised Janaushadhi Kendra."
+      },
+      {
+        "instruction": "Request medicines through the prescription or available product list."
+      },
+      {
+        "instruction": "Purchase medicines at the listed rate."
+      },
+      {
+        "instruction": "For Kendra establishment, complete PMBJP application and compliance steps."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMBJP official portal",
+        "url": "https://janaushadhi.gov.in/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMSBY",
+    "scheme_name": "Pradhan Mantri Suraksha Bima Yojana",
+    "description": "Low-cost accident insurance scheme covering accidental death and disability.",
+    "category": "Health",
+    "subcategory": "Accident Insurance",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Financial Services",
+    "target_beneficiaries": [
+      "Eligible Bank Account Holders"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf",
+    "rules": [
+      {
+        "type": "age",
+        "operator": "between",
+        "value": "18_to_70_years",
+        "description": "Applicant must meet the scheme age criteria."
+      },
+      {
+        "type": "bank_account",
+        "operator": "required",
+        "value": "savings_account_with_consent",
+        "description": "A savings account and enrolment consent are required."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "insurance",
+        "description": "Accidental death and disability cover at a nominal annual premium.",
+        "amount": 200000,
+        "frequency": "yearly"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Number",
+        "mandatory": 1
+      },
+      {
+        "name": "Savings Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Enrolment and Consent Form",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Approach a participating bank or insurer channel."
+      },
+      {
+        "instruction": "Submit the enrolment form and consent."
+      },
+      {
+        "instruction": "Maintain sufficient balance for premium auto-debit."
+      },
+      {
+        "instruction": "Keep the acknowledgement and renewal details for claims."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Jan Suraksha rules",
+        "url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf",
+        "type": "official_scheme_rules"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMFBY",
+    "scheme_name": "Pradhan Mantri Fasal Bima Yojana",
+    "description": "Crop insurance scheme providing financial protection against specified crop losses.",
+    "category": "Agriculture",
+    "subcategory": "Crop Insurance",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "target_beneficiaries": [
+      "Farmers",
+      "Sharecroppers",
+      "Tenant Farmers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmfby.gov.in/",
+    "rules": [
+      {
+        "type": "occupation",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must have an insurable interest in an insured crop."
+      },
+      {
+        "type": "crop",
+        "operator": "must_be_notified",
+        "value": "notified_crop",
+        "description": "Crop must be notified for the relevant area and season."
+      },
+      {
+        "type": "location",
+        "operator": "must_be_notified",
+        "value": "notified_area",
+        "description": "Cultivation must be in a notified insurance area."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "insurance",
+        "description": "Crop insurance protection against covered crop losses under scheme guidelines.",
+        "amount": null,
+        "frequency": "per_insured_season"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Identity Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Land Records or Cultivation Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Sowing or Crop Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Check whether your crop and area are notified for the season."
+      },
+      {
+        "instruction": "Visit the official PMFBY portal or an authorised enrolment centre."
+      },
+      {
+        "instruction": "Submit farmer, crop and land or cultivation details."
+      },
+      {
+        "instruction": "Complete enrolment within the applicable deadline."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMFBY Operational Guidelines",
+        "url": "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "PMFBY Portal",
+        "url": "https://pmfby.gov.in/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMMVY",
+    "scheme_name": "Pradhan Mantri Matru Vandana Yojana",
+    "description": "Maternity benefit scheme for eligible pregnant and lactating women.",
+    "category": "Women and Child Welfare",
+    "subcategory": "Maternity Assistance",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Women and Child Development",
+    "target_beneficiaries": [
+      "Eligible Pregnant Women",
+      "Lactating Mothers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://pmmvy.wcd.gov.in/",
+    "rules": [
+      {
+        "type": "gender",
+        "operator": "equals",
+        "value": "female",
+        "description": "Applicant must be an eligible woman."
+      },
+      {
+        "type": "pregnancy_status",
+        "operator": "equals",
+        "value": "pregnant_or_lactating",
+        "description": "Applicant must meet maternity benefit conditions."
+      },
+      {
+        "type": "social_economic_category",
+        "operator": "must_match_one",
+        "value": "official_eligible_categories",
+        "description": "Applicant must belong to at least one prescribed eligible category."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Benefit for first child in two instalments.",
+        "amount": 5000,
+        "frequency": "per_eligible_pregnancy"
+      },
+      {
+        "type": "financial",
+        "description": "Benefit for second child if the child is a girl, subject to conditions.",
+        "amount": 6000,
+        "frequency": "one_time"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Beneficiary Aadhaar Number",
+        "mandatory": 1
+      },
+      {
+        "name": "MCP or RCHI Card",
+        "mandatory": 1
+      },
+      {
+        "name": "One Valid Eligibility Category Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank or Post Office Account Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit the official PMMVY portal or nearest Anganwadi Centre."
+      },
+      {
+        "instruction": "Register pregnancy and provide the required documents."
+      },
+      {
+        "instruction": "Complete the prescribed antenatal check-up conditions."
+      },
+      {
+        "instruction": "Register childbirth and complete applicable immunisation conditions."
+      },
+      {
+        "instruction": "Track the application and benefit status."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ministry of Women and Child Development",
+        "url": "https://www.wcd.gov.in/women/pradhan-mantri-matru-vandana-yojna",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "PMMVY FAQs",
+        "url": "https://spniwcd.wcd.gov.in/pradhan-mantri-matru-vandana-yojna/faqs",
+        "type": "official_faq"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMUY",
+    "scheme_name": "Pradhan Mantri Ujjwala Yojana",
+    "description": "LPG connection assistance for eligible women from poor households.",
+    "category": "Women and Household Welfare",
+    "subcategory": "Clean Cooking Fuel",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Petroleum and Natural Gas",
+    "target_beneficiaries": [
+      "Adult Women from Poor Households"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://www.pmuy.gov.in/",
+    "rules": [
+      {
+        "type": "gender",
+        "operator": "equals",
+        "value": "female",
+        "description": "Applicant must be a woman."
+      },
+      {
+        "type": "min_age",
+        "operator": "greater_than_or_equal",
+        "value": "18",
+        "description": "Applicant must be at least 18 years old."
+      },
+      {
+        "type": "household_lpg_connection",
+        "operator": "equals",
+        "value": "none",
+        "description": "No other LPG connection should exist in the same household."
+      },
+      {
+        "type": "economic_status",
+        "operator": "must_match",
+        "value": "poor_household_deprivation_declaration",
+        "description": "Applicant must satisfy the prescribed poor-household criteria."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "lpg_connection",
+        "description": "Deposit-free LPG connection assistance as per applicable scheme provisions.",
+        "amount": null,
+        "frequency": "one_time"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Applicant Aadhaar",
+        "mandatory": 1
+      },
+      {
+        "name": "Ration Card or Family Composition Proof",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "KYC Application Form",
+        "mandatory": 1
+      },
+      {
+        "name": "Deprivation Declaration",
+        "mandatory": 1
+      },
+      {
+        "name": "Address Proof if different from Aadhaar",
+        "mandatory": 0
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit the official PMUY portal."
+      },
+      {
+        "instruction": "Choose a nearby LPG distributor."
+      },
+      {
+        "instruction": "Complete the application and KYC form."
+      },
+      {
+        "instruction": "Submit the required documents and declaration."
+      },
+      {
+        "instruction": "Follow the distributor's application verification process."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PMUY Official Eligibility and Documents",
+        "url": "https://www.pmuy.gov.in/ujjwala2.html",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "ESHRAM",
+    "scheme_name": "e-Shram Registration",
+    "description": "National database and registration facility for eligible unorganised workers to facilitate access to social security and welfare schemes.",
+    "category": "Employment and Labour",
+    "subcategory": "Unorganised Worker Registration",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Labour and Employment",
+    "target_beneficiaries": [
+      "Unorganised Workers"
+    ],
+    "scheme_status": "active",
+    "application_url": "https://eshram.gov.in/",
+    "rules": [
+      {
+        "type": "min_age",
+        "operator": "greater_than_or_equal",
+        "value": "16",
+        "description": "Worker must be at least 16 years old."
+      },
+      {
+        "type": "max_age",
+        "operator": "less_than_or_equal",
+        "value": "59",
+        "description": "Worker must be within the prescribed registration age range."
+      },
+      {
+        "type": "occupation",
+        "operator": "must_be",
+        "value": "unorganised_worker",
+        "description": "Applicant must qualify as an unorganised worker."
+      },
+      {
+        "type": "social_security_membership",
+        "operator": "must_not_have",
+        "value": "excluded_membership",
+        "description": "Must satisfy applicable EPFO, ESIC and government-funded NPS exclusion conditions."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "registration",
+        "description": "12-digit Universal Account Number and access facilitation for social security and welfare schemes.",
+        "amount": null,
+        "frequency": "one_time_registration"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Number",
+        "mandatory": 1
+      },
+      {
+        "name": "Aadhaar-linked Mobile Number",
+        "mandatory": 1
+      },
+      {
+        "name": "Savings Bank Account and IFSC Details",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit the official e-Shram portal."
+      },
+      {
+        "instruction": "Choose registration and complete the required authentication."
+      },
+      {
+        "instruction": "Enter occupation, address and bank details."
+      },
+      {
+        "instruction": "Submit the registration form."
+      },
+      {
+        "instruction": "Obtain the Universal Account Number after successful registration."
+      }
+    ],
+    "sources": [
+      {
+        "name": "e-Shram Objectives and Eligibility",
+        "url": "https://eshram.gov.in/e-shram-objectives?page=1",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "e-Shram FAQs",
+        "url": "https://eshram.gov.in/faqs",
+        "type": "official_faq"
+      }
+    ]
+  },
+  {
+    "scheme_code": "JALJEEVAN",
+    "scheme_name": "Jal Jeevan Mission",
+    "description": "Rural household tap-water connections and village water infrastructure.",
+    "category": "Infrastructure",
+    "subcategory": "Rural Drinking Water",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Jal Shakti",
+    "target_beneficiaries": [
+      "Rural households"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://jaljeevanmission.gov.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "rural",
+        "description": "Jal Jeevan Mission provides a Functional Household Tap Connection (FHTC) to every rural household."
+      },
+      {
+        "type": "household_identification",
+        "operator": "required",
+        "value": "head_of_household_aadhaar",
+        "description": "Household tap connections provided under JJM are linked with the Aadhaar number of the head of the household."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "water_supply",
+        "description": "Functional Household Tap Connection to every rural household, with potable water in adequate quantity (minimum service level of 55 litres per capita per day), of prescribed quality, on a regular basis.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "institutional_water_supply",
+        "description": "Functional tap connections in schools, Anganwadi centres, gram panchayat buildings, health and wellness centres and community buildings.",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Number of Head of Household",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Gram Panchayat or its sub-committee (Village Water and Sanitation Committee / Paani Samiti) plans, implements, manages, operates and maintains the in-village water supply system."
+      },
+      {
+        "instruction": "Households provided with tap water connection are noted in JJM IMIS after verification of name and Aadhaar number of the head of household."
+      },
+      {
+        "instruction": "State or UT water supply department reports that all households, schools and Anganwadi Centres in the village receive tap water ('Reported')."
+      },
+      {
+        "instruction": "Gram Sabha passes a resolution after ascertaining the department's claim, and the village is 'Certified' as Har Ghar Jal."
+      }
+    ],
+    "sources": [
+      {
+        "name": "JJM Operational Guidelines",
+        "url": "https://jaljeevanmission.gov.in/sites/default/files/guideline/JJM_Operational_Guidelines.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "PIB Backgrounder - Jal Jeevan Mission (Oct 2025)",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251026676401.pdf",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "PIB Explainer - Jal Jeevan Mission (Apr 2022)",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224636401.pdf",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "eJalShakti JJM Dashboard - Har Ghar Jal definition and stages",
+        "url": "https://ejalshakti.gov.in/JJMReport/JJMDistrictView.aspx",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Lok Sabha reply - role of Gram Panchayat/VWSC under JJM",
+        "url": "https://eparlib.sansad.in/bitstream/123456789/2988905/1/AU1541_5MbhFQ.pdf",
+        "type": "official_parliament_reply"
+      },
+      {
+        "name": "Jal Jeevan Mission portal",
+        "url": "https://jaljeevanmission.gov.in/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "SBMGR",
+    "scheme_name": "Swachh Bharat Mission - Gramin",
+    "description": "Rural sanitation and solid and liquid waste management.",
+    "category": "Sanitation",
+    "subcategory": "Rural Sanitation",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Drinking Water and Sanitation",
+    "target_beneficiaries": [
+      "Rural households and Gram Panchayats"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://swachhbharatmission.ddws.gov.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "rural",
+        "description": "Must be a resident of a rural area covered under Swachh Bharat Mission (Grameen)."
+      },
+      {
+        "type": "household_category",
+        "operator": "in",
+        "value": [
+          "BPL",
+          "APL_SC_ST",
+          "APL_household_with_physically_disabled_person",
+          "APL_landless_labourer_with_homestead",
+          "APL_small_and_marginal_farmer",
+          "APL_women_headed_household"
+        ],
+        "description": "All BPL households and identified APL households (SC/ST households, households with physically disabled person, landless labourers with homestead, small and marginal farmers and women headed households) are eligible for the IHHL incentive."
+      },
+      {
+        "type": "household_status",
+        "operator": "equals",
+        "value": "new_eligible_household",
+        "description": "Under Phase II only new eligible households are provided the incentive for construction of Individual Household Latrines; ineligible households are motivated to construct toilets on their own."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Incentive for construction of Individual Household Latrine (IHHL) for new eligible households.",
+        "amount": 12000,
+        "frequency": "per_household"
+      },
+      {
+        "type": "infrastructure_support",
+        "description": "Construction of Community Managed Sanitation Complexes (CMSCs).",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "infrastructure_support",
+        "description": "Solid and Liquid Waste Management (SLWM) activities to sustain Open Defecation Free (ODF) status and make villages ODF Plus.",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Number (household details are entered in SBMG IMIS with Aadhaar seeding)",
+        "mandatory": 1
+      },
+      {
+        "name": "Bank Account Details (incentive is released directly to the beneficiary's bank account)",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Gram Panchayat or local authorities identify beneficiary households based on the eligibility criteria."
+      },
+      {
+        "instruction": "Submit the IHHL application through the Application Form for IHHL on the Swachh Bharat Mission portal."
+      },
+      {
+        "instruction": "Details of the new household are entered in SBMG IMIS of DDWS with Aadhaar seeding."
+      },
+      {
+        "instruction": "Receive the Rs 12,000 incentive directly in the beneficiary's bank account."
+      }
+    ],
+    "sources": [
+      {
+        "name": "SBM Phase II FAQs",
+        "url": "https://swachhbharatmission.gov.in/sbmcms/faq.html",
+        "type": "official_faq"
+      },
+      {
+        "name": "PIB - Cabinet approves SBM(G) Phase-II",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1603630",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Swachh Bharat Mission (Grameen) portal",
+        "url": "https://swachhbharatmission.ddws.gov.in/",
+        "type": "official_portal"
+      },
+      {
+        "name": "myScheme - SBM-G Phase II",
+        "url": "https://www.myscheme.gov.in/schemes/sbm-g-ii",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Government of West Bengal - SBM(G) IHHL scheme page",
+        "url": "https://wb.gov.in/government-schemes-details-swachh-bharat-mission-grameen-individual-household-latrine.aspx",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Uttarakhand SWAJAL - SBM-G scheme page",
+        "url": "https://swajal.uk.gov.in/scheme/swachh-bharat-mission-gramin/",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "SBMU",
+    "scheme_name": "Swachh Bharat Mission - Urban",
+    "description": "Urban sanitation, waste management and cleanliness initiatives.",
+    "category": "Sanitation",
+    "subcategory": "Urban Sanitation",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "target_beneficiaries": [
+      "Urban residents and local bodies"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://sbmurban.org/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "urban",
+        "description": "Mission applies to urban households in statutory towns and cities."
+      },
+      {
+        "type": "household_sanitation",
+        "operator": "equals",
+        "value": "no_individual_toilet_or_insanitary_toilet",
+        "description": "Any household that does not have access to an individual household toilet or has an insanitary toilet."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "sanitation",
+        "description": "Complete access to sanitation facilities through construction of over 3.5 lakh individual, community and public toilets.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "household_toilet_incentive",
+        "description": "Central Government incentive for construction of an individual household toilet, released in instalments; the remaining 50% is released as 2nd instalment on verification of physical progress of construction.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "infrastructure_support",
+        "description": "Complete liquid waste management in cities with less than 1 lakh population.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "infrastructure_support",
+        "description": "Sustainable solid waste management: 100 percent source segregation, Material Recovery Facilities, construction and demolition waste processing, mechanical sweepers and remediation of legacy dumpsites.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "welfare",
+        "description": "Well-being of sanitation and informal waste workers through protective equipment, safety kits and linkages with government welfare schemes.",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhaar Number (for Aadhaar-linked transfer of incentive)",
+        "mandatory": 0
+      },
+      {
+        "name": "Bank Account Detail - Passbook",
+        "mandatory": 1
+      },
+      {
+        "name": "Photograph",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Enter geographical particulars: State, District, Urban Local Body (ULB) name and Ward number."
+      },
+      {
+        "instruction": "Enter toilet owner's particulars: name, gender, father's or husband's name, mobile number, residential address, status of existing toilet, Aadhaar-linked transfer of incentive and Aadhaar number."
+      },
+      {
+        "instruction": "Provide bank account details and a photograph, and submit the application online."
+      },
+      {
+        "instruction": "Receive the Central Government incentive; the remaining 50% is released as 2nd instalment after verification of physical progress of toilet construction."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PIB - Cabinet approves continuation of SBM-U till 2025-26",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1763355",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "PIB - Operational Guidelines of SBM-U 2.0 launched",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1766973",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "SBM-U 2.0 Operational Guidelines (MoHUA, Oct 2021)",
+        "url": "https://sbmurban.org:443/storage/app/media/pdf/swachh-bharat-2.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "myScheme - Swachh Bharat Mission - Urban 2.0",
+        "url": "https://www.myscheme.gov.in/schemes/sbm-u",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Swachh Bharat Mission (Urban) portal",
+        "url": "https://sbmurban.org/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "MGNREGA",
+    "scheme_name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+    "description": "Wage-employment framework for eligible rural households.",
+    "category": "Employment",
+    "subcategory": "Rural Wage Employment",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Rural Development",
+    "target_beneficiaries": [
+      "Rural households"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://nrega.nic.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "rural",
+        "description": "Wage employment is guaranteed to rural households."
+      },
+      {
+        "type": "household_members",
+        "operator": "required",
+        "value": "adult_members_willing_unskilled_manual_work",
+        "description": "Adult members of the household (adult means a person who has completed 18 years of age) must volunteer to do unskilled manual work."
+      },
+      {
+        "type": "registration",
+        "operator": "required",
+        "value": "job_card_from_gram_panchayat",
+        "description": "Household registers with the Gram Panchayat and, after verification, receives a Job Card."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "employment",
+        "description": "Under the VB-G RAM G Act, 2025 (in force from 1 July 2026, replacing MGNREGA, 2005), statutory guarantee of 125 days of wage employment per financial year to rural households whose adult members volunteer for unskilled manual work (earlier guarantee under MGNREGA: 100 days).",
+        "amount": null,
+        "frequency": "per_financial_year"
+      },
+      {
+        "type": "allowance",
+        "description": "Unemployment allowance if employment is not provided within the prescribed timeframe: one-fourth of the wage rate for the first 30 days and one-half thereafter.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "wage_payment",
+        "description": "Wages transferred directly into bank or post office accounts through DBT, with compensation for delays.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "worksite_facilities",
+        "description": "Clean drinking water, shade, rest areas, first aid kits, childcare support and accident related medical coverage at worksites.",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "Application for Job Card registration (prescribed form or plain paper, with names of adult members willing to do unskilled manual work)",
+        "mandatory": 1
+      },
+      {
+        "name": "Photographs of adult household members (Job Card bears the photograph of all adult members)",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Submit the application for registration to the local Gram Panchayat on the prescribed form or plain paper; any adult member can apply on behalf of the household."
+      },
+      {
+        "instruction": "Gram Panchayat verifies the application, which is to be completed not later than a fortnight after receipt."
+      },
+      {
+        "instruction": "After verification, the Job Card is issued to the household free of cost."
+      },
+      {
+        "instruction": "Note: existing e-KYC verified Job Cards remain valid until new Gramin Rozgar Guarantee Cards are issued under the VB-G RAM G Act."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Government of Meghalaya DIPR press release - transition from MGNREGA to VB-G RAM G (16 June 2026)",
+        "url": "https://meghalaya.gov.in/sites/default/files/press_release/Press_Release_DIPR_16th_June_2026_English.pdf",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Haryana Rural Development - VB-G RAM G Act, 2025",
+        "url": "https://haryanarural.gov.in/vbgramg/",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Government of West Bengal - Job Cards scheme page",
+        "url": "https://wb.gov.in/government-schemes-details-job-cards-under-vb-g-ram-g-scheme-mgnregs.aspx",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "PIB - MGNREGA FAQs",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112931.pdf",
+        "type": "official_faq"
+      },
+      {
+        "name": "MGNREGA Operational Guidelines 2008 (Ministry of Rural Development)",
+        "url": "https://ncst.nic.in/uploads-dev/important_reports/The%20Narega%202005,%20Operational%20Guidelines%202008,%20Min.%20of%20Rural%20Dev.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "myScheme - MGNREGA",
+        "url": "https://www.myscheme.gov.in/schemes/mgnrega",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "DAYNRLM",
+    "scheme_name": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission",
+    "description": "Promotes rural livelihoods through self-help groups and enterprise support.",
+    "category": "Livelihood",
+    "subcategory": "Rural Self Help Groups",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Ministry of Rural Development",
+    "target_beneficiaries": [
+      "Rural poor households",
+      "Women Self-Help Groups"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://aajeevika.gov.in/",
+    "rules": [
+      {
+        "type": "residence",
+        "operator": "equals",
+        "value": "rural",
+        "description": "Beneficiaries are the rural poor; the Mission mobilises rural poor households into Self Help Groups."
+      },
+      {
+        "type": "membership",
+        "operator": "required",
+        "value": "self_help_group",
+        "description": "One member (preferably a woman) from each rural poor household is brought under the SHG network. Women members of rural households willing to join or form SHGs, and existing SHGs following DAY-NRLM norms and protocols, are eligible."
+      },
+      {
+        "type": "shg_vintage",
+        "operator": "minimum",
+        "value": "6_months",
+        "description": "SHGs should be in active existence for at least the last 6 months as per the books of account of the SHG, and not from the date of opening of the savings bank account."
+      },
+      {
+        "type": "shg_practice",
+        "operator": "required",
+        "value": "panchasutras",
+        "description": "SHGs should practise the Panchasutras: regular meetings, regular savings, regular inter-loaning, timely repayment and up-to-date books of accounts."
+      },
+      {
+        "type": "shg_grading",
+        "operator": "must_qualify",
+        "value": "nabard_grading_norms",
+        "description": "SHGs should qualify as per grading norms fixed by NABARD."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "institutional_support",
+        "description": "Revolving Fund as support to SHGs to strengthen their institutional and financial management capacity and build a good credit history.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "institutional_support",
+        "description": "Community Investment Support Fund (CIF) provided to SHGs through Federations in intensive blocks to advance loans and/or undertake common or collective socio-economic activities.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "credit",
+        "description": "Bank linkage and loans from banks and financial institutions for SHGs, with interest subvention on loans availed by SHGs.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "skill_training",
+        "description": "Skill development, placement, training and self-employment support for rural youth through Rural Self-Employment Institutes (RSETIs).",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "Aadhar Number",
+        "mandatory": 1
+      },
+      {
+        "name": "Proof of Identity",
+        "mandatory": 1
+      },
+      {
+        "name": "Proof of Residence",
+        "mandatory": 1
+      },
+      {
+        "name": "Voter ID Card",
+        "mandatory": 1
+      },
+      {
+        "name": "Passport Size Photo",
+        "mandatory": 1
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Visit https://aajeevika.gov.in/en/member/register to register for DAY-NRLM."
+      },
+      {
+        "instruction": "Fill out the mandatory fields: name, email ID and contact number."
+      },
+      {
+        "instruction": "Provide a username."
+      },
+      {
+        "instruction": "Create a new password and confirm it."
+      },
+      {
+        "instruction": "Click on 'Create New Account'."
+      }
+    ],
+    "sources": [
+      {
+        "name": "PIB Backgrounder - Deendayal Antyodaya Yojana-National Rural Livelihood Mission",
+        "url": "https://static.pib.gov.in/WriteReadData/userfiles/file/DeendayalAntyodayaYojana-NationalRuralLivelihoodMissionMGPN.pdf",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "DAY-NRLM official portal",
+        "url": "https://aajeevika.gov.in/",
+        "type": "official_portal"
+      },
+      {
+        "name": "myScheme - DAY-NRLM",
+        "url": "https://myscheme.gov.in/schemes/day-nrlm",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "UMANG - DAY-NRLM scheme details",
+        "url": "https://web.umang.gov.in/landing/scheme/detail/deendayal-antyodaya-yojana-national-rural-livelihoods-mission_day-nrlm.html",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "Government of West Bengal - DAY-NRLM scheme page",
+        "url": "https://wb.gov.in/government-schemes-details-deen-dayal-upadhyana-national-rural-livelihoods-mission.aspx",
+        "type": "official_scheme_details"
+      }
+    ]
+  }
+]
