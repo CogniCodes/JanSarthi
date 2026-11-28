@@ -1,0 +1,343 @@
+[
+  {
+    "scheme_code": "PMKISAN",
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi",
+    "description": "Income support scheme for eligible landholding farmer families.",
+    "category": "Agriculture",
+    "subcategory": "Farmer Financial Assistance",
+    "government_level": "Central",
+    "applicable_states": ["ALL"],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "target_beneficiaries": ["Landholding Farmer Families"],
+    "scheme_status": "active",
+    "application_url": "https://pmkisan.gov.in/",
+    "rules": [
+      {
+        "type": "occupation",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must belong to an eligible landholding farmer family."
+      },
+      {
+        "type": "land_ownership",
+        "operator": "equals",
+        "value": "cultivable_land",
+        "description": "Cultivable land ownership as per state land records."
+      },
+      {
+        "type": "exclusion_check",
+        "operator": "must_pass",
+        "value": "official_exclusion_criteria",
+        "description": "Institutional landholders and specified higher-economic-status categories are excluded."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Annual income support through three instalments.",
+        "amount": 6000,
+        "frequency": "yearly"
+      }
+    ],
+    "documents": [
+      {"name": "Aadhaar Card", "mandatory": 1},
+      {"name": "Bank Account Details", "mandatory": 1},
+      {"name": "Land Ownership Records", "mandatory": 1}
+    ],
+    "steps": [
+      {"instruction": "Visit the official PM-KISAN portal."},
+      {"instruction": "Select New Farmer Registration."},
+      {"instruction": "Complete Aadhaar authentication and enter the required details."},
+      {"instruction": "Submit the application and track its status."}
+    ],
+    "sources": [
+      {
+        "name": "PM-KISAN Operational Guidelines",
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "PM-KISAN Portal",
+        "url": "https://pmkisan.gov.in/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMFBY",
+    "scheme_name": "Pradhan Mantri Fasal Bima Yojana",
+    "description": "Crop insurance scheme providing financial protection against specified crop losses.",
+    "category": "Agriculture",
+    "subcategory": "Crop Insurance",
+    "government_level": "Central",
+    "applicable_states": ["ALL"],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "target_beneficiaries": ["Farmers", "Sharecroppers", "Tenant Farmers"],
+    "scheme_status": "active",
+    "application_url": "https://pmfby.gov.in/",
+    "rules": [
+      {
+        "type": "occupation",
+        "operator": "equals",
+        "value": "farmer",
+        "description": "Applicant must have an insurable interest in an insured crop."
+      },
+      {
+        "type": "crop",
+        "operator": "must_be_notified",
+        "value": "notified_crop",
+        "description": "Crop must be notified for the relevant area and season."
+      },
+      {
+        "type": "location",
+        "operator": "must_be_notified",
+        "value": "notified_area",
+        "description": "Cultivation must be in a notified insurance area."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "insurance",
+        "description": "Crop insurance protection against covered crop losses under scheme guidelines.",
+        "amount": null,
+        "frequency": "per_insured_season"
+      }
+    ],
+    "documents": [
+      {"name": "Identity Proof", "mandatory": 1},
+      {"name": "Bank Account Details", "mandatory": 1},
+      {"name": "Land Records or Cultivation Proof", "mandatory": 1},
+      {"name": "Sowing or Crop Details", "mandatory": 1}
+    ],
+    "steps": [
+      {"instruction": "Check whether your crop and area are notified for the season."},
+      {"instruction": "Visit the official PMFBY portal or an authorised enrolment centre."},
+      {"instruction": "Submit farmer, crop and land or cultivation details."},
+      {"instruction": "Complete enrolment within the applicable deadline."}
+    ],
+    "sources": [
+      {
+        "name": "PMFBY Operational Guidelines",
+        "url": "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf",
+        "type": "official_guidelines"
+      },
+      {
+        "name": "PMFBY Portal",
+        "url": "https://pmfby.gov.in/",
+        "type": "official_portal"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMMVY",
+    "scheme_name": "Pradhan Mantri Matru Vandana Yojana",
+    "description": "Maternity benefit scheme for eligible pregnant and lactating women.",
+    "category": "Women and Child Welfare",
+    "subcategory": "Maternity Assistance",
+    "government_level": "Central",
+    "applicable_states": ["ALL"],
+    "ministry": "Ministry of Women and Child Development",
+    "target_beneficiaries": ["Eligible Pregnant Women", "Lactating Mothers"],
+    "scheme_status": "active",
+    "application_url": "https://pmmvy.wcd.gov.in/",
+    "rules": [
+      {
+        "type": "gender",
+        "operator": "equals",
+        "value": "female",
+        "description": "Applicant must be an eligible woman."
+      },
+      {
+        "type": "pregnancy_status",
+        "operator": "equals",
+        "value": "pregnant_or_lactating",
+        "description": "Applicant must meet maternity benefit conditions."
+      },
+      {
+        "type": "social_economic_category",
+        "operator": "must_match_one",
+        "value": "official_eligible_categories",
+        "description": "Applicant must belong to at least one prescribed eligible category."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "financial",
+        "description": "Benefit for first child in two instalments.",
+        "amount": 5000,
+        "frequency": "per_eligible_pregnancy"
+      },
+      {
+        "type": "financial",
+        "description": "Benefit for second child if the child is a girl, subject to conditions.",
+        "amount": 6000,
+        "frequency": "one_time"
+      }
+    ],
+    "documents": [
+      {"name": "Beneficiary Aadhaar Number", "mandatory": 1},
+      {"name": "MCP or RCHI Card", "mandatory": 1},
+      {"name": "One Valid Eligibility Category Proof", "mandatory": 1},
+      {"name": "Bank or Post Office Account Details", "mandatory": 1}
+    ],
+    "steps": [
+      {"instruction": "Visit the official PMMVY portal or nearest Anganwadi Centre."},
+      {"instruction": "Register pregnancy and provide the required documents."},
+      {"instruction": "Complete the prescribed antenatal check-up conditions."},
+      {"instruction": "Register childbirth and complete applicable immunisation conditions."},
+      {"instruction": "Track the application and benefit status."}
+    ],
+    "sources": [
+      {
+        "name": "Ministry of Women and Child Development",
+        "url": "https://www.wcd.gov.in/women/pradhan-mantri-matru-vandana-yojna",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "PMMVY FAQs",
+        "url": "https://spniwcd.wcd.gov.in/pradhan-mantri-matru-vandana-yojna/faqs",
+        "type": "official_faq"
+      }
+    ]
+  },
+  {
+    "scheme_code": "PMUY",
+    "scheme_name": "Pradhan Mantri Ujjwala Yojana",
+    "description": "LPG connection assistance for eligible women from poor households.",
+    "category": "Women and Household Welfare",
+    "subcategory": "Clean Cooking Fuel",
+    "government_level": "Central",
+    "applicable_states": ["ALL"],
+    "ministry": "Ministry of Petroleum and Natural Gas",
+    "target_beneficiaries": ["Adult Women from Poor Households"],
+    "scheme_status": "active",
+    "application_url": "https://www.pmuy.gov.in/",
+    "rules": [
+      {
+        "type": "gender",
+        "operator": "equals",
+        "value": "female",
+        "description": "Applicant must be a woman."
+      },
+      {
+        "type": "min_age",
+        "operator": "greater_than_or_equal",
+        "value": "18",
+        "description": "Applicant must be at least 18 years old."
+      },
+      {
+        "type": "household_lpg_connection",
+        "operator": "equals",
+        "value": "none",
+        "description": "No other LPG connection should exist in the same household."
+      },
+      {
+        "type": "economic_status",
+        "operator": "must_match",
+        "value": "poor_household_deprivation_declaration",
+        "description": "Applicant must satisfy the prescribed poor-household criteria."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "lpg_connection",
+        "description": "Deposit-free LPG connection assistance as per applicable scheme provisions.",
+        "amount": null,
+        "frequency": "one_time"
+      }
+    ],
+    "documents": [
+      {"name": "Applicant Aadhaar", "mandatory": 1},
+      {"name": "Ration Card or Family Composition Proof", "mandatory": 1},
+      {"name": "Bank Account Details", "mandatory": 1},
+      {"name": "KYC Application Form", "mandatory": 1},
+      {"name": "Deprivation Declaration", "mandatory": 1},
+      {"name": "Address Proof if different from Aadhaar", "mandatory": 0}
+    ],
+    "steps": [
+      {"instruction": "Visit the official PMUY portal."},
+      {"instruction": "Choose a nearby LPG distributor."},
+      {"instruction": "Complete the application and KYC form."},
+      {"instruction": "Submit the required documents and declaration."},
+      {"instruction": "Follow the distributor's application verification process."}
+    ],
+    "sources": [
+      {
+        "name": "PMUY Official Eligibility and Documents",
+        "url": "https://www.pmuy.gov.in/ujjwala2.html",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "ESHRAM",
+    "scheme_name": "e-Shram Registration",
+    "description": "National database and registration facility for eligible unorganised workers to facilitate access to social security and welfare schemes.",
+    "category": "Employment and Labour",
+    "subcategory": "Unorganised Worker Registration",
+    "government_level": "Central",
+    "applicable_states": ["ALL"],
+    "ministry": "Ministry of Labour and Employment",
+    "target_beneficiaries": ["Unorganised Workers"],
+    "scheme_status": "active",
+    "application_url": "https://eshram.gov.in/",
+    "rules": [
+      {
+        "type": "min_age",
+        "operator": "greater_than_or_equal",
+        "value": "16",
+        "description": "Worker must be at least 16 years old."
+      },
+      {
+        "type": "max_age",
+        "operator": "less_than_or_equal",
+        "value": "59",
+        "description": "Worker must be within the prescribed registration age range."
+      },
+      {
+        "type": "occupation",
+        "operator": "must_be",
+        "value": "unorganised_worker",
+        "description": "Applicant must qualify as an unorganised worker."
+      },
+      {
+        "type": "social_security_membership",
+        "operator": "must_not_have",
+        "value": "excluded_membership",
+        "description": "Must satisfy applicable EPFO, ESIC and government-funded NPS exclusion conditions."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "registration",
+        "description": "12-digit Universal Account Number and access facilitation for social security and welfare schemes.",
+        "amount": null,
+        "frequency": "one_time_registration"
+      }
+    ],
+    "documents": [
+      {"name": "Aadhaar Number", "mandatory": 1},
+      {"name": "Aadhaar-linked Mobile Number", "mandatory": 1},
+      {"name": "Savings Bank Account and IFSC Details", "mandatory": 1}
+    ],
+    "steps": [
+      {"instruction": "Visit the official e-Shram portal."},
+      {"instruction": "Choose registration and complete the required authentication."},
+      {"instruction": "Enter occupation, address and bank details."},
+      {"instruction": "Submit the registration form."},
+      {"instruction": "Obtain the Universal Account Number after successful registration."}
+    ],
+    "sources": [
+      {
+        "name": "e-Shram Objectives and Eligibility",
+        "url": "https://eshram.gov.in/e-shram-objectives?page=1",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "e-Shram FAQs",
+        "url": "https://eshram.gov.in/faqs",
+        "type": "official_faq"
+      }
+    ]
+  }
+]
