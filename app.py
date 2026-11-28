@@ -1,81 +1,32 @@
-"""
-JanSarthi backend entry point.
+import streamlit as st
+from voice_ai import process_audio
 
-    python app.py            # dev server
-    gunicorn 'app:create_app()'   # production
+st.title("🎙️ Bharat Voice AI")
+st.write("Speak in your regional language (Hindi, Tamil, Telugu, Bengali, Marathi, English) and share your **age, income, state, and occupation**.")
 
-Run `python -c "from db import init_db; init_db()"` once (or just start
-the app — create_app() calls it automatically if the DB file is absent)
-to create instance/jansarthi.db from schema.sql.
-"""
-import os
+# Built-in browser microphone recorder
+audio_value = st.audio_input("Tap the mic and speak")
 
-from flask import Flask, jsonify
-from flask_cors import CORS
-from werkzeug.exceptions import HTTPException
+if audio_value:
+    with open("user_input.wav", "wb") as f:
+        f.write(audio_value.read())
 
-from auth import auth_bp
-from db import DB_PATH, close_db, init_db
-from details_api import details_bp
-from family_api import family_bp
-from households_api import households_bp, meta_bp
-from recommendations_api import recommendations_bp
-from schemes_api import schemes_bp
-from validators import ValidationError
+    with st.spinner("Listening, extracting details, and generating voice reply..."):
+        result = process_audio("user_input.wav")
+        data = result["data"]
 
+    st.subheader("🗣️ What You Said")
+    st.info(f"**Transcript ({data['language_code']}):** {data['transcript']}")
 
-def create_app():
-    app = Flask(__name__)
-    app.config["SECRET_KEY"] = os.environ.get("JANSARTHI_SECRET_KEY", "dev-only-change-me")
-    app.config["JSON_SORT_KEYS"] = False
+    st.subheader("📋 Extracted Structured Data")
+    st.json({
+        "age": data["age"],
+        "income": data["income"],
+        "state": data["state"],
+        "occupation": data["occupation"],
+        "is_complete": data["is_complete"]
+    })
 
-    if app.config["SECRET_KEY"] == "dev-only-change-me" and os.environ.get("FLASK_ENV") == "production":
-        raise RuntimeError("JANSARTHI_SECRET_KEY must be set in production")
-
-    # CORS: restrict to the frontend origin(s) via env var, comma-separated.
-    # Example: CORS_ORIGINS="https://jansarthi.vercel.app,http://localhost:5173"
-    cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
-    CORS(
-        app,
-        resources={r"/api/*": {"origins": cors_origins}},
-        supports_credentials=False,
-        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Authorization"],
-    )
-
-    if not DB_PATH.exists():
-        init_db()
-
-    app.teardown_appcontext(close_db)
-
-    app.register_blueprint(auth_bp)
-    app.register_blueprint(households_bp)
-    app.register_blueprint(meta_bp)
-    app.register_blueprint(family_bp)
-    app.register_blueprint(details_bp)
-    app.register_blueprint(schemes_bp)
-    app.register_blueprint(recommendations_bp)
-
-    @app.errorhandler(ValidationError)
-    def handle_validation_error(err):
-        return jsonify(err.to_dict()), 400
-
-    @app.errorhandler(HTTPException)
-    def handle_http_exception(err):
-        return jsonify({"error": err.description}), err.code
-
-    @app.errorhandler(Exception)
-    def handle_unexpected(err):
-        app.logger.exception("Unhandled error")
-        # Never leak stack traces / internal SQL to clients.
-        return jsonify({"error": "Internal server error"}), 500
-
-    @app.get("/api/health")
-    def health():
-        return jsonify({"status": "ok"})
-
-    return app
-
-
-if __name__ == "__main__":
-    create_app().run(debug=True, port=5000)
+    st.subheader("🔊 Spoken Response")
+    st.success(data["reply_message"])
+    st.audio(result["audio_path"], autoplay=True)
