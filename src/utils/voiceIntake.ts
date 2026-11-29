@@ -1,13 +1,39 @@
 import type { Lang } from '../i18n/messages';
 import { MOCK_STATES_AND_UTS } from '../mock/statesData';
 import type {
+  FamilyMember,
+  GenderOption,
   HouseholdProfile,
   IncomePeriod,
   IncomeSourceOption,
   OccupationOption,
   StateInfo,
 } from '../types';
-import { syncOccupationsWithMembers } from './householdCalculations';
+import {
+  createDefaultMember,
+  isPregnancyStatusRelevant,
+  syncOccupationsWithMembers,
+} from './householdCalculations';
+
+export type VoiceRelationship =
+  | 'self'
+  | 'wife'
+  | 'husband'
+  | 'son'
+  | 'daughter'
+  | 'father'
+  | 'mother'
+  | 'brother'
+  | 'sister'
+  | 'other';
+
+export interface VoicePerson {
+  name: string | null;
+  relationship: VoiceRelationship;
+  age: number | null;
+  gender: GenderOption | null;
+  occupation: OccupationOption | null;
+}
 
 export interface ParsedHouseholdVoice {
   age: number | null;
@@ -16,6 +42,7 @@ export interface ParsedHouseholdVoice {
   stateSlug: string | null;
   stateName: string | null;
   occupation: OccupationOption | null;
+  people: VoicePerson[];
   missing: Array<'age' | 'income' | 'state' | 'occupation'>;
 }
 
@@ -250,6 +277,154 @@ const NEED: Record<Lang, (bits: string) => string> = {
   as: (bits) => `অনুগ্ৰহ কৰি ${bits}ও কওক।`,
 };
 
+const HINDI_NUMBER_WORDS: Record<string, string> = {
+  शून्य: '0',
+  एक: '1',
+  दो: '2',
+  तीन: '3',
+  चार: '4',
+  पाँच: '5',
+  पांच: '5',
+  छह: '6',
+  छे: '6',
+  सात: '7',
+  आठ: '8',
+  नौ: '9',
+  दस: '10',
+  ग्यारह: '11',
+  बारह: '12',
+  तेरह: '13',
+  चौदह: '14',
+  पंद्रह: '15',
+  पन्द्रह: '15',
+  सोलह: '16',
+  सत्रह: '17',
+  अठारह: '18',
+  उन्नीस: '19',
+  बीस: '20',
+  इक्कीस: '21',
+  बाईस: '22',
+  तेईस: '23',
+  चौबीस: '24',
+  पच्चीस: '25',
+  छब्बीस: '26',
+  सत्ताईस: '27',
+  अट्ठाईस: '28',
+  उनतीस: '29',
+  तीस: '30',
+  इकतीस: '31',
+  बत्तीस: '32',
+  तैंतीस: '33',
+  तेंतीस: '33',
+  चौंतीस: '34',
+  पैंतीस: '35',
+  छत्तीस: '36',
+  सैंतीस: '37',
+  अड़तीस: '38',
+  उनतालीस: '39',
+  चालीस: '40',
+  पचास: '50',
+  साठ: '60',
+  सत्तर: '70',
+  अस्सी: '80',
+  नब्बे: '90',
+  सौ: '100',
+};
+
+const RELATION_WORDS: Record<string, VoiceRelationship> = {
+  self: 'self',
+  myself: 'self',
+  applicant: 'self',
+  wife: 'wife',
+  husband: 'husband',
+  son: 'son',
+  daughter: 'daughter',
+  father: 'father',
+  mother: 'mother',
+  brother: 'brother',
+  sister: 'sister',
+  पत्नी: 'wife',
+  पति: 'husband',
+  बेटा: 'son',
+  बेटे: 'son',
+  पुत्र: 'son',
+  बेटी: 'daughter',
+  पुत्री: 'daughter',
+  पिता: 'father',
+  माता: 'mother',
+  माँ: 'mother',
+  भाई: 'brother',
+  बहन: 'sister',
+};
+
+const RELATION_LABEL: Record<VoiceRelationship, string> = {
+  self: 'Self',
+  wife: 'Wife',
+  husband: 'Husband',
+  son: 'Son',
+  daughter: 'Daughter',
+  father: 'Father',
+  mother: 'Mother',
+  brother: 'Brother',
+  sister: 'Sister',
+  other: 'Relative',
+};
+
+const NAME_STOP = new Set([
+  'years',
+  'year',
+  'old',
+  'aged',
+  'age',
+  'farmer',
+  'student',
+  'male',
+  'female',
+  'from',
+  'living',
+  'live',
+  'lives',
+  'work',
+  'working',
+  'and',
+  'with',
+  'income',
+  'rupees',
+  'the',
+  'not',
+  'also',
+  'house',
+  'household',
+  'people',
+  'हूँ',
+  'हूं',
+  'है',
+  'हैं',
+  'किसान',
+  'साल',
+  'वर्ष',
+  'का',
+  'की',
+  'के',
+  'में',
+  'रहता',
+  'रहती',
+  'काम',
+  'करता',
+  'करती',
+  'एक',
+  'लोग',
+  'सदस्य',
+  'उम्र',
+  'उमर',
+  'आय',
+  'रुपये',
+  'वाला',
+  'वाली',
+  'सालाना',
+  'घर',
+]);
+
 function foldDigits(input: string): string {
   const groups = [
     '०१२३४५६७८९',
@@ -272,12 +447,18 @@ function foldDigits(input: string): string {
   return out;
 }
 
+function replaceHindiNumberWords(input: string): string {
+  return input.replace(/[\p{L}\p{M}]+/gu, (word) => HINDI_NUMBER_WORDS[word] ?? word);
+}
+
 function normalize(input: string): string {
-  return foldDigits(input)
-    .replace(/(\d),(?=\d)/g, '$1')
+  return replaceHindiNumberWords(
+    foldDigits(input)
+      .replace(/(\d),(?=\d)/g, '$1')
+      .toLowerCase()
+  )
     .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
+    .trim();
 }
 
 function escapeReg(value: string): string {
@@ -379,6 +560,229 @@ function extractAge(text: string): number | null {
   return age;
 }
 
+function clampAge(value: number | null | undefined): number | null {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > 120) return null;
+  return value;
+}
+
+function presentName(name: string): string {
+  if (/^[\u0000-\u007f]+$/.test(name)) {
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+  return name;
+}
+
+function acceptablePersonName(name: string, states: StateInfo[]): boolean {
+  const folded = name.trim().toLowerCase();
+  if (folded.length < 2) return false;
+  if (NAME_STOP.has(folded) || NAME_STOP.has(name.trim())) return false;
+  if (RELATION_WORDS[folded] || RELATION_WORDS[name.trim()]) return false;
+  if (matchOccupation(folded)) return false;
+  if (matchState(folded, states)) return false;
+  return true;
+}
+
+function relationshipOf(
+  value: string | null | undefined,
+  stated: GenderOption | null = null
+): VoiceRelationship | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  const folded = trimmed.toLowerCase();
+  if (folded === 'spouse') {
+    if (stated === 'Male') return 'husband';
+    if (stated === 'Female') return 'wife';
+    return 'other';
+  }
+  return RELATION_WORDS[trimmed] ?? RELATION_WORDS[folded] ?? null;
+}
+
+function genderFor(relationship: VoiceRelationship, stated: GenderOption | null): GenderOption | null {
+  if (stated) return stated;
+  if (
+    relationship === 'wife' ||
+    relationship === 'daughter' ||
+    relationship === 'mother' ||
+    relationship === 'sister'
+  ) {
+    return 'Female';
+  }
+  if (
+    relationship === 'husband' ||
+    relationship === 'son' ||
+    relationship === 'father' ||
+    relationship === 'brother'
+  ) {
+    return 'Male';
+  }
+  return null;
+}
+
+function statedGender(value: string | null | undefined): GenderOption | null {
+  const folded = (value || '').trim().toLowerCase();
+  if (folded === 'male' || folded === 'पुरुष' || folded === 'm') return 'Male';
+  if (folded === 'female' || folded === 'महिला' || folded === 'स्त्री' || folded === 'f') return 'Female';
+  if (folded === 'other') return 'Other';
+  if (folded === 'prefer not to disclose') return 'Prefer not to disclose';
+  return null;
+}
+
+function blankRanges(text: string, ranges: Array<{ start: number; end: number }>): string {
+  const chars = Array.from(text);
+  for (const range of ranges) {
+    for (let index = range.start; index < range.end && index < chars.length; index += 1) {
+      chars[index] = ' ';
+    }
+  }
+  return chars.join('');
+}
+
+function firstLooseAge(text: string): number | null {
+  const pattern = /(?:^|[^\d])(\d{1,3})(?!\d)/g;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text))) {
+    const age = clampAge(Number(match[1]));
+    if (age != null) return age;
+  }
+  return null;
+}
+
+interface FoundRelative {
+  relationship: VoiceRelationship;
+  name: string | null;
+  age: number | null;
+  occupation: OccupationOption | null;
+  start: number;
+  end: number;
+}
+
+function extractRelatives(text: string, states: StateInfo[]): FoundRelative[] {
+  const patterns = [
+    /\bmy\s+(daughter|husband|wife|father|mother|brother|sister|son)\s+([a-z][a-z-]{1,})(?:\s+is\s+(\d{1,3}))?/gi,
+    /(?:मेरी|मेरा|मेरे)\s+(बेटी|पुत्री|पत्नी|पति|पिता|माता|माँ|भाई|बहन|बेटे|पुत्र|बेटा)\s+([\u0900-\u097F]{2,})(?:\s*(\d{1,3}))?/g,
+  ];
+  const found: FoundRelative[] = [];
+  const covered: Array<{ start: number; end: number }> = [];
+  for (const pattern of patterns) {
+    pattern.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text))) {
+      const start = match.index ?? 0;
+      const end = start + match[0].length;
+      if (covered.some((range) => start < range.end && end > range.start)) continue;
+      const relationship = relationshipOf(match[1]);
+      if (!relationship || relationship === 'self') continue;
+      const rawName = match[2]?.trim() ?? '';
+      const name = rawName && acceptablePersonName(rawName, states) ? presentName(rawName) : null;
+      const age = clampAge(match[3] ? Number(match[3]) : null);
+      if (!name && age == null) continue;
+      const clauseEnd = (() => {
+        const window = text.slice(start, start + 80);
+        const stop = window.search(/[।.]/);
+        return start + (stop === -1 ? window.length : stop);
+      })();
+      found.push({
+        relationship,
+        name,
+        age,
+        occupation: matchOccupation(text.slice(start, clauseEnd)),
+        start,
+        end: clauseEnd,
+      });
+      covered.push({ start, end });
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+function extractHeadName(
+  text: string,
+  states: StateInfo[]
+): { name: string | null; age: number | null } {
+  const patterns = [
+    /(?:\bi am\b|\bi'm\b|\bmy name is\b)\s+([a-z][a-z-]{1,})(?:\s*,?\s*(\d{1,3}))?/gi,
+    /(?:मेरा नाम|मैं)\s+([\u0900-\u097F]{2,})(?:\s+(?:हूँ|हूं|है))?(?:\s*,?\s*(\d{1,3}))?/g,
+  ];
+  for (const pattern of patterns) {
+    pattern.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text))) {
+      const rawName = match[1]?.trim() ?? '';
+      if (!acceptablePersonName(rawName, states)) continue;
+      return { name: presentName(rawName), age: clampAge(match[2] ? Number(match[2]) : null) };
+    }
+  }
+  return { name: null, age: null };
+}
+
+function buildPeople(
+  headName: string | null,
+  headAge: number | null,
+  headOccupation: OccupationOption | null,
+  relatives: FoundRelative[]
+): VoicePerson[] {
+  const described = Boolean(headName) || headAge != null || headOccupation != null || relatives.length > 0;
+  if (!described) return [];
+  return [
+    {
+      name: headName,
+      relationship: 'self',
+      age: headAge,
+      gender: null,
+      occupation: headOccupation,
+    },
+    ...relatives.map((relative) => ({
+      name: relative.name,
+      relationship: relative.relationship,
+      age: relative.age,
+      gender: genderFor(relative.relationship, null),
+      occupation: relative.occupation,
+    })),
+  ];
+}
+
+export function orderVoicePeople(people: VoicePerson[]): VoicePerson[] {
+  if (people.length === 0) return [];
+  const selfIndex = people.findIndex((person) => person.relationship === 'self');
+  const ordered = selfIndex <= 0 ? people : [people[selfIndex], ...people.filter((_, index) => index !== selfIndex)];
+  const [first, ...rest] = ordered;
+  return [{ ...first, relationship: first.relationship === 'other' ? 'self' : first.relationship }, ...rest];
+}
+
+function personLabel(person: VoicePerson, isHead: boolean, existing: string): string {
+  const name = person.name?.trim() ?? '';
+  const relation = RELATION_LABEL[person.relationship];
+  if (isHead) {
+    if (name) return `${name} (Self)`;
+    return existing.trim() || 'Self (Applicant)';
+  }
+  if (name && relation && person.relationship !== 'other') return `${name} (${relation})`;
+  if (name) return name;
+  if (relation) return relation;
+  return existing.trim();
+}
+
+function normalizeVoicePerson(
+  input: {
+    name?: string | null;
+    relationship?: string | null;
+    age?: number | null;
+    gender?: string | null;
+    occupation?: string | null;
+  },
+  states: StateInfo[]
+): VoicePerson | null {
+  const stated = statedGender(input.gender);
+  const relationship = relationshipOf(input.relationship, stated) ?? 'other';
+  const rawName = input.name?.trim() ?? '';
+  const name = rawName && acceptablePersonName(rawName, states) ? presentName(rawName) : null;
+  const age = clampAge(typeof input.age === 'number' ? Math.round(input.age) : null);
+  const occupation = input.occupation ? matchOccupation(normalize(input.occupation)) : null;
+  const gender = genderFor(relationship, stated);
+  if (!name && age == null && !occupation && relationship === 'other') return null;
+  return { name, relationship, age, gender, occupation };
+}
+
 function finalize(partial: Omit<ParsedHouseholdVoice, 'missing'>): ParsedHouseholdVoice {
   const missing: ParsedHouseholdVoice['missing'] = [];
   if (partial.age == null) missing.push('age');
@@ -394,12 +798,16 @@ export function parseHouseholdUtterance(
 ): ParsedHouseholdVoice {
   const text = normalize(transcript);
   const income = extractIncome(text);
-  const masked = income
-    ? `${text.slice(0, income.start)} ${text.slice(income.end)}`
-    : text;
-  const age = extractAge(masked);
+  const withoutIncome = income ? `${text.slice(0, income.start)} ${text.slice(income.end)}` : text;
+  const relatives = extractRelatives(withoutIncome, states);
+  const withoutPeople = blankRanges(withoutIncome, relatives).replace(
+    /\d{1,2}\s*(?:people|persons|members|लोगों|लोग|सदस्य)/gi,
+    ' '
+  );
+  const head = extractHeadName(withoutPeople, states);
+  const age = head.age ?? extractAge(withoutPeople) ?? firstLooseAge(withoutPeople);
+  const occupation = matchOccupation(withoutPeople);
   const state = matchState(text, states);
-  const occupation = matchOccupation(text);
   return finalize({
     age,
     income: income?.amount ?? null,
@@ -407,6 +815,7 @@ export function parseHouseholdUtterance(
     stateSlug: state?.slug ?? null,
     stateName: state?.name ?? null,
     occupation,
+    people: buildPeople(head.name, age, occupation, relatives),
   });
 }
 
@@ -416,6 +825,13 @@ export function parseStructuredVoiceFields(
     income?: number | null;
     state?: string | null;
     occupation?: string | null;
+    people?: Array<{
+      name?: string | null;
+      relationship?: string | null;
+      age?: number | null;
+      gender?: string | null;
+      occupation?: string | null;
+    }> | null;
   },
   states: StateInfo[] = MOCK_STATES_AND_UTS
 ): ParsedHouseholdVoice {
@@ -427,13 +843,26 @@ export function parseStructuredVoiceFields(
       : null;
   const state = input.state ? matchState(normalize(input.state), states) : null;
   const occupation = input.occupation ? matchOccupation(normalize(input.occupation)) : null;
+  const people = Array.isArray(input.people)
+    ? orderVoicePeople(
+        input.people
+          .map((person) => normalizeVoicePerson(person, states))
+          .filter((person): person is VoicePerson => person != null)
+      )
+    : [];
+  if (people[0]?.relationship === 'self') {
+    if (people[0].age == null && age != null) people[0] = { ...people[0], age };
+    if (!people[0].occupation && occupation) people[0] = { ...people[0], occupation };
+  }
+  const speaker = people.find((person) => person.relationship === 'self') ?? people[0];
   return finalize({
-    age,
+    age: speaker?.age ?? age,
     income,
     incomePeriod: 'annual',
     stateSlug: state?.slug ?? null,
     stateName: state?.name ?? null,
-    occupation,
+    occupation: speaker?.occupation ?? occupation,
+    people,
   });
 }
 
@@ -450,6 +879,7 @@ export function mergeParsedVoice(
     stateSlug: usePreferredState ? preferred.stateSlug : fallback.stateSlug,
     stateName: usePreferredState ? preferred.stateName : fallback.stateName,
     occupation: preferred.occupation ?? fallback.occupation,
+    people: preferred.people.length > 0 ? preferred.people : fallback.people,
   });
 }
 
@@ -492,54 +922,155 @@ function incomeSourceFor(occupation: OccupationOption): IncomeSourceOption {
   }
 }
 
+function withSpokenLocation(
+  profile: HouseholdProfile,
+  parsed: ParsedHouseholdVoice
+): HouseholdProfile['locations'] {
+  if (!parsed.stateSlug) return profile.locations;
+  const permanent = {
+    ...profile.locations.permanent,
+    stateSlug: parsed.stateSlug,
+    stateName: parsed.stateName ?? profile.locations.permanent.stateName,
+  };
+  return {
+    ...profile.locations,
+    permanent,
+    current: profile.locations.currentSameAsPermanent ? { ...permanent } : profile.locations.current,
+  };
+}
+
+function applySpokenPerson(
+  base: FamilyMember,
+  person: VoicePerson,
+  isHead: boolean,
+  spousePresent: boolean
+): FamilyMember {
+  const next: FamilyMember = {
+    ...base,
+    nameOrRelationship: personLabel(person, isHead, base.nameOrRelationship),
+  };
+  if (person.age != null) next.age = person.age;
+  if (person.gender) next.gender = person.gender;
+  else if (!isHead) next.gender = 'Prefer not to disclose';
+  if (person.relationship === 'wife' || person.relationship === 'husband' || (isHead && spousePresent)) {
+    next.maritalStatus = 'Married';
+  }
+  if (person.occupation === 'Student') next.isStudent = 'Yes';
+  if (!isPregnancyStatusRelevant(next)) next.pregnancyStatus = '';
+  return next;
+}
+
 export function applyVoiceFields(
   profile: HouseholdProfile,
   parsed: ParsedHouseholdVoice
 ): HouseholdProfile {
   const headId = profile.householdHeadMemberId || profile.members[0]?.id;
   if (!headId) return profile;
+  const ordered = orderVoicePeople(parsed.people);
+  if (ordered.length === 0) {
+    const members = profile.members.map((member) => {
+      if (member.id !== headId || parsed.age == null) return member;
+      return { ...member, age: parsed.age };
+    });
+    const occupations = syncOccupationsWithMembers(members, profile.occupations).map((record) => {
+      if (record.memberId !== headId) return record;
+      const occupation = parsed.occupation || record.occupation;
+      const income =
+        parsed.income == null
+          ? record.income
+          : {
+              ...record.income,
+              amount: parsed.income,
+              period: parsed.incomePeriod,
+              source: occupation ? incomeSourceFor(occupation) : record.income.source,
+              notApplicableOrUnknown: false,
+            };
+      return {
+        ...record,
+        occupation,
+        employmentStatus: parsed.occupation ? employmentFor(parsed.occupation) : record.employmentStatus,
+        income,
+      };
+    });
+    return { ...profile, members, occupations, locations: withSpokenLocation(profile, parsed) };
+  }
 
-  const members = profile.members.map((member) => {
-    if (member.id !== headId || parsed.age == null) return member;
-    return { ...member, age: parsed.age };
+  const existingHead = profile.members.find((member) => member.id === headId) ?? profile.members[0];
+  const spousePresent = ordered.some(
+    (person) => person.relationship === 'wife' || person.relationship === 'husband'
+  );
+  const members = ordered.slice(0, 20).map((person, index) => {
+    const isHead = index === 0;
+    const existing = profile.members[index];
+    const base =
+      isHead
+        ? { ...existingHead, id: existingHead.id }
+        : existing && existing.id !== existingHead.id
+          ? { ...existing }
+          : createDefaultMember(index + 1, false);
+    return applySpokenPerson(base, person, isHead, spousePresent);
   });
-
-  const occupations = syncOccupationsWithMembers(members, profile.occupations).map((record) => {
-    if (record.memberId !== headId) return record;
-    const occupation = parsed.occupation || record.occupation;
-    const income =
-      parsed.income == null
+  const occupations = syncOccupationsWithMembers(members, profile.occupations).map((record, index) => {
+    const person = ordered[index];
+    const isHead = index === 0;
+    const spokenOccupation = person?.occupation || (isHead ? parsed.occupation : null);
+    if (!spokenOccupation) {
+      if (!isHead) {
+        return {
+          ...record,
+          occupation: '' as OccupationOption,
+          employmentStatus: '' as const,
+          income: {
+            amount: '' as const,
+            period: 'annual' as const,
+            source: '' as const,
+            notApplicableOrUnknown: false,
+          },
+        };
+      }
+      const income =
+        parsed.income == null
+          ? record.income
+          : {
+              ...record.income,
+              amount: parsed.income,
+              period: parsed.incomePeriod,
+              source: record.income.source,
+              notApplicableOrUnknown: false,
+            };
+      return { ...record, income };
+    }
+    const income = isHead
+      ? parsed.income == null
         ? record.income
         : {
             ...record.income,
             amount: parsed.income,
             period: parsed.incomePeriod,
-            source: occupation ? incomeSourceFor(occupation) : record.income.source,
+            source: incomeSourceFor(spokenOccupation),
             notApplicableOrUnknown: false,
-          };
+          }
+      : {
+          amount: '' as const,
+          period: 'annual' as const,
+          source: incomeSourceFor(spokenOccupation),
+          notApplicableOrUnknown: spokenOccupation === 'Student',
+        };
     return {
       ...record,
-      occupation,
-      employmentStatus: parsed.occupation ? employmentFor(parsed.occupation) : record.employmentStatus,
+      occupation: spokenOccupation,
+      employmentStatus: employmentFor(spokenOccupation),
       income,
     };
   });
 
-  let locations = profile.locations;
-  if (parsed.stateSlug) {
-    const permanent = {
-      ...locations.permanent,
-      stateSlug: parsed.stateSlug,
-      stateName: parsed.stateName ?? locations.permanent.stateName,
-    };
-    locations = {
-      ...locations,
-      permanent,
-      current: locations.currentSameAsPermanent ? { ...permanent } : locations.current,
-    };
-  }
-
-  return { ...profile, members, occupations, locations };
+  return {
+    ...profile,
+    householdHeadMemberId: members[0]?.id ?? headId,
+    members,
+    occupations,
+    locations: withSpokenLocation(profile, parsed),
+  };
 }
 
 function joinList(lang: Lang, items: string[]): string {

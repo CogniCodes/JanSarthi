@@ -133,7 +133,7 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
     setNotice(null);
     let gemini: GeminiVoiceReply | null = null;
     if (voiceStatus?.reachable && voiceStatus.geminiConfigured) {
-      gemini = await requestGeminiReply(spoken, lang, states);
+      gemini = await requestGeminiReply(spoken, speechLang, states);
     }
     fillFromTranscript(spoken, gemini);
   }
@@ -143,7 +143,7 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
     setNotice(null);
     try {
       const wav = await recordingToWav(blob).catch(() => blob);
-      const gemini = await requestGeminiAudio(wav, lang, states);
+      const gemini = await requestGeminiAudio(wav, speechLang, states);
       if (!mountedRef.current) return;
       if (gemini.transcript) {
         setTranscript(gemini.transcript);

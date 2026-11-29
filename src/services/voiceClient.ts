@@ -66,6 +66,13 @@ interface VoiceProcessBody {
     income?: number | null;
     state?: string | null;
     occupation?: string | null;
+    people?: Array<{
+      name?: string | null;
+      relationship?: string | null;
+      age?: number | null;
+      gender?: string | null;
+      occupation?: string | null;
+    }> | null;
   };
 }
 
@@ -80,6 +87,7 @@ function readVoiceProcessBody(body: VoiceProcessBody, states: StateInfo[]): Gemi
         income: body.data?.income,
         state: body.data?.state,
         occupation: body.data?.occupation,
+        people: body.data?.people,
       },
       states
     ),

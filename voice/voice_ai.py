@@ -3,8 +3,7 @@ from pathlib import Path
 
 from google import genai
 from google.genai import types
-from gtts import gTTS
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 VOICE_DIR = Path(__file__).resolve().parent
 REPLY_AUDIO = VOICE_DIR / "reply.mp3"
@@ -12,13 +11,22 @@ REPLY_AUDIO = VOICE_DIR / "reply.mp3"
 _client = None
 
 
+class HouseholdPerson(BaseModel):
+    name: str | None = None
+    relationship: str | None = None
+    age: int | None = None
+    gender: str | None = None
+    occupation: str | None = None
+
+
 class UserProfile(BaseModel):
     transcript: str
     language_code: str  # e.g. 'hi', 'ta', 'te', 'bn', 'en'
-    age: int | None
-    income: int | None
-    state: str | None
-    occupation: str | None
+    age: int | None = None
+    income: int | None = None
+    state: str | None = None
+    occupation: str | None = None
+    people: list[HouseholdPerson] = Field(default_factory=list)
     is_complete: bool
     reply_message: str
 
@@ -33,8 +41,6 @@ def get_client():
     return _client
 
 
-GTTS_LANGS = {"en", "hi", "mr", "bn", "ta", "te", "gu", "kn", "ml", "pa"}
-
 SITE_LANGUAGE_CODES = ("en", "hi", "mr", "bn", "ta", "te", "gu", "kn", "ml", "or", "pa", "as")
 
 
@@ -46,15 +52,13 @@ def normalize_language(language_code: str | None) -> str:
 
 
 def save_reply_audio(text: str, language_code: str) -> str | None:
-    """Save a gTTS reply when that language is supported. Odia and Assamese are left to the browser."""
-    lang = normalize_language(language_code)
-    if lang not in GTTS_LANGS:
-        return None
-    try:
-        gTTS(text=text, lang=lang, slow=False).save(REPLY_AUDIO)
-    except Exception:
-        return None
-    return str(REPLY_AUDIO)
+    """The browser speaks reply text. Do not synthesize an audio file on this path.
+
+    gTTS fetches language data from Google with no timeout. That returns quickly for
+    English and stalls for Hindi until the serverless platform drops the connection.
+    """
+    del text, language_code
+    return None
 
 
 LANGUAGE_NAMES = {
@@ -105,14 +109,25 @@ def _profile_prompt(language_code: str, transcript: str | None = None) -> str:
         )
     return f"""
     {source}The citizen selected language code '{language_code}' ({language_name}).
-    1. Put the spoken words in 'transcript'. Keep an empty transcript only if the audio has no speech.
+    The speech is in {language_name}. Transcribe it in {language_name}. Do not translate the transcript into English.
+    1. Put the spoken words in 'transcript' in {language_name}. Keep an empty transcript only if the audio has no speech.
     2. Set language_code to '{language_code}'.
-    3. Extract 'age', annual 'income' in INR, Indian 'state', and 'occupation' if mentioned.
-       If income is given per month, convert it to an annual amount.
-    4. Set 'is_complete' to True ONLY if all 4 fields (age, income, state, occupation) are provided.
-    5. Write a polite 'reply_message' in {language_name}:
-       - If any of the 4 fields are missing, ask for the missing details.
-       - If all 4 are present, confirm their profile back to them.
+    3. Extract the speaker's 'age', annual household 'income' in INR, Indian 'state', and the speaker's 'occupation' when they were said.
+       If income is given per month, convert it to an annual amount. Use null for anything that was not said.
+    4. Fill 'people' with every person who was described, including the speaker. This list is the household member count.
+       Put the speaker first with relationship "self".
+       For each person, include only facts that were spoken:
+       - name, copied as spoken
+       - relationship in English: self, wife, husband, son, daughter, father, mother, brother, sister
+       - age as an integer, or null
+       - gender "Male" or "Female" only when it was stated or is clear from the relationship word, otherwise null
+       - occupation in English (Farmer, Homemaker, Student, Labourer, and so on), or null
+       Do not invent people, names, ages, genders, or jobs.
+    5. Set 'is_complete' to True ONLY if all 4 speaker fields (age, income, state, occupation) are provided.
+    6. Write a polite 'reply_message' in {language_name}:
+       - If any of the 4 speaker fields are missing, ask for the missing details.
+       - If people besides the speaker were described, confirm each person's name, relationship, and age.
+       - If all 4 speaker fields are present, confirm the profile back to them.
     """
 
 
@@ -137,10 +152,11 @@ def _profile_from_response(response, fallback_transcript: str | None = None) -> 
 
 
 def _result_from_profile(profile: UserProfile, language_code: str) -> dict:
-    audio_path = save_reply_audio(profile.reply_message, language_code or profile.language_code)
     data = profile.model_dump()
     data["language_code"] = normalize_language(language_code or profile.language_code)
-    return {"data": data, "audio_path": audio_path}
+    data["people"] = data.get("people") or []
+    # speechSynthesis in the browser speaks reply_message. Skip gTTS so Hindi cannot hang the response.
+    return {"data": data, "audio_path": save_reply_audio(profile.reply_message, data["language_code"])}
 
 
 def _generate_profile(contents, fallback_transcript: str | None = None) -> UserProfile:
