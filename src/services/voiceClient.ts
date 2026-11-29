@@ -8,6 +8,7 @@ export interface VoiceServiceStatus {
 }
 
 export interface GeminiVoiceReply {
+  transcript: string;
   reply: string;
   audioUrl: string | null;
   parsed: ParsedHouseholdVoice;
@@ -47,32 +48,70 @@ export async function requestGeminiReply(
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) return null;
-    const body = (await response.json()) as {
-      audio_url?: string | null;
-      data?: {
-        reply_message?: string;
-        age?: number | null;
-        income?: number | null;
-        state?: string | null;
-        occupation?: string | null;
-      };
-    };
-    const reply = body.data?.reply_message?.trim();
-    if (!reply) return null;
-    return {
-      reply,
-      audioUrl: body.audio_url ?? null,
-      parsed: parseStructuredVoiceFields(
-        {
-          age: body.data?.age,
-          income: body.data?.income,
-          state: body.data?.state,
-          occupation: body.data?.occupation,
-        },
-        states
-      ),
-    };
+    const body = (await response.json()) as VoiceProcessBody;
+    const parsedBody = readVoiceProcessBody(body, states);
+    if (!parsedBody.reply && !parsedBody.transcript) return null;
+    return parsedBody;
   } catch {
     return null;
   }
+}
+
+interface VoiceProcessBody {
+  audio_url?: string | null;
+  data?: {
+    transcript?: string | null;
+    reply_message?: string | null;
+    age?: number | null;
+    income?: number | null;
+    state?: string | null;
+    occupation?: string | null;
+  };
+}
+
+function readVoiceProcessBody(body: VoiceProcessBody, states: StateInfo[]): GeminiVoiceReply {
+  return {
+    transcript: body.data?.transcript?.trim() ?? '',
+    reply: body.data?.reply_message?.trim() ?? '',
+    audioUrl: body.audio_url ?? null,
+    parsed: parseStructuredVoiceFields(
+      {
+        age: body.data?.age,
+        income: body.data?.income,
+        state: body.data?.state,
+        occupation: body.data?.occupation,
+      },
+      states
+    ),
+  };
+}
+
+export async function requestGeminiAudio(
+  audio: Blob,
+  languageCode: string,
+  states: StateInfo[]
+): Promise<GeminiVoiceReply> {
+  const form = new FormData();
+  const isWav = audio.type.includes('wav');
+  form.append('file', audio, isWav ? 'speech.wav' : 'speech.webm');
+  form.append('language_code', languageCode);
+  let response: Response;
+  try {
+    response = await fetch('/voice-api/process-voice/', {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(60000),
+    });
+  } catch {
+    throw new Error(
+      'The voice service could not be reached. Type the sentence you would have spoken, then choose Fill details.'
+    );
+  }
+  if (!response.ok) {
+    throw new Error(
+      'The voice service could not transcribe that recording. Type the sentence you would have spoken, then choose Fill details.'
+    );
+  }
+  const body = (await response.json()) as VoiceProcessBody;
+  return readVoiceProcessBody(body, states);
 }

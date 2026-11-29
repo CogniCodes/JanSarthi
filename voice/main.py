@@ -5,10 +5,10 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
-from voice_ai import REPLY_AUDIO, process_audio, process_transcript
+from voice_ai import REPLY_AUDIO, process_audio_bytes, process_transcript
 
 VOICE_DIR = Path(__file__).resolve().parent
-UPLOAD_PATH = VOICE_DIR / "user_input.wav"
+MAX_AUDIO_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(title="JanSarthi voice intake")
 
@@ -31,16 +31,30 @@ def voice_status():
     }
 
 
+def _voice_http_error(exc: Exception) -> HTTPException:
+    if isinstance(exc, RuntimeError) and str(exc) == "Set GEMINI_API_KEY before using the voice module.":
+        return HTTPException(status_code=503, detail="GEMINI_API_KEY is not set")
+    if isinstance(exc, RuntimeError) and str(exc) == "The recording was empty.":
+        return HTTPException(status_code=400, detail="The recording was empty")
+    return HTTPException(status_code=502, detail="Voice transcription failed")
+
+
 @app.post("/process-voice/")
 async def process_voice_endpoint(
     file: UploadFile = File(...),
     language_code: str | None = Form(None),
 ):
-    UPLOAD_PATH.write_bytes(await file.read())
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise HTTPException(status_code=503, detail="GEMINI_API_KEY is not set")
+    audio_bytes = await file.read()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="The recording was empty")
+    if len(audio_bytes) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Recording is too large")
     try:
-        result = process_audio(str(UPLOAD_PATH), file.content_type or "audio/webm", language_code)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        result = process_audio_bytes(audio_bytes, file.content_type or "audio/webm", language_code)
+    except Exception as exc:
+        raise _voice_http_error(exc) from None
     return {
         "data": result["data"],
         "audio_url": "/reply-audio" if result.get("audio_path") else None,
@@ -56,8 +70,8 @@ async def process_transcript_endpoint(body: TranscriptIn):
         raise HTTPException(status_code=400, detail="transcript is empty")
     try:
         result = process_transcript(text, body.language_code)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise _voice_http_error(exc) from None
     return {
         "data": result["data"],
         "audio_url": "/reply-audio" if result.get("audio_path") else None,

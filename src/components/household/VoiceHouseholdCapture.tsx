@@ -2,8 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Square } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useI18n } from '../../i18n/useI18n';
-import { getVoiceServiceStatus, requestGeminiReply, type VoiceServiceStatus } from '../../services/voiceClient';
+import {
+  getVoiceServiceStatus,
+  requestGeminiAudio,
+  requestGeminiReply,
+  type GeminiVoiceReply,
+  type VoiceServiceStatus,
+} from '../../services/voiceClient';
 import type { HouseholdProfile, StateInfo } from '../../types';
+import { recordingToWav } from '../../utils/recordingWav';
 import { speakText, toSpeechLang } from '../../utils/speechLanguage';
 import {
   VOICE_EXAMPLES,
@@ -14,40 +21,30 @@ import {
   type ParsedHouseholdVoice,
 } from '../../utils/voiceIntake';
 
-interface SpeechResultItem {
-  0: { transcript: string };
-  isFinal: boolean;
-}
-
-interface SpeechResultEvent {
-  results: ArrayLike<SpeechResultItem>;
-}
-
-interface BrowserSpeechRecognition {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((event: SpeechResultEvent) => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-}
-
-type SpeechCtor = new () => BrowserSpeechRecognition;
-
-function recognitionCtor(): SpeechCtor | null {
-  if (typeof window === 'undefined') return null;
-  const host = window as Window & {
-    SpeechRecognition?: SpeechCtor;
-    webkitSpeechRecognition?: SpeechCtor;
-  };
-  return host.SpeechRecognition ?? host.webkitSpeechRecognition ?? null;
-}
-
 interface VoiceHouseholdCaptureProps {
   states: StateInfo[];
   onApply: (updater: (current: HouseholdProfile) => HouseholdProfile) => void;
+}
+
+type CapturePhase = 'idle' | 'recording' | 'sending';
+
+const TYPE_FALLBACK = 'Type the sentence you would have spoken, then choose Fill details.';
+const RECORDING_MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+
+function microphoneNotice(error: unknown): string {
+  const name = error instanceof DOMException ? error.name : '';
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+    return `Microphone permission was blocked. ${TYPE_FALLBACK}`;
+  }
+  if (
+    name === 'NotFoundError' ||
+    name === 'DevicesNotFoundError' ||
+    name === 'NotReadableError' ||
+    name === 'OverconstrainedError'
+  ) {
+    return `No microphone is available. ${TYPE_FALLBACK}`;
+  }
+  return `The microphone could not be started. ${TYPE_FALLBACK}`;
 }
 
 export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCaptureProps) {
@@ -56,14 +53,18 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
   const speechLang = toSpeechLang(lang);
   const languageName = languages.find((item) => item.code === lang)?.nativeLabel ?? speechLang;
   const [transcript, setTranscript] = useState('');
-  const [listening, setListening] = useState(false);
+  const [phase, setPhase] = useState<CapturePhase>('idle');
   const [notice, setNotice] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParsedHouseholdVoice | null>(null);
   const [reply, setReply] = useState<{ text: string; source: 'browser-confirmation' | 'gemini' } | null>(
     null
   );
   const [voiceStatus, setVoiceStatus] = useState<VoiceServiceStatus | null>(null);
-  const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const stopTimerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,13 +77,30 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
-      recognitionRef.current?.stop();
+      mountedRef.current = false;
+      const recorder = recorderRef.current;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.onstop = null;
+        recorder.stop();
+      }
+      releaseMicrophone();
       window.speechSynthesis?.cancel();
     };
   }, []);
 
+  function releaseMicrophone() {
+    if (stopTimerRef.current != null) {
+      window.clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  }
+
   function playReply(text: string, audioUrl: string | null) {
+    if (!text.trim()) return;
     if (audioUrl) {
       const audio = new Audio(`/voice-api${audioUrl}?t=${Date.now()}`);
       audio.play().catch(() => speakText(text, speechLang));
@@ -91,103 +109,143 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
     speakText(text, speechLang);
   }
 
+  function fillFromTranscript(text: string, gemini: GeminiVoiceReply | null) {
+    const local = parseHouseholdUtterance(text, states);
+    const merged = gemini ? mergeParsedVoice(gemini.parsed, local) : local;
+    onApply((current) => applyVoiceFields(current, merged));
+    setParsed(merged);
+    if (gemini?.reply) {
+      setReply({ text: gemini.reply, source: 'gemini' });
+      playReply(gemini.reply, gemini.audioUrl);
+      return;
+    }
+    const confirmation = buildSpokenConfirmation(lang, merged);
+    setReply({ text: confirmation, source: 'browser-confirmation' });
+    speakText(confirmation, speechLang);
+  }
+
   async function applyTranscript(text: string) {
     const spoken = text.trim();
     if (!spoken) {
       setNotice('Say your age, income, state, and occupation, or type them in the box first.');
       return;
     }
-    const local = parseHouseholdUtterance(spoken, states);
-    onApply((current) => applyVoiceFields(current, local));
-    setParsed(local);
     setNotice(null);
-
+    let gemini: GeminiVoiceReply | null = null;
     if (voiceStatus?.reachable && voiceStatus.geminiConfigured) {
-      const gemini = await requestGeminiReply(spoken, lang, states);
-      if (gemini) {
-        const merged = mergeParsedVoice(gemini.parsed, local);
-        onApply((current) => applyVoiceFields(current, merged));
-        setParsed(merged);
+      gemini = await requestGeminiReply(spoken, lang, states);
+    }
+    fillFromTranscript(spoken, gemini);
+  }
+
+  async function uploadRecording(blob: Blob) {
+    setPhase('sending');
+    setNotice(null);
+    try {
+      const wav = await recordingToWav(blob).catch(() => blob);
+      const gemini = await requestGeminiAudio(wav, lang, states);
+      if (!mountedRef.current) return;
+      if (gemini.transcript) {
+        setTranscript(gemini.transcript);
+        fillFromTranscript(gemini.transcript, gemini);
+        return;
+      }
+      if (gemini.reply) {
         setReply({ text: gemini.reply, source: 'gemini' });
         playReply(gemini.reply, gemini.audioUrl);
         return;
       }
+      setNotice(
+        `The voice service did not return a transcript. ${TYPE_FALLBACK}`
+      );
+    } catch (error) {
+      if (!mountedRef.current) return;
+      const message = error instanceof Error ? error.message : '';
+      setNotice(
+        message || `The voice service could not transcribe that recording. ${TYPE_FALLBACK}`
+      );
+    } finally {
+      if (mountedRef.current) setPhase('idle');
     }
+  }
 
-    const confirmation = buildSpokenConfirmation(lang, local);
-    setReply({ text: confirmation, source: 'browser-confirmation' });
-    speakText(confirmation, speechLang);
+  async function startRecording() {
+    if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setNotice(`This browser cannot record audio. ${TYPE_FALLBACK}`);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      const mimeType = RECORDING_MIME_TYPES.find((item) => MediaRecorder.isTypeSupported(item));
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onerror = () => {
+        releaseMicrophone();
+        recorderRef.current = null;
+        if (!mountedRef.current) return;
+        setPhase('idle');
+        setNotice(`The microphone could not be started. ${TYPE_FALLBACK}`);
+      };
+      recorder.onstop = () => {
+        const recorded = new Blob(chunksRef.current, {
+          type: recorder.mimeType || mimeType || 'audio/webm',
+        });
+        releaseMicrophone();
+        recorderRef.current = null;
+        if (!mountedRef.current) return;
+        if (recorded.size < 400) {
+          setPhase('idle');
+          setNotice('No speech was recorded. Try again, or type the sentence below.');
+          return;
+        }
+        void uploadRecording(recorded);
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      stopTimerRef.current = window.setTimeout(() => {
+        if (recorder.state === 'recording') recorder.stop();
+      }, 45000);
+      setNotice(null);
+      setPhase('recording');
+    } catch (error) {
+      releaseMicrophone();
+      recorderRef.current = null;
+      setPhase('idle');
+      setNotice(microphoneNotice(error));
+    }
   }
 
   function toggleListening() {
-    const Ctor = recognitionCtor();
-    if (!Ctor) {
-      setNotice(
-        'This browser has no speech recognition. Type what you would say, then choose Fill details.'
-      );
+    if (phase === 'sending') return;
+    const recorder = recorderRef.current;
+    if (phase === 'recording' && recorder && recorder.state === 'recording') {
+      setPhase('sending');
+      recorder.stop();
       return;
     }
-    if (listening && recognitionRef.current) {
-      recognitionRef.current.stop();
-      setListening(false);
-      return;
-    }
-
-    const recognition = new Ctor();
-    recognition.lang = speechLang;
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.onresult = (event) => {
-      let text = '';
-      let isFinal = false;
-      for (let index = 0; index < event.results.length; index += 1) {
-        text += event.results[index][0].transcript;
-        if (event.results[index].isFinal) isFinal = true;
-      }
-      setTranscript(text);
-      if (isFinal && text.trim()) {
-        void applyTranscript(text);
-      }
-    };
-    recognition.onerror = (event) => {
-      setListening(false);
-      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-        setNotice(
-          'Microphone permission was blocked. Type the sentence you would have spoken, then choose Fill details.'
-        );
-        return;
-      }
-      if (event.error === 'no-speech') {
-        setNotice('No speech was heard. Try again, or type the sentence below.');
-        return;
-      }
-      setNotice(`Speech recognition stopped (${event.error}). You can type the transcript instead.`);
-    };
-    recognition.onend = () => setListening(false);
-    recognitionRef.current = recognition;
-    setNotice(null);
-    setListening(true);
-    try {
-      recognition.start();
-    } catch {
-      setListening(false);
-      setNotice('Speech recognition could not start. Type the transcript and choose Fill details.');
-    }
+    void startRecording();
   }
 
+  const recording = phase === 'recording';
+  const sending = phase === 'sending';
   const statusLine = !voiceStatus
     ? null
     : voiceStatus.geminiConfigured
-      ? 'A Gemini reply will be spoken in this language when the voice service accepts the transcript.'
+      ? 'Speak records your microphone and sends the audio to Gemini in this language. The reply is spoken back in the same language.'
       : voiceStatus.reachable
-        ? `${voiceStatus.envVar} is not set. The spoken reply is a confirmation of the details understood here, not a Gemini conversation.`
-        : `${voiceStatus.envVar} is not set in this environment, and the voice service on port 8002 is not running. Speech in the browser still fills the form and speaks a confirmation.`;
+        ? `${voiceStatus.envVar} is not set. You can type a transcript and fill the form. The spoken reply is a confirmation of the details understood here.`
+        : 'The voice service is not reachable from this environment. You can type a transcript and fill the form.';
 
   return (
     <section
       className="mb-6 rounded-2xl border border-[#CBE8CB] bg-[#F7FBF7] p-4 sm:p-5 space-y-4"
       data-testid="voice-household"
       data-speech-lang={speechLang}
+      data-capture="media-recorder"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -197,8 +255,8 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
           <div>
             <h3 className="text-base font-extrabold text-[#22256F]">Speak your household details</h3>
             <p className="text-xs text-[#68718A] mt-1 leading-relaxed max-w-2xl">
-              Say your age, annual income, state, and occupation in {languageName}. Listening and the
-              spoken reply use <span className="font-bold text-[#252A42]">{speechLang}</span>. You can
+              Say your age, annual income, state, and occupation in {languageName}. The recording and
+              the spoken reply use <span className="font-bold text-[#252A42]">{speechLang}</span>. You can
               still type every field below.
             </p>
           </div>
@@ -208,13 +266,14 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
           id="voice-mic"
           data-testid="voice-mic"
           onClick={toggleListening}
-          aria-pressed={listening}
-          className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap ${
-            listening ? 'bg-red-600 text-white' : 'bg-[#16834B] text-white hover:bg-[#11663b]'
+          disabled={sending}
+          aria-pressed={recording}
+          className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap disabled:opacity-70 ${
+            recording ? 'bg-red-600 text-white' : 'bg-[#16834B] text-white hover:bg-[#11663b]'
           }`}
         >
-          {listening ? <Square className="w-4 h-4" aria-hidden="true" /> : <Mic className="w-4 h-4" aria-hidden="true" />}
-          {listening ? 'Stop' : 'Speak'}
+          {recording ? <Square className="w-4 h-4" aria-hidden="true" /> : <Mic className="w-4 h-4" aria-hidden="true" />}
+          {sending ? 'Sending' : recording ? 'Stop' : 'Speak'}
         </button>
       </div>
 
@@ -296,8 +355,14 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
         </p>
       )}
 
+      {sending && (
+        <p role="status" className="text-xs font-medium text-[#16834B]">
+          Transcribing your recording…
+        </p>
+      )}
+
       {notice && (
-        <p role="alert" className="text-xs font-medium text-red-700">
+        <p role="alert" data-testid="voice-notice" className="text-xs font-medium text-red-700">
           {notice}
         </p>
       )}
