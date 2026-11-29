@@ -9,6 +9,8 @@ export interface Scheme {
   id: string;
   slug: string;
   name: string;
+  /** Numeric catalogue id, when the public record also has a scheme code. */
+  sourceId?: string;
   ministry: string;
   schemeType: SchemeType;
   stateSlug?: string;

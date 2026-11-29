@@ -31,6 +31,7 @@ def load_public_schemes():
         state_name = row.get("applicable_states") or None
         published.append({
             "id": row.get("scheme_code") or str(scheme_id),
+            "sourceId": scheme_id,
             "slug": _slug(row.get("scheme_code") or name),
             "name": name,
             "ministry": row.get("ministry") or "Government of India",

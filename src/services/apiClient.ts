@@ -13,6 +13,7 @@ import type {
 } from '../types';
 import type { FilteredSchemesResult } from '../utils/schemeFilters';
 import { devDataProvider } from '../mock/devDataProvider';
+import { findSchemeByIdentity } from '../utils/schemeIdentity';
 import { filterAndSortSchemes } from '../utils/schemeFilters';
 
 /**
@@ -242,10 +243,11 @@ function withHostedCatalogue(base: JanSarthiApiService): JanSarthiApiService {
     async getSchemeById(idOrSlug) {
       const schemes = await hostedSchemes();
       if (!schemes) return base.getSchemeById(idOrSlug);
-      const key = idOrSlug.toLowerCase();
-      return (
-        schemes.find((scheme) => scheme.slug === key || scheme.id.toLowerCase() === key) ?? null
-      );
+      // Suggestion cards link mock slugs (pm-kisan-samman-nidhi) and sometimes
+      // a scheme code or numeric id. The Turso catalogue uses the code and its
+      // slug (PMKISAN / pmkisan). Match any of those, and return null only when
+      // none of the catalogue rows fit.
+      return findSchemeByIdentity(schemes, idOrSlug);
     },
     async getLatestUpdates() {
       const schemes = await hostedSchemes();

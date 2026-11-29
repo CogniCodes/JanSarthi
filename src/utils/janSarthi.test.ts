@@ -12,6 +12,7 @@ import {
 } from './householdCalculations';
 import { evaluatePasswordStrength, isValidEmail, validateRegistrationInput } from './authValidation';
 import { filterAndSortSchemes } from './schemeFilters';
+import { findSchemeByIdentity } from './schemeIdentity';
 import type { Scheme } from '../types';
 
 test('annualizes monthly and annual incomes and sums total household income', () => {
@@ -224,4 +225,64 @@ test('filters and sorts schemes by query, type, category, state, and beneficiary
 
   const sortedNewest = filterAndSortSchemes(sampleSchemes, { sortBy: 'newest' });
   assert.equal(sortedNewest.items[0].id, 'bsky-odisha');
+});
+
+function catalogueScheme(id: string, name: string, sourceId: string): Scheme {
+  return {
+    id,
+    sourceId,
+    slug: id.toLowerCase(),
+    name,
+    ministry: 'Government of India',
+    schemeType: 'Central',
+    categorySlug: 'social-security',
+    categoryName: 'Social Security',
+    shortDescription: name,
+    fullDescription: name,
+    benefits: [],
+    eligibilityCriteria: [],
+    beneficiaryGroups: [],
+    howToApply: [],
+    lastUpdated: '',
+  };
+}
+
+test('resolves recommendation slugs, scheme codes, names, and numeric ids to one catalogue row', () => {
+  const catalogue = [
+    catalogueScheme('PMKISAN', 'Pradhan Mantri Kisan Samman Nidhi', '17'),
+    catalogueScheme('PMJAY', 'Ayushman Bharat Pradhan Mantri Jan Arogya Yojana', '3'),
+    catalogueScheme('PMUY', 'Pradhan Mantri Ujjwala Yojana', '21'),
+    catalogueScheme('PMAYG', 'Pradhan Mantri Awas Yojana - Gramin', '12'),
+    catalogueScheme('PMAYU', 'Pradhan Mantri Awas Yojana - Urban', '13'),
+    catalogueScheme('NSP', 'National Scholarship Portal Scholarships', '9'),
+    catalogueScheme('PMMVY', 'Pradhan Mantri Matru Vandana Yojana', '18'),
+    catalogueScheme('PMVISHWAKARMA', 'PM Vishwakarma', '11'),
+    catalogueScheme('MGNREGA', 'Mahatma Gandhi National Rural Employment Guarantee Act', '8'),
+    catalogueScheme('PMFBY', 'Pradhan Mantri Fasal Bima Yojana', '15'),
+    catalogueScheme('AICTEPRAGATI', 'AICTE Pragati Scholarship', '1'),
+  ];
+
+  const resolved = [
+    'pm-kisan-samman-nidhi',
+    'PMKISAN',
+    'pmkisan',
+    'Pradhan Mantri Kisan Samman Nidhi',
+    '17',
+  ].map((key) => findSchemeByIdentity(catalogue, key)?.id);
+  assert.deepEqual(resolved, ['PMKISAN', 'PMKISAN', 'PMKISAN', 'PMKISAN', 'PMKISAN']);
+
+  assert.equal(findSchemeByIdentity(catalogue, 'ayushman-bharat-pm-jay')?.id, 'PMJAY');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-ujjwala-yojana')?.id, 'PMUY');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-awas-yojana-gramin')?.id, 'PMAYG');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-awas-yojana-urban')?.id, 'PMAYU');
+  assert.equal(findSchemeByIdentity(catalogue, 'national-scholarship-portal-post-matric')?.id, 'NSP');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-matru-vandana-yojana')?.id, 'PMMVY');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-vishwakarma-yojana')?.id, 'PMVISHWAKARMA');
+  assert.equal(findSchemeByIdentity(catalogue, 'mgnrega')?.id, 'MGNREGA');
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-fasal-bima-yojana')?.id, 'PMFBY');
+  assert.equal(findSchemeByIdentity(catalogue, 'aicte-pragati-scholarship')?.id, 'AICTEPRAGATI');
+
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-mudra-yojana'), null);
+  assert.equal(findSchemeByIdentity(catalogue, 'pm-awas'), null);
+  assert.equal(findSchemeByIdentity(catalogue, 'scholarship'), null);
 });
