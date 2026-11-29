@@ -2,8 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Heart } from 'lucide-react';
 import { JanSarthiLogo } from '../illustrations/CivicIllustrations';
+import { useI18n } from '../../i18n/useI18n';
 
 export function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="bg-[#171B54] text-slate-200 mt-auto">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-14 pb-10">
@@ -11,44 +13,38 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <JanSarthiLogo dark />
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              A citizen-focused, independent information platform designed to make Central and State
-              government welfare schemes discoverable, clear, and accessible for every Indian household.
-            </p>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">{t('footerBlurb')}</p>
             <div className="h-1 w-48 rounded-full tricolour-bar" aria-hidden="true" />
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Disclaimer: JanSarthi is not an official Government of India website and is not affiliated
-              with any government ministry or department. Always verify final eligibility on official portals.
-            </p>
+            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">{t('footerDisclaimer')}</p>
           </div>
 
           {/* Explore */}
           <div>
-            <h3 className="text-sm font-bold text-white mb-4">Explore</h3>
+            <h3 className="text-sm font-bold text-white mb-4">{t('explore')}</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link to="/schemes" className="hover:text-white transition-colors">
-                  All Schemes
+                  {t('navSchemes')}
                 </Link>
               </li>
               <li>
                 <Link to="/central" className="hover:text-white transition-colors">
-                  Central Schemes
+                  {t('centralSchemes')}
                 </Link>
               </li>
               <li>
                 <Link to="/states" className="hover:text-white transition-colors">
-                  State Schemes
+                  {t('stateSchemes')}
                 </Link>
               </li>
               <li>
                 <Link to="/categories/agriculture" className="hover:text-white transition-colors">
-                  Categories
+                  {t('categories')}
                 </Link>
               </li>
               <li>
                 <Link to="/recommendations" className="hover:text-white transition-colors">
-                  Recommendations
+                  {t('recommendations')}
                 </Link>
               </li>
             </ul>
@@ -56,7 +52,7 @@ export function Footer() {
 
           {/* States */}
           <div>
-            <h3 className="text-sm font-bold text-white mb-4">States</h3>
+            <h3 className="text-sm font-bold text-white mb-4">{t('states')}</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link to="/states/uttar-pradesh" className="hover:text-white transition-colors">
@@ -83,7 +79,7 @@ export function Footer() {
                   to="/states"
                   className="inline-flex items-center gap-1.5 font-semibold text-[#F28C28] hover:text-[#ffa54c] transition-colors"
                 >
-                  All States / UTs
+                  {t('allStates')}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
@@ -92,31 +88,31 @@ export function Footer() {
 
           {/* About & Legal */}
           <div>
-            <h3 className="text-sm font-bold text-white mb-4">About & Legal</h3>
+            <h3 className="text-sm font-bold text-white mb-4">{t('aboutLegal')}</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
-                  About Us & How It Works
+                  {t('aboutHow')}
                 </Link>
               </li>
               <li>
                 <Link to="/about#data-sources" className="hover:text-white transition-colors">
-                  Data Sources
+                  {t('dataSources')}
                 </Link>
               </li>
               <li>
                 <Link to="/about#privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
+                  {t('privacy')}
                 </Link>
               </li>
               <li>
                 <Link to="/about#terms" className="hover:text-white transition-colors">
-                  Terms of Use
+                  {t('terms')}
                 </Link>
               </li>
               <li>
                 <Link to="/about#disclaimer" className="hover:text-white transition-colors">
-                  Disclaimer & Accessibility
+                  {t('disclaimerAccess')}
                 </Link>
               </li>
             </ul>
@@ -125,9 +121,10 @@ export function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© 2026 JanSarthi.in · An independent civic information platform.</p>
+          <p>{t('copyright')}</p>
           <p className="inline-flex items-center gap-1.5 text-slate-300">
-            Made with <Heart className="w-3.5 h-3.5 text-[#F28C28] fill-[#F28C28]" aria-hidden="true" /> in India
+            <Heart className="w-3.5 h-3.5 text-[#F28C28] fill-[#F28C28]" aria-hidden="true" />
+            {t('madeInIndia')}
           </p>
         </div>
       </div>

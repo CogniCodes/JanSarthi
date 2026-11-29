@@ -1,6 +1,8 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { calculateStepProgressPercent } from '../../utils/householdCalculations';
+import { useI18n } from '../../i18n/useI18n';
+import type { MessageKey } from '../../i18n/messages';
 
 export interface HouseholdStepMeta {
   number: number;
@@ -31,8 +33,10 @@ export function HouseholdProgressTracker({
   completedSteps,
   onStepSelect,
 }: HouseholdProgressTrackerProps) {
+  const { t } = useI18n();
   const percent = calculateStepProgressPercent(currentStep, HOUSEHOLD_STEPS.length);
-  const currentMeta = HOUSEHOLD_STEPS[currentStep - 1];
+  const titleOf = (n: number) => t(`hh${n}` as MessageKey);
+  const subtitleOf = (n: number) => t(`hh${n}s` as MessageKey);
 
   return (
     <aside aria-label="Household questionnaire progress" className="w-full">
@@ -40,9 +44,15 @@ export function HouseholdProgressTracker({
       <div className="lg:hidden bg-white border border-[#E5E7EF] rounded-2xl p-4 mb-5 shadow-2xs">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="text-sm font-extrabold text-[#22256F]">
-            Step {currentStep} of {HOUSEHOLD_STEPS.length}: {currentMeta?.title}
+            {t('hhProgress', {
+              n: currentStep,
+              total: HOUSEHOLD_STEPS.length,
+              title: titleOf(currentStep),
+            })}
           </span>
-          <span className="text-xs font-bold text-[#16834B] tabular-nums">{percent}% Complete</span>
+          <span className="text-xs font-bold text-[#16834B] tabular-nums">
+            {t('hhComplete', { n: percent })}
+          </span>
         </div>
         <div className="w-full h-2 rounded-full bg-[#EEF0F7] overflow-hidden mb-3">
           <div
@@ -62,7 +72,11 @@ export function HouseholdProgressTracker({
                 disabled={!canClick && !isCurrent}
                 onClick={() => (canClick ? onStepSelect(step.number) : undefined)}
                 aria-current={isCurrent ? 'step' : undefined}
-                aria-label={`Step ${step.number}: ${step.title}`}
+                aria-label={t('hhProgress', {
+                  n: step.number,
+                  total: HOUSEHOLD_STEPS.length,
+                  title: titleOf(step.number),
+                })}
                 className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   isCurrent
                     ? 'bg-[#22256F] text-white'
@@ -81,9 +95,13 @@ export function HouseholdProgressTracker({
       {/* Desktop Left Vertical Progress Card matching JanSarthi Reference */}
       <div className="hidden lg:block bg-white border border-[#E5E7EF] rounded-2xl p-5 shadow-2xs sticky top-28">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <h2 className="text-base font-extrabold text-[#22256F]">Your Progress</h2>
+          <h2 className="text-base font-extrabold text-[#22256F]">{titleOf(currentStep)}</h2>
           <span className="text-xs font-semibold text-[#68718A] tabular-nums">
-            Step {currentStep} of {HOUSEHOLD_STEPS.length}
+            {t('hhProgress', {
+              n: currentStep,
+              total: HOUSEHOLD_STEPS.length,
+              title: '',
+            }).replace(/:\s*$/, '')}
           </span>
         </div>
 
@@ -94,7 +112,7 @@ export function HouseholdProgressTracker({
           />
         </div>
         <p className="text-right text-xs font-semibold text-[#68718A] tabular-nums mt-1.5 mb-5">
-          {percent}% Complete
+          {t('hhComplete', { n: percent })}
         </p>
 
         <ol className="relative space-y-1">
@@ -148,10 +166,10 @@ export function HouseholdProgressTracker({
                           : 'font-semibold text-[#252A42]'
                       }`}
                     >
-                      {step.title}
+                      {titleOf(step.number)}
                     </p>
                     <p className="text-[11px] text-[#68718A] mt-0.5 leading-snug">
-                      {step.shortSubtitle}
+                      {subtitleOf(step.number)}
                     </p>
                   </div>
                 </button>

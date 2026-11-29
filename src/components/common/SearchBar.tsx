@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Scheme } from '../../types';
+import { useI18n } from '../../i18n/useI18n';
 
 interface SearchBarProps {
   value: string;
@@ -17,12 +18,15 @@ export function SearchBar({
   value,
   onChange,
   onSubmit,
-  placeholder = 'Search for schemes (e.g. PM Kisan, Scholarship, Ayushman...)',
+  placeholder,
   suggestions = [],
   onSelectSuggestion,
   size = 'standard',
-  ariaLabel = 'Search government schemes',
+  ariaLabel,
 }: SearchBarProps) {
+  const { t, categoryLabel } = useI18n();
+  const resolvedPlaceholder = placeholder ?? t('searchHero');
+  const resolvedAria = ariaLabel ?? t('searchAria');
   const [focused, setFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -68,8 +72,8 @@ export function SearchBar({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocused(true)}
-          placeholder={placeholder}
-          aria-label={ariaLabel}
+          placeholder={resolvedPlaceholder}
+          aria-label={resolvedAria}
           className={`w-full bg-transparent text-[#252A42] placeholder:text-[#68718A] focus:outline-none ${
             size === 'hero' ? 'py-2.5 text-[15px]' : 'py-2 text-sm'
           }`}
@@ -90,7 +94,7 @@ export function SearchBar({
             size === 'hero' ? 'px-6 py-2.5 rounded-xl text-sm' : 'px-4 py-2 rounded-lg text-sm'
           }`}
         >
-          Search
+          {t('searchButton')}
         </button>
       </form>
 
@@ -114,10 +118,11 @@ export function SearchBar({
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#252A42] truncate">{scheme.name}</p>
                   <p className="text-xs text-[#68718A] truncate">
-                    {scheme.categoryName} · {scheme.schemeType === 'State' ? scheme.stateName : 'Central'}
+                    {categoryLabel(scheme.categorySlug, scheme.categoryName)} ·{' '}
+                    {scheme.schemeType === 'State' ? scheme.stateName : t('central')}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#22256F] shrink-0">View</span>
+                <span className="text-xs font-semibold text-[#22256F] shrink-0">{t('viewDetails')}</span>
               </button>
             </li>
           ))}

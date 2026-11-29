@@ -136,17 +136,70 @@ const productionApiClient: JanSarthiApiService = {
 
 let hostedCatalogue: Promise<Scheme[] | null> | null = null;
 
+const HOSTED_SCHEME_URLS = [
+  '/api/public/schemes',
+  'https://jansarthi.vercel.app/api/public/schemes',
+];
+
+async function fetchHostedSchemes(): Promise<Scheme[] | null> {
+  for (const url of HOSTED_SCHEME_URLS) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) continue;
+      const body = (await response.json()) as { schemes?: Scheme[] };
+      if (body.schemes && body.schemes.length > 0) return body.schemes;
+    } catch {
+      // Try the next Turso-backed catalogue URL.
+    }
+  }
+  return null;
+}
+
 function hostedSchemes(): Promise<Scheme[] | null> {
   if (!hostedCatalogue) {
-    hostedCatalogue = fetch('/api/public/schemes')
-      .then(async (response) => {
-        if (!response.ok) return null;
-        const body = (await response.json()) as { schemes?: Scheme[] };
-        return body.schemes && body.schemes.length > 0 ? body.schemes : null;
-      })
-      .catch(() => null);
+    const request = fetchHostedSchemes();
+    hostedCatalogue = request;
+    // A failed or empty response must not stick the page on mock data.
+    // The next call retries. A successful list stays cached until reload.
+    void request.then((schemes) => {
+      if (!schemes && hostedCatalogue === request) hostedCatalogue = null;
+    });
   }
   return hostedCatalogue;
+}
+
+const LIVE_ONLY_CATEGORY_STYLE = {
+  iconKey: 'social-security' as const,
+  tintClass: 'bg-[#F4F6FB] border-[#E2E6F0] hover:border-[#22256F]/30',
+  iconBgClass: 'bg-white',
+  iconColorClass: 'text-[#22256F]',
+};
+
+function categoriesForSchemes(baseCategories: Category[], schemes: Scheme[]): Category[] {
+  const counts = new Map<string, { name: string; count: number }>();
+  for (const scheme of schemes) {
+    if (!scheme.categorySlug) continue;
+    const current = counts.get(scheme.categorySlug);
+    if (current) current.count += 1;
+    else counts.set(scheme.categorySlug, { name: scheme.categoryName || scheme.categorySlug, count: 1 });
+  }
+
+  const known = new Set(baseCategories.map((category) => category.slug));
+  const withCounts = baseCategories.map((category) => ({
+    ...category,
+    schemeCount: counts.get(category.slug)?.count ?? 0,
+  }));
+  const extras = [...counts.entries()]
+    .filter(([slug, info]) => !known.has(slug) && info.count > 0)
+    .map(([slug, info]) => ({
+      slug,
+      name: info.name,
+      description: `${info.name} schemes from the live catalogue.`,
+      schemeCount: info.count,
+      ...LIVE_ONLY_CATEGORY_STYLE,
+    }));
+
+  return [...withCounts, ...extras].filter((category) => category.schemeCount > 0);
 }
 
 function withHostedCatalogue(base: JanSarthiApiService): JanSarthiApiService {
@@ -165,11 +218,11 @@ function withHostedCatalogue(base: JanSarthiApiService): JanSarthiApiService {
     async getCategories() {
       const schemes = await hostedSchemes();
       const categories = await base.getCategories();
-      if (!schemes) return categories;
-      return categories.map((category) => ({
-        ...category,
-        schemeCount: schemes.filter((scheme) => scheme.categorySlug === category.slug).length,
-      }));
+      if (!schemes) return categories.filter((category) => category.schemeCount > 0);
+      // Counts come from the live catalogue. Zero hides a category, and a
+      // later fetch with schemeCount > 0 shows it again. Categories that
+      // exist only in Turso are added from those records.
+      return categoriesForSchemes(categories, schemes);
     },
     async getFeaturedSchemes() {
       const schemes = await hostedSchemes();

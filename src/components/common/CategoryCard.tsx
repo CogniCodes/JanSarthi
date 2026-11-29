@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { Category } from '../../types';
+import { useI18n } from '../../i18n/useI18n';
 
 function CategoryIcon({ iconKey, className }: { iconKey: Category['iconKey']; className: string }) {
   switch (iconKey) {
@@ -43,6 +44,7 @@ function CategoryIcon({ iconKey, className }: { iconKey: Category['iconKey']; cl
 }
 
 export function CategoryCard({ category }: { category: Category }) {
+  const { t, categoryLabel } = useI18n();
   return (
     <Link
       to={`/categories/${category.slug}`}
@@ -56,10 +58,10 @@ export function CategoryCard({ category }: { category: Category }) {
         </div>
         <div className="min-w-0">
           <h3 className="text-[15px] font-bold text-[#252A42] truncate group-hover:text-[#22256F]">
-            {category.name}
+            {categoryLabel(category.slug, category.name)}
           </h3>
           <p className="text-xs font-medium text-[#68718A] tabular-nums mt-0.5">
-            {category.schemeCount} schemes
+            {t('schemeCount', { n: category.schemeCount })}
           </p>
         </div>
       </div>

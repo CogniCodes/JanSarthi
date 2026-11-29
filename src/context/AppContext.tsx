@@ -7,6 +7,18 @@ import type {
   User,
 } from '../types';
 import { janSarthiApi } from '../services/apiClient';
+import { isLang } from '../i18n/messages';
+
+const LANGUAGE_KEY = 'jansarthi_language';
+
+function storedLanguage() {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_KEY);
+    return saved && isLang(saved) ? saved : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 interface AppContextValue {
   user: User | null;
@@ -32,7 +44,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [householdProfile, setHouseholdProfile] = useState<HouseholdProfile | null>(null);
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const [selectedLanguage, setSelectedLanguageState] = useState(storedLanguage);
+
+  const setSelectedLanguage = useCallback((code: string) => {
+    const next = isLang(code) ? code : 'en';
+    setSelectedLanguageState(next);
+    try {
+      localStorage.setItem(LANGUAGE_KEY, next);
+    } catch {
+      /* Private browsing can block storage; the choice still applies for this visit. */
+    }
+    document.documentElement.lang = next;
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = selectedLanguage;
+  }, [selectedLanguage]);
   const [languages, setLanguages] = useState<SupportedLanguage[]>([]);
   const [stats, setStats] = useState<PlatformStats | null>(null);
   const [dataSources, setDataSources] = useState<DataSourceInfo[]>([]);

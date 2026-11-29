@@ -31,7 +31,6 @@ import {
   IndiaGateBannerIllustration,
 } from '../components/illustrations/CivicIllustrations';
 import {
-  HOUSEHOLD_STEPS,
   HouseholdProgressTracker,
 } from '../components/household/HouseholdProgressTracker';
 import { Step1FamilyDetails } from '../components/household/Step1FamilyDetails';
@@ -43,19 +42,23 @@ import { Step6ExistingBenefits } from '../components/household/Step6ExistingBene
 import { Step7LoansFinancial } from '../components/household/Step7LoansFinancial';
 import { Step8AssetsVehicles } from '../components/household/Step8AssetsVehicles';
 import { Step9ReviewSubmit } from '../components/household/Step9ReviewSubmit';
+import { VoiceHouseholdCapture } from '../components/household/VoiceHouseholdCapture';
 import { SuccessState } from '../components/ui/StateComponents';
+import { useHouseholdCopy } from '../i18n/householdCopy';
+import type { HKey } from '../i18n/householdCopy';
+import type { MessageKey } from '../i18n/messages';
 
-const STEP_DESCRIPTIONS: Record<number, string> = {
-  1: 'Tell us about the members of your household.',
-  2: 'Share occupation, employment status, and income details for each family member.',
-  3: 'Tell us about your housing, basic facilities, and ration card status.',
-  4: 'Provide your permanent, current, and workplace locations.',
-  5: 'Indicate YES or NO for which government documents your household currently has.',
-  6: 'Let us know about government schemes you have applied for or received.',
-  7: 'Share active loan details (if any) and bank account availability for benefits.',
-  8: 'Select vehicles, agricultural land, and other significant household assets.',
-  9: 'Carefully review your household information before submitting.',
-};
+const STEP_DESC_KEYS: HKey[] = [
+  'stepDesc1',
+  'stepDesc2',
+  'stepDesc3',
+  'stepDesc4',
+  'stepDesc5',
+  'stepDesc6',
+  'stepDesc7',
+  'stepDesc8',
+  'stepDesc9',
+];
 
 function StepIcon({ step }: { step: number }) {
   const cls = 'w-6 h-6';
@@ -84,6 +87,7 @@ function StepIcon({ step }: { step: number }) {
 export function HouseholdSetupPage() {
   const { user, authLoading, householdProfile, saveHouseholdDraft, submitHouseholdProfile } =
     useApp();
+  const { h, t, err } = useHouseholdCopy();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -136,7 +140,7 @@ export function HouseholdSetupPage() {
   if (authLoading) {
     return (
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 text-center text-sm text-[#68718A]">
-        Loading your household profile...
+        {h('loadingProfile')}
       </div>
     );
   }
@@ -147,34 +151,28 @@ export function HouseholdSetupPage() {
         <div className="max-w-lg mx-auto bg-white border border-[#E5E7EF] rounded-3xl p-8 text-center space-y-4 shadow-2xs">
           <ClipboardChecklistIllustration className="w-20 h-20 mx-auto" />
           <h1 className="text-2xl font-extrabold text-[#22256F]">
-            Sign in to share your household details
+            {h('signInTitle')}
           </h1>
-          <p className="text-sm text-[#68718A] leading-relaxed">
-            Create an email account or log in so your household information is securely saved and
-            used to suggest relevant Central and State government welfare schemes.
-          </p>
+          <p className="text-sm text-[#68718A] leading-relaxed">{h('signInBody')}</p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               to="/register"
               className="px-5 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-bold hover:bg-[#171B54]"
             >
-              Create Account
+              {t('createAccount')}
             </Link>
             <Link
               to="/login"
               state={{ from: '/profile/setup' }}
               className="px-5 py-2.5 rounded-xl border border-[#E5E7EF] text-[#22256F] text-sm font-bold hover:bg-slate-50"
             >
-              Sign In
+              {t('login')}
             </Link>
           </div>
         </div>
       </div>
     );
   }
-
-  const currentMeta = HOUSEHOLD_STEPS[currentStep - 1];
-  const nextMeta = HOUSEHOLD_STEPS[currentStep];
 
   function goToStep(stepNumber: number) {
     setValidationErrors([]);
@@ -190,9 +188,9 @@ export function HouseholdSetupPage() {
     setSubmitError(null);
     try {
       await saveHouseholdDraft(profile);
-      setSaveNotice('Your progress has been saved. You can return and continue anytime from your profile.');
+      setSaveNotice(h('savedNotice'));
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Unable to save draft right now.');
+      setSubmitError(err instanceof Error ? err.message : h('unableSave'));
     } finally {
       setSaving(false);
     }
@@ -233,7 +231,7 @@ export function HouseholdSetupPage() {
       setSubmitError(
         err instanceof Error
           ? err.message
-          : 'Submission failed. Please review your details and try again.'
+          : h('submitFailed')
       );
     } finally {
       setSaving(false);
@@ -244,11 +242,11 @@ export function HouseholdSetupPage() {
     return (
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12">
         <SuccessState
-          title="Your household information has been submitted successfully."
-          description="Thank you for completing your 9-step household profile. We can now display Central and State welfare schemes that may be relevant to your family’s profile, occupation, and living conditions."
-          primaryActionLabel="Explore Recommended Schemes"
+          title={h('successTitle')}
+          description={h('successBody')}
+          primaryActionLabel={h('exploreRecs')}
           onPrimaryAction={() => navigate('/recommendations')}
-          secondaryActionLabel="View My Profile"
+          secondaryActionLabel={h('viewMyProfile')}
           onSecondaryAction={() => navigate('/profile')}
         />
       </div>
@@ -262,8 +260,8 @@ export function HouseholdSetupPage() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-6 pb-5">
           <Breadcrumbs
             items={[
-              { label: 'Profile', to: '/profile' },
-              { label: 'Household Information' },
+              { label: t('myProfile'), to: '/profile' },
+              { label: t('householdInfo') },
             ]}
           />
 
@@ -272,11 +270,10 @@ export function HouseholdSetupPage() {
               <ClipboardChecklistIllustration className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" />
               <div>
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-[#22256F] tracking-tight">
-                  Let’s understand your household
+                  {h('understandTitle')}
                 </h1>
                 <p className="text-sm sm:text-[15px] text-[#68718A] mt-1.5 max-w-2xl leading-relaxed">
-                  Tell us a little about your family, living conditions and current situation so we
-                  can suggest government schemes that may be relevant for you.
+                  {h('understandSub')}
                 </p>
               </div>
             </div>
@@ -310,13 +307,17 @@ export function HouseholdSetupPage() {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#22256F]">
-                    Step {currentStep} of 9: {currentMeta.title}
+                    {t('hhProgress', {
+                      n: currentStep,
+                      total: 9,
+                      title: t(`hh${currentStep}` as MessageKey),
+                    })}
                   </h2>
-                  <p className="text-sm text-[#68718A] mt-0.5">{STEP_DESCRIPTIONS[currentStep]}</p>
+                  <p className="text-sm text-[#68718A] mt-0.5">{h(STEP_DESC_KEYS[currentStep - 1])}</p>
                 </div>
               </div>
               <span className="text-xs font-semibold text-[#68718A] self-start sm:self-center whitespace-nowrap">
-                <span className="text-red-600 font-bold">*</span> Required fields
+                <span className="text-red-600 font-bold">*</span> {h('requiredFields')}
               </span>
             </div>
 
@@ -328,11 +329,11 @@ export function HouseholdSetupPage() {
               >
                 <div className="flex items-center gap-2 text-sm font-bold text-red-800">
                   <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Please complete the required fields before continuing:</span>
+                  <span>{h('fixBefore')}</span>
                 </div>
                 <ul className="list-disc pl-6 text-xs text-red-700 space-y-1">
-                  {validationErrors.map((err, idx) => (
-                    <li key={idx}>{err}</li>
+                  {validationErrors.map((error, idx) => (
+                    <li key={idx}>{err(error)}</li>
                   ))}
                 </ul>
               </div>
@@ -359,6 +360,11 @@ export function HouseholdSetupPage() {
                 <span>{saveNotice}</span>
               </div>
             )}
+
+            <VoiceHouseholdCapture
+              states={states}
+              onApply={(updater) => setProfile((current) => updater(current))}
+            />
 
             {/* Active Step Body */}
             <div>
@@ -409,7 +415,7 @@ export function HouseholdSetupPage() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#D4DAE8] bg-white text-sm font-bold text-[#22256F] hover:bg-slate-50 whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                Back
+                {h('back')}
               </button>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -420,7 +426,7 @@ export function HouseholdSetupPage() {
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#22256F]/30 bg-white text-sm font-bold text-[#22256F] hover:bg-[#FFFCF7] whitespace-nowrap disabled:opacity-60"
                 >
                   <Bookmark className="w-4 h-4" aria-hidden="true" />
-                  Save and Continue Later
+                  {h('saveLater')}
                 </button>
 
                 <button
@@ -430,10 +436,10 @@ export function HouseholdSetupPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-bold hover:bg-[#171B54] whitespace-nowrap disabled:opacity-60"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? h('saving')
                     : currentStep < 9
-                    ? `Continue to ${nextMeta?.title}`
-                    : 'Submit Household Information'}
+                    ? h('continueTo', { title: t(`hh${currentStep + 1}` as MessageKey) })
+                    : h('submitInfo')}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
@@ -445,12 +451,12 @@ export function HouseholdSetupPage() {
         <div className="mt-8 bg-[#FFF9EE] border border-[#EFE3CE] rounded-2xl px-6 py-4 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-xs font-semibold text-[#252A42]">
           <div className="flex items-center gap-2">
             <Lock className="w-4 h-4 text-[#22256F] shrink-0" aria-hidden="true" />
-            <span>Your information is safe and used only to suggest relevant government schemes.</span>
+            <span>{h('privacySafe')}</span>
           </div>
           <span className="hidden md:inline text-slate-300" aria-hidden="true">|</span>
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-[#22256F] shrink-0" aria-hidden="true" />
-            <span>You can edit this information anytime from your profile.</span>
+            <span>{h('editAnytime')}</span>
           </div>
         </div>
       </div>

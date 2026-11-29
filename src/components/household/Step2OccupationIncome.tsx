@@ -14,6 +14,7 @@ import {
   formatINR,
   syncOccupationsWithMembers,
 } from '../../utils/householdCalculations';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 
 interface Step2Props {
   profile: HouseholdProfile;
@@ -54,6 +55,7 @@ const INCOME_SOURCE_OPTIONS: IncomeSourceOption[] = [
 ];
 
 export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
+  const { h, c, memberName } = useHouseholdCopy();
   const syncedOccupations = syncOccupationsWithMembers(profile.members, profile.occupations);
   const totalAnnualIncome = calculateTotalAnnualHouseholdIncome(syncedOccupations);
 
@@ -77,11 +79,10 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
           </div>
           <div>
             <p className="text-xs font-semibold text-slate-200">
-              Calculated Total Annual Household Income
+              {h('annualTitle')}
             </p>
             <p className="text-xs text-slate-300 mt-0.5">
-              Automatically summed from the annualised income of all {profile.members.length} family
-              members.
+              {h('annualHint', { n: profile.members.length })}
             </p>
           </div>
         </div>
@@ -92,7 +93,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
           >
             {formatINR(totalAnnualIncome)}
           </p>
-          <p className="text-xs text-emerald-300 font-semibold mt-0.5">Per Year (INR)</p>
+          <p className="text-xs text-emerald-300 font-semibold mt-0.5">{h('perYear')}</p>
         </div>
       </div>
 
@@ -114,16 +115,16 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                   </span>
                   <div>
                     <h3 className="text-sm font-extrabold text-[#22256F]">
-                      {member.nameOrRelationship || `Member ${index + 1}`}
+                      {memberName(member.nameOrRelationship, index)}
                     </h3>
                     <p className="text-xs text-[#68718A]">
-                      {member.age !== '' ? `${member.age} yrs · ` : ''}
-                      {member.gender}
+                      {member.age !== '' ? `${h('yrs', { n: member.age })} · ` : ''}
+                      {c(member.gender)}
                     </p>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-[#16834B] tabular-nums">
-                  Annualised: {formatINR(memberAnnual)}/yr
+                  {h('annualised', { amount: formatINR(memberAnnual) })}
                 </span>
               </div>
 
@@ -134,7 +135,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     htmlFor={`occ-${member.id}`}
                     className="block text-xs font-semibold text-[#252A42] mb-1.5"
                   >
-                    Occupation <span className="text-red-600">*</span>
+                    {h('occupation')} <span className="text-red-600">*</span>
                   </label>
                   <select
                     id={`occ-${member.id}`}
@@ -161,10 +162,10 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     }}
                     className="w-full px-3 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
                   >
-                    <option value="">Select occupation</option>
+                    <option value="">{h('selectOcc')}</option>
                     {OCCUPATION_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {c(opt)}
                       </option>
                     ))}
                   </select>
@@ -176,7 +177,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     htmlFor={`emp-${member.id}`}
                     className="block text-xs font-semibold text-[#252A42] mb-1.5"
                   >
-                    Employment Status <span className="text-red-600">*</span>
+                    {h('empStatus')} <span className="text-red-600">*</span>
                   </label>
                   <select
                     id={`emp-${member.id}`}
@@ -189,10 +190,10 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     }
                     className="w-full px-3 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
                   >
-                    <option value="">Select status</option>
+                    <option value="">{h('selectStatus')}</option>
                     {EMPLOYMENT_STATUS_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {c(opt)}
                       </option>
                     ))}
                   </select>
@@ -204,7 +205,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     htmlFor={`src-${member.id}`}
                     className="block text-xs font-semibold text-[#252A42] mb-1.5"
                   >
-                    Source of Income
+                    {h('incomeSource')}
                   </label>
                   <select
                     id={`src-${member.id}`}
@@ -221,10 +222,10 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     }
                     className="w-full px-3 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42] disabled:bg-slate-100 disabled:text-slate-400"
                   >
-                    <option value="">Select source (optional)</option>
+                    <option value="">{h('selectSource')}</option>
                     {INCOME_SOURCE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {c(opt)}
                       </option>
                     ))}
                   </select>
@@ -238,7 +239,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                     htmlFor={`inc-amt-${member.id}`}
                     className="block text-xs font-semibold text-[#252A42] mb-1.5"
                   >
-                    Income Amount (INR)
+                    {h('incomeAmt')}
                   </label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#68718A]">
@@ -267,7 +268,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
 
                 <div className="md:col-span-3">
                   <span className="block text-xs font-semibold text-[#252A42] mb-1.5">
-                    Income Period
+                    {h('incomePeriod')}
                   </span>
                   <div className="grid grid-cols-2 gap-1 p-1 bg-[#F4F6FB] rounded-xl border border-[#E5E7EF]">
                     {(['monthly', 'annual'] as IncomePeriod[]).map((period) => (
@@ -287,7 +288,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                             : 'text-[#68718A] hover:text-[#22256F]'
                         }`}
                       >
-                        {period}
+                        {period === 'monthly' ? h('monthly') : h('annual')}
                       </button>
                     ))}
                   </div>
@@ -310,7 +311,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
                       }
                       className="w-4 h-4 rounded accent-[#22256F]"
                     />
-                    <span>No income / Not applicable / Unknown</span>
+                    <span>{h('noIncome')}</span>
                   </label>
                 </div>
               </div>
@@ -321,8 +322,7 @@ export function Step2OccupationIncome({ profile, onChange }: Step2Props) {
 
       <p className="text-xs text-[#68718A] flex items-center gap-2">
         <Briefcase className="w-4 h-4 text-[#22256F] shrink-0" aria-hidden="true" />
-        Leave income blank or check “Not applicable / Unknown” for children, students, or when exact
-        figures are unavailable.
+        {h('incomeHint')}
       </p>
     </div>
   );

@@ -7,6 +7,7 @@ import type {
   StateInfo,
 } from '../../types';
 import { createEmptyPlace } from '../../utils/householdCalculations';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 
 interface Step4Props {
   profile: HouseholdProfile;
@@ -27,6 +28,7 @@ function PlaceFieldGroup({
   required?: boolean;
   onPlaceChange: (next: AddressPlace) => void;
 }) {
+  const { h, c } = useHouseholdCopy();
   const selectedState = states.find((s) => s.slug === place.stateSlug);
   const districts = selectedState?.districts ?? [];
 
@@ -35,7 +37,7 @@ function PlaceFieldGroup({
       {/* State / UT */}
       <div>
         <label htmlFor={`${prefix}-state`} className="block text-xs font-semibold text-[#252A42] mb-1.5">
-          State / Union Territory {required && <span className="text-red-600">*</span>}
+          {h('stateUt')} {required && <span className="text-red-600">*</span>}
         </label>
         <select
           id={`${prefix}-state`}
@@ -51,7 +53,7 @@ function PlaceFieldGroup({
           }}
           className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
         >
-          <option value="">Select State / UT</option>
+          <option value="">{h('selectState')}</option>
           {states.map((st) => (
             <option key={st.slug} value={st.slug}>
               {st.name}
@@ -63,7 +65,7 @@ function PlaceFieldGroup({
       {/* Dependent District */}
       <div>
         <label htmlFor={`${prefix}-district`} className="block text-xs font-semibold text-[#252A42] mb-1.5">
-          District {required && <span className="text-red-600">*</span>}
+          {h('district')} {required && <span className="text-red-600">*</span>}
         </label>
         {districts.length > 0 ? (
           <select
@@ -72,13 +74,13 @@ function PlaceFieldGroup({
             onChange={(e) => onPlaceChange({ ...place, district: e.target.value })}
             className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
           >
-            <option value="">Select District</option>
+            <option value="">{h('selectDistrict')}</option>
             {districts.map((dist) => (
               <option key={dist} value={dist}>
                 {dist}
               </option>
             ))}
-            <option value="Other District">Other District</option>
+            <option value="Other District">{h('otherDistrict')}</option>
           </select>
         ) : (
           <input
@@ -86,7 +88,7 @@ function PlaceFieldGroup({
             type="text"
             value={place.district}
             onChange={(e) => onPlaceChange({ ...place, district: e.target.value })}
-            placeholder="Select State first or enter district"
+            placeholder={h('districtPh')}
             className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
           />
         )}
@@ -95,14 +97,14 @@ function PlaceFieldGroup({
       {/* Village / Town / City */}
       <div>
         <label htmlFor={`${prefix}-locality`} className="block text-xs font-semibold text-[#252A42] mb-1.5">
-          Village / Town / City {required && <span className="text-red-600">*</span>}
+          {h('locality')} {required && <span className="text-red-600">*</span>}
         </label>
         <input
           id={`${prefix}-locality`}
           type="text"
           value={place.locality}
           onChange={(e) => onPlaceChange({ ...place, locality: e.target.value })}
-          placeholder="e.g. Rampur, Pune, Lucknow"
+          placeholder={h('localityPh')}
           className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
         />
       </div>
@@ -110,7 +112,7 @@ function PlaceFieldGroup({
       {/* Rural / Urban */}
       <div>
         <span className="block text-xs font-semibold text-[#252A42] mb-1.5">
-          Area Classification {required && <span className="text-red-600">*</span>}
+          {h('areaClass')} {required && <span className="text-red-600">*</span>}
         </span>
         <div className="grid grid-cols-2 gap-2.5">
           {(['Rural', 'Urban'] as AreaClassification[]).map((cls) => (
@@ -125,7 +127,7 @@ function PlaceFieldGroup({
                   : 'bg-white border-[#D4DAE8] text-[#252A42] hover:bg-slate-50'
               }`}
             >
-              {cls}
+              {c(cls)}
             </button>
           ))}
         </div>
@@ -135,6 +137,7 @@ function PlaceFieldGroup({
 }
 
 export function Step4LocationDetails({ profile, states, onChange }: Step4Props) {
+  const { h, memberName } = useHouseholdCopy();
   const loc = profile.locations;
 
   function updateLocations(patch: Partial<HouseholdProfile['locations']>) {
@@ -170,11 +173,8 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
         <div className="flex items-center gap-2.5">
           <MapPin className="w-5 h-5 text-[#16834B]" aria-hidden="true" />
           <div>
-            <h3 className="text-sm font-extrabold text-[#22256F]">Permanent Residence</h3>
-            <p className="text-xs text-[#68718A]">
-              Used to check state domicile and rural/urban eligibility. No street address or GPS is
-              needed.
-            </p>
+            <h3 className="text-sm font-extrabold text-[#22256F]">{h('permTitle')}</h3>
+            <p className="text-xs text-[#68718A]">{h('permHint')}</p>
           </div>
         </div>
         <PlaceFieldGroup
@@ -195,7 +195,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <MapPin className="w-5 h-5 text-[#F28C28]" aria-hidden="true" />
-            <h3 className="text-sm font-extrabold text-[#22256F]">Current Residence</h3>
+            <h3 className="text-sm font-extrabold text-[#22256F]">{h('currentTitle')}</h3>
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#252A42] cursor-pointer">
             <input
@@ -209,7 +209,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
               }
               className="w-4 h-4 rounded accent-[#22256F]"
             />
-            <span>Same as permanent residence</span>
+            <span>{h('samePerm')}</span>
           </label>
         </div>
 
@@ -229,10 +229,8 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
           <div className="flex items-center gap-2.5">
             <Briefcase className="w-5 h-5 text-[#22256F]" aria-hidden="true" />
             <div>
-              <h3 className="text-sm font-extrabold text-[#22256F]">Workplace Location</h3>
-              <p className="text-xs text-[#68718A]">
-                Helpful for migrant workers and state-based livelihood schemes.
-              </p>
+              <h3 className="text-sm font-extrabold text-[#22256F]">{h('workTitle')}</h3>
+              <p className="text-xs text-[#68718A]">{h('workHint')}</p>
             </div>
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#252A42] cursor-pointer">
@@ -242,7 +240,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
               onChange={(e) => updateLocations({ workplaceApplicable: e.target.checked })}
               className="w-4 h-4 rounded accent-[#22256F]"
             />
-            <span>Earning member works at a separate workplace</span>
+            <span>{h('workSeparate')}</span>
           </label>
         </div>
 
@@ -255,7 +253,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
                 onChange={(e) => updateLocations({ workplaceSameAsCurrent: e.target.checked })}
                 className="w-4 h-4 rounded accent-[#22256F]"
               />
-              <span>Primary workplace is in the same city/district as current residence</span>
+              <span>{h('workSame')}</span>
             </label>
 
             {!loc.workplaceSameAsCurrent && (
@@ -278,7 +276,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
                   >
                     <div className="flex items-center justify-between gap-3">
                       <select
-                        aria-label={`Select family member for workplace ${idx + 1}`}
+                        aria-label={h('pickWorker', { n: idx + 1 })}
                         value={item.memberId}
                         onChange={(e) => {
                           const next = [...loc.additionalWorkplaces];
@@ -289,14 +287,14 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
                       >
                         {profile.members.map((m, mIdx) => (
                           <option key={m.id} value={m.id}>
-                            {m.nameOrRelationship || `Member ${mIdx + 1}`}
+                            {memberName(m.nameOrRelationship, mIdx)}
                           </option>
                         ))}
                       </select>
                       <button
                         type="button"
                         onClick={() => removeMemberWorkplace(idx)}
-                        aria-label={`Remove additional workplace ${idx + 1}`}
+                        aria-label={h('removeWork', { n: idx + 1 })}
                         className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -322,7 +320,7 @@ export function Step4LocationDetails({ profile, states, onChange }: Step4Props) 
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#22256F] hover:text-[#F28C28]"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Add another earning member’s workplace
+                  {h('addWorkplace')}
                 </button>
               </div>
             )}

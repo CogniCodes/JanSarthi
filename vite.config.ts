@@ -35,7 +35,21 @@ export default defineConfig(() => {
     },
     server: {
       proxy: {
+        // Public scheme catalogue is the hosted Turso database. This is
+        // registered before /api so it is not sent to a local SQLite server.
+        '/api/public': {
+          target: 'https://jansarthi.vercel.app',
+          changeOrigin: true,
+          secure: true,
+        },
         '/api': 'http://127.0.0.1:5000',
+        // Voice intake stays on its own FastAPI process (port 8002).
+        // It must not replace the Flask household API on port 5000.
+        '/voice-api': {
+          target: 'http://127.0.0.1:8002',
+          changeOrigin: true,
+          rewrite: (requestPath) => requestPath.replace(/^\/voice-api/, ''),
+        },
       },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

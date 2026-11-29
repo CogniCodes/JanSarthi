@@ -7,6 +7,7 @@ import type {
   Scheme,
   YesNoOption,
 } from '../../types';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 
 interface Step6Props {
   profile: HouseholdProfile;
@@ -24,6 +25,7 @@ const APPLICATION_STATUSES: BenefitApplicationStatus[] = [
 ];
 
 export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: Step6Props) {
+  const { h, c, t, memberName } = useHouseholdCopy();
   const [searchText, setSearchText] = useState('');
   const eb = profile.existingBenefits;
 
@@ -93,12 +95,9 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
       <div className="bg-white border border-[#E5E7EF] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-extrabold text-[#22256F]">
-            Has any household member applied for or received government schemes?
+            {h('appliedQ')}
           </h3>
-          <p className="text-xs text-[#68718A] mt-0.5">
-            Select schemes below to track applied, pending, rejected, active, or past benefits, or
-            select “None of the Above”.
-          </p>
+          <p className="text-xs text-[#68718A] mt-0.5">{h('appliedHint')}</p>
         </div>
         <button
           type="button"
@@ -111,7 +110,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
           }`}
         >
           {eb.noneOfTheAbove && <Check className="w-3.5 h-3.5" aria-hidden="true" />}
-          None of the Above
+          {h('noneAbove')}
         </button>
       </div>
 
@@ -120,7 +119,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
         <div className="space-y-4">
           <div className="bg-[#F6F8FC] border border-[#E5E7EF] rounded-2xl p-4 space-y-3">
             <label htmlFor="benefit-scheme-search" className="block text-xs font-bold text-[#22256F]">
-              Search and add schemes applied for or received
+              {h('searchAdd')}
             </label>
             <div className="relative">
               <Search
@@ -132,7 +131,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                 type="search"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Type scheme name (e.g. PM Kisan, Ayushman, Ujjwala, MGNREGA...)"
+                placeholder={h('searchPh')}
                 className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
               />
             </div>
@@ -148,13 +147,13 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#252A42] truncate">{scheme.name}</p>
                     <p className="text-[11px] text-[#68718A] truncate">
-                      {scheme.schemeType === 'Central' ? 'Central' : scheme.stateName} ·{' '}
+                      {scheme.schemeType === 'Central' ? t('central') : scheme.stateName} ·{' '}
                       {scheme.categoryName}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-[#22256F] shrink-0">
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    Add
+                    {h('add')}
                   </span>
                 </button>
               ))}
@@ -165,7 +164,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
           {eb.schemes.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-sm font-extrabold text-[#22256F]">
-                Selected Schemes ({eb.schemes.length})
+                {h('selectedSchemes', { n: eb.schemes.length })}
               </h3>
               {eb.schemes.map((record) => (
                 <div
@@ -177,7 +176,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                     <button
                       type="button"
                       onClick={() => removeSchemeRecord(record.id)}
-                      aria-label={`Remove ${record.schemeName}`}
+                      aria-label={h('removeScheme', { name: record.schemeName })}
                       className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -190,7 +189,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                         htmlFor={`benefit-member-${record.id}`}
                         className="block text-xs font-semibold text-[#252A42] mb-1"
                       >
-                        Family Member
+                        {h('familyMember')}
                       </label>
                       <select
                         id={`benefit-member-${record.id}`}
@@ -202,7 +201,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                       >
                         {profile.members.map((m, idx) => (
                           <option key={m.id} value={m.id}>
-                            {m.nameOrRelationship || `Member ${idx + 1}`}
+                            {memberName(m.nameOrRelationship, idx)}
                           </option>
                         ))}
                       </select>
@@ -213,7 +212,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                         htmlFor={`benefit-status-${record.id}`}
                         className="block text-xs font-semibold text-[#252A42] mb-1"
                       >
-                        Application / Benefit Status
+                        {h('benefitStatus')}
                       </label>
                       <select
                         id={`benefit-status-${record.id}`}
@@ -230,7 +229,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                       >
                         {APPLICATION_STATUSES.map((st) => (
                           <option key={st} value={st}>
-                            {st}
+                            {c(st)}
                           </option>
                         ))}
                       </select>
@@ -247,7 +246,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                         }
                         className="w-4 h-4 rounded accent-[#16834B]"
                       />
-                      <span>Currently receiving benefits</span>
+                      <span>{h('currently')}</span>
                     </label>
                     <label className="inline-flex items-center gap-2 font-medium text-[#252A42] cursor-pointer">
                       <input
@@ -258,7 +257,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                         }
                         className="w-4 h-4 rounded accent-[#22256F]"
                       />
-                      <span>Previously received benefits</span>
+                      <span>{h('previously')}</span>
                     </label>
                   </div>
                 </div>
@@ -272,7 +271,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
       <div className="bg-[#FFFCF7] border border-[#E5E7EF] rounded-2xl p-5 space-y-3">
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-extrabold text-[#22256F]">
-            Has your household received any other previous government assistance in the past?
+            {h('prevAssistQ')}
           </legend>
           <div className="flex items-center gap-2.5">
             {(['Yes', 'No'] as YesNoOption[]).map((opt) => (
@@ -292,7 +291,7 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
                     : 'bg-white border-[#D4DAE8] text-[#252A42]'
                 }`}
               >
-                {opt}
+                {c(opt)}
               </button>
             ))}
           </div>
@@ -304,14 +303,14 @@ export function Step6ExistingBenefits({ profile, availableSchemes, onChange }: S
               htmlFor="prev-assistance-notes"
               className="block text-xs font-semibold text-[#252A42] mb-1.5"
             >
-              Brief details of previous government assistance (optional)
+              {h('prevNotes')}
             </label>
             <textarea
               id="prev-assistance-notes"
               rows={2}
               value={eb.previousAssistanceNotes}
               onChange={(e) => updateBenefits({ previousAssistanceNotes: e.target.value })}
-              placeholder="e.g. Disaster relief grant, one-time scholarship, state housing instalment..."
+              placeholder={h('prevNotesPh')}
               className="w-full px-3.5 py-2 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
             />
           </div>

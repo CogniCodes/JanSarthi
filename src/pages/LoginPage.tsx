@@ -5,9 +5,11 @@ import { useApp } from '../context/AppContext';
 import { validateLoginInput } from '../utils/authValidation';
 import { PasswordInput } from '../components/auth/PasswordInput';
 import { JanSarthiLogo } from '../components/illustrations/CivicIllustrations';
+import { useI18n } from '../i18n/useI18n';
 
 export function LoginPage() {
   const { login } = useApp();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const fromPath = (location.state as { from?: string } | null)?.from;
@@ -49,11 +51,8 @@ export function LoginPage() {
       <div className="max-w-md mx-auto bg-white border border-[#E5E7EF] rounded-3xl p-7 sm:p-9 shadow-sm">
         <div className="mb-6">
           <JanSarthiLogo />
-          <h1 className="text-2xl font-extrabold text-[#22256F] mt-5">Sign in to JanSarthi</h1>
-          <p className="text-sm text-[#68718A] mt-1">
-            Use your registered email address and password to access your household profile and
-            scheme recommendations.
-          </p>
+          <h1 className="text-2xl font-extrabold text-[#22256F] mt-5">{t('signInTitle')}</h1>
+          <p className="text-sm text-[#68718A] mt-1">{t('signInSub')}</p>
         </div>
 
         {submitError && (
@@ -69,7 +68,7 @@ export function LoginPage() {
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="login-email" className="block text-sm font-semibold text-[#252A42]">
-              Email Address <span className="text-red-600">*</span>
+              {t('email')} <span className="text-red-600">*</span>
             </label>
             <div className="relative">
               <Mail
@@ -98,7 +97,7 @@ export function LoginPage() {
 
           <PasswordInput
             id="login-password"
-            label="Password"
+            label={t('password')}
             value={password}
             onChange={setPassword}
             autoComplete="current-password"
@@ -113,13 +112,13 @@ export function LoginPage() {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="w-4 h-4 rounded border-[#E5E7EF] accent-[#22256F]"
               />
-              <span>Remember me</span>
+              <span>{t('remember')}</span>
             </label>
             <Link
               to="/forgot-password"
               className="text-sm font-semibold text-[#22256F] hover:text-[#F28C28] transition-colors"
             >
-              Forgot Password?
+              {t('forgot')}
             </Link>
           </div>
 
@@ -128,15 +127,15 @@ export function LoginPage() {
             disabled={submitting}
             className="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#22256F] text-white text-sm font-bold hover:bg-[#171B54] disabled:opacity-60"
           >
-            {submitting ? 'Signing in...' : 'Login'}
+            {submitting ? t('signingIn') : t('login')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </form>
 
         <div className="mt-6 pt-5 border-t border-[#E5E7EF] text-center text-sm text-[#68718A]">
-          New to JanSarthi?{' '}
+          {t('newHere')}{' '}
           <Link to="/register" className="font-bold text-[#22256F] hover:text-[#F28C28]">
-            Create Account
+            {t('createAccount')}
           </Link>
         </div>
 

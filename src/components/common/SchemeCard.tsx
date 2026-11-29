@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Landmark } from 'lucide-react';
 import type { Scheme } from '../../types';
 import { SchemeCardArtwork } from '../illustrations/CivicIllustrations';
+import { useI18n } from '../../i18n/useI18n';
 
 export function SchemeCard({ scheme }: { scheme: Scheme }) {
+  const { t, categoryLabel, schemeBlurb } = useI18n();
   return (
     <article className="bg-white border border-[#E5E7EF] rounded-2xl p-5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-[#22256F]/25 transition-all">
       <div>
@@ -23,7 +25,7 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
               </Link>
             </h3>
             <p className="text-sm text-[#68718A] leading-relaxed line-clamp-3">
-              {scheme.shortDescription}
+              {schemeBlurb(scheme.slug, scheme.shortDescription)}
             </p>
           </div>
           <SchemeCardArtwork kind={scheme.illustrationKey} />
@@ -36,10 +38,12 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
               scheme.schemeType === 'Central' ? 'text-[#C26A12]' : 'text-[#16834B]'
             }`}
           >
-            {scheme.schemeType === 'Central' ? 'Central' : scheme.stateName ?? 'State'}
+            {scheme.schemeType === 'Central' ? t('central') : scheme.stateName ?? t('stateWord')}
           </span>
           <span className="text-slate-300" aria-hidden="true">·</span>
-          <span className="font-semibold text-[#252A42]">{scheme.categoryName}</span>
+          <span className="font-semibold text-[#252A42]">
+            {categoryLabel(scheme.categorySlug, scheme.categoryName)}
+          </span>
           {scheme.benefitSummary && (
             <>
               <span className="text-slate-300" aria-hidden="true">·</span>
@@ -55,7 +59,7 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
           to={`/schemes/${scheme.slug}`}
           className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#22256F] hover:bg-slate-50 whitespace-nowrap"
         >
-          View details
+          {t('viewDetails')}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
         {scheme.officialPortalUrl && (
@@ -65,7 +69,7 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
             rel="noopener noreferrer"
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-semibold hover:bg-[#171B54] whitespace-nowrap"
           >
-            Apply
+            {t('apply')}
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         )}

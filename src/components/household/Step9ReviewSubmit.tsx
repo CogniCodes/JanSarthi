@@ -1,6 +1,7 @@
 import React from 'react';
 import { Edit3, ShieldCheck } from 'lucide-react';
 import type { HouseholdProfile } from '../../types';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 import {
   annualizeIncome,
   calculateTotalAnnualHouseholdIncome,
@@ -27,6 +28,7 @@ function ReviewSectionCard({
   onEdit: () => void;
   children: React.ReactNode;
 }) {
+  const { h } = useHouseholdCopy();
   return (
     <section className="bg-white border border-[#E5E7EF] rounded-2xl p-5 space-y-3">
       <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[#E5E7EF]/80">
@@ -36,11 +38,11 @@ function ReviewSectionCard({
         <button
           type="button"
           onClick={onEdit}
-          aria-label={`Edit ${title}`}
+          aria-label={h('edit', { title })}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EF] text-xs font-bold text-[#22256F] hover:bg-[#FFFCF7]"
         >
           <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
-          Edit
+          {h('editWord')}
         </button>
       </div>
       {children}
@@ -49,32 +51,33 @@ function ReviewSectionCard({
 }
 
 export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step9Props) {
+  const { h, c, t } = useHouseholdCopy();
   const head = getHouseholdHead(profile);
   const occupations = syncOccupationsWithMembers(profile.members, profile.occupations);
   const totalAnnualIncome = calculateTotalAnnualHouseholdIncome(occupations);
   const showDisabilityDoc = hasAnyDisabledMember(profile.members);
 
   const memberNameById = (id: string) =>
-    profile.members.find((m) => m.id === id)?.nameOrRelationship || 'Household Member';
+    profile.members.find((m) => m.id === id)?.nameOrRelationship || h('familyMember');
 
   const formatPlace = (p: HouseholdProfile['locations']['permanent']) =>
-    [p.locality, p.district, p.stateName, p.classification ? `(${p.classification})` : '']
+    [p.locality, p.district, p.stateName, p.classification ? `(${c(p.classification)})` : '']
       .filter(Boolean)
-      .join(', ') || 'Not specified';
+      .join(', ') || h('notSpecified');
 
   return (
     <div className="space-y-4">
       {/* 1. Family Details */}
-      <ReviewSectionCard number={1} title="Family Details" onEdit={() => onEditStep(1)}>
+      <ReviewSectionCard number={1} title={t('hh1')} onEdit={() => onEditStep(1)}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
-            <span className="text-[#68718A]">Total Family Members: </span>
+            <span className="text-[#68718A]">{h('totalMembers')} </span>
             <span className="font-bold text-[#252A42] tabular-nums">{profile.members.length}</span>
           </div>
           <div>
-            <span className="text-[#68718A]">Household Head: </span>
+            <span className="text-[#68718A]">{h('whoHead')} </span>
             <span className="font-bold text-[#252A42]">
-              {head.member?.nameOrRelationship || 'Not selected'}
+              {head.member?.nameOrRelationship || h('notSelected')}
               {head.age !== '' ? ` (Age ${head.age})` : ''}
             </span>
           </div>
@@ -83,16 +86,16 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
           {profile.members.map((m, i) => (
             <div key={m.id} className="py-2 flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-[#252A42]">
-                {i + 1}. {m.nameOrRelationship || `Member ${i + 1}`}
+                {i + 1}. {m.nameOrRelationship || h('memberN', { n: i + 1 })}
               </span>
               <span className="text-[#68718A]">
-                Age {m.age !== '' ? m.age : '—'} · {m.gender} · {m.maritalStatus}
-                {m.casteCategory ? ` · ${m.casteCategory}` : ''}
-                {m.isStudent === 'Yes' ? ' · Student' : ''}
+                {h('age')} {m.age !== '' ? m.age : '—'} · {c(m.gender)} · {c(m.maritalStatus)}
+                {m.casteCategory ? ` · ${c(m.casteCategory)}` : ''}
+                {m.isStudent === 'Yes' ? ` · ${h('occStudent')}` : ''}
                 {m.hasDisability === 'Yes'
-                  ? ` · Disability${m.disabilityPercentage ? ` (${m.disabilityPercentage}%)` : ''}`
+                  ? ` · ${h('disability')}${m.disabilityPercentage ? ` (${m.disabilityPercentage}%)` : ''}`
                   : ''}
-                {m.pregnancyStatus === 'Yes' ? ' · Pregnancy: Yes' : ''}
+                {m.pregnancyStatus === 'Yes' ? ` · ${h('pregOpt')}` : ''}
               </span>
             </div>
           ))}
@@ -100,9 +103,9 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 2. Occupation & Income */}
-      <ReviewSectionCard number={2} title="Occupation & Income" onEdit={() => onEditStep(2)}>
+      <ReviewSectionCard number={2} title={t('hh2')} onEdit={() => onEditStep(2)}>
         <div className="p-3 rounded-xl bg-[#EEF7ED] border border-[#CBE8CB] flex items-center justify-between">
-          <span className="text-xs font-bold text-[#16834B]">Total Annual Household Income</span>
+          <span className="text-xs font-bold text-[#16834B]">{h('totalIncome')}</span>
           <span className="text-base font-extrabold text-[#16834B] tabular-nums">
             {formatINR(totalAnnualIncome)} / year
           </span>
@@ -113,14 +116,14 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
             return (
               <div key={m.id} className="py-2 flex flex-wrap justify-between gap-2">
                 <span className="font-bold text-[#252A42]">
-                  {m.nameOrRelationship || `Member ${idx + 1}`}:{' '}
+                  {m.nameOrRelationship || h('memberN', { n: idx + 1 })}:{' '}
                   <span className="font-medium text-[#68718A]">
-                    {occ?.occupation || '—'} ({occ?.employmentStatus || '—'})
+                    {occ?.occupation ? c(occ.occupation) : '—'} ({occ?.employmentStatus ? c(occ.employmentStatus) : '—'})
                   </span>
                 </span>
                 <span className="font-semibold text-[#22256F] tabular-nums">
                   {occ?.income.notApplicableOrUnknown
-                    ? 'Not applicable / Unknown'
+                    ? h('notKnown')
                     : `${formatINR(annualizeIncome(occ.income))}/yr`}
                 </span>
               </div>
@@ -130,39 +133,40 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 3. Household Conditions */}
-      <ReviewSectionCard number={3} title="Household Conditions" onEdit={() => onEditStep(3)}>
+      <ReviewSectionCard number={3} title={t('hh3')} onEdit={() => onEditStep(3)}>
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           <div>
-            <dt className="text-[#68718A]">Basic Needs</dt>
+            <dt className="text-[#68718A]">{h('basicNeedsLabel')}</dt>
             <dd className="font-bold text-[#252A42] mt-0.5">
-              {profile.conditions.basicNeedsStatus || '—'}
+              {profile.conditions.basicNeedsStatus ? c(profile.conditions.basicNeedsStatus) : '—'}
             </dd>
           </div>
           <div>
-            <dt className="text-[#68718A]">House Type & Ownership</dt>
+            <dt className="text-[#68718A]">{h('houseBoth')}</dt>
             <dd className="font-bold text-[#252A42] mt-0.5">
-              {profile.conditions.houseType || '—'} · {profile.conditions.houseOwnership || '—'}
+              {profile.conditions.houseType ? c(profile.conditions.houseType) : '—'} ·{' '}
+              {profile.conditions.houseOwnership ? c(profile.conditions.houseOwnership) : '—'}
             </dd>
           </div>
           <div>
-            <dt className="text-[#68718A]">Rooms</dt>
+            <dt className="text-[#68718A]">{h('roomsLabel')}</dt>
             <dd className="font-bold text-[#252A42] mt-0.5 tabular-nums">
               {profile.conditions.numberOfRooms !== '' ? profile.conditions.numberOfRooms : '—'}
             </dd>
           </div>
           <div>
-            <dt className="text-[#68718A]">Electricity / Water</dt>
+            <dt className="text-[#68718A]">{h('utilLabel')}</dt>
             <dd className="font-bold text-[#252A42] mt-0.5">
-              Electricity: {profile.conditions.hasElectricity || '—'} · Water:{' '}
-              {profile.conditions.hasWater || '—'}
+              {h('electricity')}: {profile.conditions.hasElectricity ? c(profile.conditions.hasElectricity) : '—'} · {h('water')}:{' '}
+              {profile.conditions.hasWater ? c(profile.conditions.hasWater) : '—'}
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-[#68718A]">Ration Card</dt>
+            <dt className="text-[#68718A]">{h('rationLabel')}</dt>
             <dd className="font-bold text-[#252A42] mt-0.5">
-              {profile.conditions.hasRationCard || '—'}
+              {profile.conditions.hasRationCard ? c(profile.conditions.hasRationCard) : '—'}
               {profile.conditions.rationCardCategory
-                ? ` (${profile.conditions.rationCardCategory})`
+                ? ` (${c(profile.conditions.rationCardCategory)})`
                 : ''}
             </dd>
           </div>
@@ -170,27 +174,27 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 4. Location Details */}
-      <ReviewSectionCard number={4} title="Location Details" onEdit={() => onEditStep(4)}>
+      <ReviewSectionCard number={4} title={t('hh4')} onEdit={() => onEditStep(4)}>
         <dl className="space-y-2 text-xs">
           <div>
-            <dt className="text-[#68718A]">Permanent Residence</dt>
+            <dt className="text-[#68718A]">{h('permTitle')}</dt>
             <dd className="font-bold text-[#252A42]">{formatPlace(profile.locations.permanent)}</dd>
           </div>
           <div>
-            <dt className="text-[#68718A]">Current Residence</dt>
+            <dt className="text-[#68718A]">{h('currentTitle')}</dt>
             <dd className="font-bold text-[#252A42]">
               {profile.locations.currentSameAsPermanent
-                ? 'Same as permanent residence'
+                ? h('samePermShort')
                 : formatPlace(profile.locations.current)}
             </dd>
           </div>
           <div>
-            <dt className="text-[#68718A]">Workplace Location</dt>
+            <dt className="text-[#68718A]">{h('workTitle')}</dt>
             <dd className="font-bold text-[#252A42]">
               {!profile.locations.workplaceApplicable
-                ? 'Not separately applicable'
+                ? h('workNA')
                 : profile.locations.workplaceSameAsCurrent
-                ? 'Same as current residence'
+                ? h('workSameShort')
                 : formatPlace(profile.locations.workplace)}
             </dd>
           </div>
@@ -198,19 +202,21 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 5. Government Documents (Strictly Yes/No Availability) */}
-      <ReviewSectionCard number={5} title="Government Documents (Availability Only)" onEdit={() => onEditStep(5)}>
+      <ReviewSectionCard number={5} title={t('hh5')} onEdit={() => onEditStep(5)}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-          {[
-            { label: 'Aadhaar Card', val: profile.documents.aadhaarCard },
-            { label: 'Caste Certificate', val: profile.documents.casteCertificate },
-            { label: 'Income Certificate', val: profile.documents.incomeCertificate },
-            { label: 'Domicile Certificate', val: profile.documents.domicileCertificate },
-            { label: 'Ration Card', val: profile.documents.rationCard },
-            ...(showDisabilityDoc
-              ? [{ label: 'Disability Certificate', val: profile.documents.disabilityCertificate }]
-              : []),
-            { label: 'Land Ownership Docs', val: profile.documents.landOwnershipDocuments },
-          ].map((doc) => (
+          {(
+            [
+              { label: h('docAadhaar'), val: profile.documents.aadhaarCard },
+              { label: h('docCaste'), val: profile.documents.casteCertificate },
+              { label: h('docIncome'), val: profile.documents.incomeCertificate },
+              { label: h('docDom'), val: profile.documents.domicileCertificate },
+              { label: h('docRation'), val: profile.documents.rationCard },
+              ...(showDisabilityDoc
+                ? [{ label: h('docDis'), val: profile.documents.disabilityCertificate }]
+                : []),
+              { label: h('docLand'), val: profile.documents.landOwnershipDocuments },
+            ] as const
+          ).map((doc) => (
             <div
               key={doc.label}
               className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFCF7] border border-[#E5E7EF]"
@@ -221,7 +227,7 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
                   doc.val === 'Yes' ? 'text-[#16834B]' : 'text-[#68718A]'
                 }`}
               >
-                {doc.val || '—'}
+                {doc.val ? c(doc.val) : '—'}
               </span>
             </div>
           ))}
@@ -229,18 +235,18 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 6. Existing Government Benefits */}
-      <ReviewSectionCard number={6} title="Existing Government Benefits" onEdit={() => onEditStep(6)}>
+      <ReviewSectionCard number={6} title={t('hh6')} onEdit={() => onEditStep(6)}>
         {profile.existingBenefits.noneOfTheAbove ? (
-          <p className="text-xs font-semibold text-[#68718A]">None of the Above selected.</p>
+          <p className="text-xs font-semibold text-[#68718A]">{h('noneSelected')}</p>
         ) : profile.existingBenefits.schemes.length === 0 ? (
-          <p className="text-xs text-[#68718A]">No schemes listed.</p>
+          <p className="text-xs text-[#68718A]">{h('noSchemes')}</p>
         ) : (
           <ul className="space-y-2 text-xs">
             {profile.existingBenefits.schemes.map((s) => (
               <li key={s.id} className="flex flex-wrap justify-between gap-2">
                 <span className="font-bold text-[#252A42]">{s.schemeName}</span>
                 <span className="text-[#68718A]">
-                  {memberNameById(s.memberId)} · {s.applicationStatus}
+                  {memberNameById(s.memberId)} · {c(s.applicationStatus)}
                 </span>
               </li>
             ))}
@@ -254,10 +260,10 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
       </ReviewSectionCard>
 
       {/* 7. Loans & Financial Status */}
-      <ReviewSectionCard number={7} title="Loans & Financial Status" onEdit={() => onEditStep(7)}>
+      <ReviewSectionCard number={7} title={t('hh7')} onEdit={() => onEditStep(7)}>
         <div className="space-y-2 text-xs">
           <p>
-            <span className="text-[#68718A]">Active Loans: </span>
+            <span className="text-[#68718A]">{h('activeLoans')} </span>
             <span className="font-bold text-[#252A42]">
               {profile.loansAndFinance.hasActiveLoan === 'Yes'
                 ? `${profile.loansAndFinance.loans.length} active loan(s)`
@@ -266,45 +272,47 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
           </p>
           {profile.loansAndFinance.loans.map((l) => (
             <p key={l.id} className="text-[#68718A] pl-3">
-              • {l.loanType} ({memberNameById(l.memberId)})
+              • {c(l.loanType)} ({memberNameById(l.memberId)})
               {l.outstandingAmount ? ` · ${formatINR(Number(l.outstandingAmount))}` : ''}
               {l.institutionName ? ` · ${l.institutionName}` : ''}
             </p>
           ))}
           <p>
-            <span className="text-[#68718A]">Bank Account Available for Benefits: </span>
+            <span className="text-[#68718A]">{h('bankAvail')} </span>
             <span className="font-bold text-[#16834B]">
-              {profile.loansAndFinance.bankAccount.hasBankAccountForBenefits || '—'}
+              {profile.loansAndFinance.bankAccount.hasBankAccountForBenefits
+                ? c(profile.loansAndFinance.bankAccount.hasBankAccountForBenefits)
+                : '—'}
             </span>
           </p>
         </div>
       </ReviewSectionCard>
 
       {/* 8. Assets & Vehicles */}
-      <ReviewSectionCard number={8} title="Assets & Vehicles" onEdit={() => onEditStep(8)}>
+      <ReviewSectionCard number={8} title={t('hh8')} onEdit={() => onEditStep(8)}>
         {profile.assets.noneOfTheAbove ? (
-          <p className="text-xs font-semibold text-[#68718A]">None of the Above selected.</p>
+          <p className="text-xs font-semibold text-[#68718A]">{h('noneSelected')}</p>
         ) : (
           <div className="space-y-1.5 text-xs">
             <p className="font-bold text-[#252A42]">
-              Selected assets:{' '}
+              {h('selectedAssets')}{' '}
               {profile.assets.selectedAssets.length > 0
                 ? profile.assets.selectedAssets.join(', ')
-                : 'None'}
+                : h('none')}
             </p>
             {profile.assets.selectedAssets.includes('agriculturalLand') && (
               <p className="text-[#68718A]">
-                Agricultural Land:{' '}
+                {h('agriLine')}{' '}
                 {profile.assets.landAreaAcres !== ''
-                  ? `${profile.assets.landAreaAcres} acres`
-                  : 'Owned'}
+                  ? h('acres', { n: profile.assets.landAreaAcres })
+                  : h('owned')}
                 {profile.assets.landOwnershipDetails
-                  ? ` · ${profile.assets.landOwnershipDetails}`
+                  ? ` · ${c(profile.assets.landOwnershipDetails)}`
                   : ''}
               </p>
             )}
             {profile.assets.otherAssetsDescription && (
-              <p className="text-[#68718A]">Other: {profile.assets.otherAssetsDescription}</p>
+              <p className="text-[#68718A]">{h('otherLine')} {profile.assets.otherAssetsDescription}</p>
             )}
           </div>
         )}
@@ -322,13 +330,9 @@ export function Step9ReviewSubmit({ profile, onEditStep, onConsentChange }: Step
           <span className="text-xs sm:text-sm text-[#252A42] leading-relaxed">
             <strong className="text-[#22256F] flex items-center gap-1.5 mb-1">
               <ShieldCheck className="w-4 h-4 text-[#16834B]" aria-hidden="true" />
-              Informed Consent for Personalised Scheme Suggestions
+              {h('consentTitle')}
             </strong>
-            I confirm that the household information shared above is accurate to the best of my
-            knowledge and consent to JanSarthi processing these details solely to suggest
-            potentially relevant Central and State government welfare schemes. I understand that
-            JanSarthi is an independent platform and official scheme eligibility is verified only by
-            the respective government portals.
+            {h('consentBody')}
           </span>
         </label>
       </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Landmark, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import type { HouseholdProfile, LoanRecord, LoanTypeOption, YesNoOption } from '../../types';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 
 interface Step7Props {
   profile: HouseholdProfile;
@@ -18,6 +19,7 @@ const LOAN_TYPES: LoanTypeOption[] = [
 ];
 
 export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
+  const { h, c, memberName } = useHouseholdCopy();
   const lf = profile.loansAndFinance;
 
   function updateLF(patch: Partial<HouseholdProfile['loansAndFinance']>) {
@@ -62,7 +64,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
       <div className="bg-white border border-[#E5E7EF] rounded-2xl p-5 space-y-4">
         <fieldset className="space-y-3">
           <legend className="text-sm font-extrabold text-[#22256F]">
-            Does any family member currently have an active loan?{' '}
+            {h('activeLoanQ')}{' '}
             <span className="text-red-600">*</span>
           </legend>
           <div className="grid grid-cols-2 gap-3 max-w-xs">
@@ -88,7 +90,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                     : 'bg-white border-[#D4DAE8] text-[#252A42] hover:bg-slate-50'
                 }`}
               >
-                {opt}
+                {c(opt)}
               </button>
             ))}
           </div>
@@ -103,12 +105,12 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xs font-extrabold text-[#22256F]">
-                    Active Loan #{index + 1}
+                    {h('loanN', { n: index + 1 })}
                   </h3>
                   <button
                     type="button"
                     onClick={() => removeLoan(loan.id)}
-                    aria-label={`Remove loan ${index + 1}`}
+                    aria-label={h('removeLoan', { n: index + 1 })}
                     className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -121,7 +123,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                       htmlFor={`loan-member-${loan.id}`}
                       className="block text-xs font-semibold text-[#252A42] mb-1"
                     >
-                      Family Member
+                      {h('familyMember')}
                     </label>
                     <select
                       id={`loan-member-${loan.id}`}
@@ -131,7 +133,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                     >
                       {profile.members.map((m, mIdx) => (
                         <option key={m.id} value={m.id}>
-                          {m.nameOrRelationship || `Member ${mIdx + 1}`}
+                          {memberName(m.nameOrRelationship, mIdx)}
                         </option>
                       ))}
                     </select>
@@ -142,7 +144,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                       htmlFor={`loan-type-${loan.id}`}
                       className="block text-xs font-semibold text-[#252A42] mb-1"
                     >
-                      Loan Type
+                      {h('loanType')}
                     </label>
                     <select
                       id={`loan-type-${loan.id}`}
@@ -154,7 +156,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                     >
                       {LOAN_TYPES.map((lt) => (
                         <option key={lt} value={lt}>
-                          {lt}
+                          {c(lt)}
                         </option>
                       ))}
                     </select>
@@ -165,7 +167,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                       htmlFor={`loan-amt-${loan.id}`}
                       className="block text-xs font-semibold text-[#252A42] mb-1"
                     >
-                      Outstanding Amount in INR (Optional)
+                      {h('outstanding')}
                     </label>
                     <input
                       id={`loan-amt-${loan.id}`}
@@ -177,7 +179,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                           outstandingAmount: e.target.value === '' ? '' : Number(e.target.value),
                         })
                       }
-                      placeholder="e.g. 75000"
+                      placeholder={h('amountPh')}
                       className="w-full px-3 py-2 text-sm rounded-xl border border-[#D4DAE8] bg-white tabular-nums"
                     />
                   </div>
@@ -187,14 +189,14 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                       htmlFor={`loan-inst-${loan.id}`}
                       className="block text-xs font-semibold text-[#252A42] mb-1"
                     >
-                      Bank / Financial Institution (Optional)
+                      {h('bankInst')}
                     </label>
                     <input
                       id={`loan-inst-${loan.id}`}
                       type="text"
                       value={loan.institutionName ?? ''}
                       onChange={(e) => updateLoan(loan.id, { institutionName: e.target.value })}
-                      placeholder="e.g. State Bank of India, Cooperative Bank"
+                      placeholder={h('bankPh')}
                       className="w-full px-3 py-2 text-sm rounded-xl border border-[#D4DAE8] bg-white"
                     />
                   </div>
@@ -208,7 +210,7 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#22256F] text-xs font-bold text-[#22256F] hover:bg-[#22256F]/6"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-              Add Another Loan
+              {h('addLoan')}
             </button>
           </div>
         )}
@@ -222,19 +224,15 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
           </div>
           <div>
             <h3 className="text-sm font-extrabold text-[#22256F]">
-              Does the family member have a bank account available for receiving government
-              benefits? <span className="text-red-600">*</span>
+              {h('bankQ')} <span className="text-red-600">*</span>
             </h3>
-            <p className="text-xs text-[#68718A] mt-0.5">
-              Most Direct Benefit Transfer (DBT) welfare schemes transfer funds to a bank or post
-              office account.
-            </p>
+            <p className="text-xs text-[#68718A] mt-0.5">{h('bankHint')}</p>
           </div>
         </div>
 
         <div
           role="radiogroup"
-          aria-label="Bank account availability for receiving government benefits"
+          aria-label={h('bankAria')}
           className="grid grid-cols-2 gap-3 max-w-xs"
         >
           {(['Yes', 'No'] as YesNoOption[]).map((opt) => (
@@ -256,15 +254,14 @@ export function Step7LoansFinancial({ profile, onChange }: Step7Props) {
                   : 'bg-white border-[#D4DAE8] text-[#252A42] hover:bg-slate-50'
               }`}
             >
-              {opt}
+              {c(opt)}
             </button>
           ))}
         </div>
 
         <p className="text-xs text-[#68718A] flex items-center gap-2 pt-1">
           <ShieldCheck className="w-4 h-4 text-[#16834B] shrink-0" aria-hidden="true" />
-          Availability only — JanSarthi never requests bank account numbers, IFSC codes, PINs, or
-          banking credentials.
+          {h('bankPrivacy')}
         </p>
       </div>
     </div>

@@ -32,4 +32,5 @@ if audio_value:
 
     st.subheader("Spoken response")
     st.success(data["reply_message"])
-    st.audio(result["audio_path"], autoplay=True)
+    if result.get("audio_path"):
+        st.audio(result["audio_path"], autoplay=True)

@@ -7,27 +7,30 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SearchBar } from '../components/common/SearchBar';
 import { SchemeCard } from '../components/common/SchemeCard';
 import { EmptyState, ErrorState, LoadingSkeleton } from '../components/ui/StateComponents';
+import { useI18n } from '../i18n/useI18n';
+import type { MessageKey } from '../i18n/messages';
 
 interface SchemesDirectoryPageProps {
   mode: 'all' | 'central' | 'category';
 }
 
-const BENEFICIARY_OPTIONS = [
-  'Farmers',
-  'Students',
-  'Women',
-  'Rural Households',
-  'Urban Households',
-  'Low-Income',
-  'Persons with Disabilities',
-  'Self-Employed',
-  'Senior Citizens',
+const BENEFICIARY_OPTIONS: { value: string; key: MessageKey }[] = [
+  { value: 'Farmers', key: 'benFarmers' },
+  { value: 'Students', key: 'benStudents' },
+  { value: 'Women', key: 'benWomen' },
+  { value: 'Rural Households', key: 'benRural' },
+  { value: 'Urban Households', key: 'benUrban' },
+  { value: 'Low-Income', key: 'benLow' },
+  { value: 'Persons with Disabilities', key: 'benDisabled' },
+  { value: 'Self-Employed', key: 'benSelf' },
+  { value: 'Senior Citizens', key: 'benSenior' },
 ];
 
 export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
   const { category: routeCategorySlug } = useParams<{ category?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { t, categoryLabel } = useI18n();
 
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [schemeType, setSchemeType] = useState<'All' | SchemeType>(
@@ -136,17 +139,19 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
 
   const pageTitle =
     mode === 'central'
-      ? 'Central Government Schemes'
+      ? t('dirCentral')
       : mode === 'category'
-      ? `${activeCategory?.name ?? 'Category'} Schemes`
-      : 'All Government Schemes';
+      ? t('dirCategory', {
+          name: activeCategory ? categoryLabel(activeCategory.slug, activeCategory.name) : t('category'),
+        })
+      : t('dirAll');
 
   const pageDescription =
     mode === 'central'
-      ? 'Explore welfare schemes funded and administered by Central Government ministries across India.'
+      ? t('dirCentralSub')
       : mode === 'category'
-      ? activeCategory?.description ?? 'Explore government schemes in this welfare category.'
-      : 'Search, filter, and compare Central and State government welfare programmes in one directory.';
+      ? t('dirCategorySub')
+      : t('dirAllSub');
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-8">
@@ -154,8 +159,8 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
         items={
           mode === 'category'
             ? [
-                { label: 'All Schemes', to: '/schemes' },
-                { label: activeCategory?.name ?? 'Category' },
+                { label: t('navSchemes'), to: '/schemes' },
+                { label: activeCategory ? categoryLabel(activeCategory.slug, activeCategory.name) : t('category') },
               ]
             : [{ label: pageTitle }]
         }
@@ -184,7 +189,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
                 setQuery(val);
                 setPage(1);
               }}
-              placeholder="Search by scheme name, ministry, or keyword..."
+              placeholder={t('searchDirectory')}
             />
           </div>
           <button
@@ -193,7 +198,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
             className="md:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#22256F]"
           >
             <SlidersHorizontal className="w-4 h-4" />
-            Filters
+            {t('filters')}
           </button>
         </div>
       </div>
@@ -207,7 +212,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2 text-sm font-bold text-[#22256F]">
             <Filter className="w-4 h-4" aria-hidden="true" />
-            <span>Filter Schemes</span>
+            <span>{t('filterSchemes')}</span>
           </div>
           <button
             type="button"
@@ -215,7 +220,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#68718A] hover:text-[#22256F]"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Reset filters
+            {t('resetFilters')}
           </button>
         </div>
 
@@ -224,7 +229,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
           {mode !== 'central' && (
             <div>
               <label htmlFor="filter-type" className="block text-xs font-semibold text-[#68718A] mb-1.5">
-                Government Level
+                {t('govLevel')}
               </label>
               <select
                 id="filter-type"
@@ -237,9 +242,9 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
                 }}
                 className="w-full px-3 py-2.5 text-sm border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
               >
-                <option value="All">All (Central & State)</option>
-                <option value="Central">Central Schemes</option>
-                <option value="State">State / UT Schemes</option>
+                <option value="All">{t('allLevels')}</option>
+                <option value="Central">{t('centralSchemes')}</option>
+                <option value="State">{t('stateSchemes')}</option>
               </select>
             </div>
           )}
@@ -247,7 +252,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
           {/* Category */}
           <div>
             <label htmlFor="filter-category" className="block text-xs font-semibold text-[#68718A] mb-1.5">
-              Category
+              {t('category')}
             </label>
             <select
               id="filter-category"
@@ -263,10 +268,10 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
               }}
               className="w-full px-3 py-2.5 text-sm border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
             >
-              <option value="">All Categories</option>
+              <option value="">{t('allCategories')}</option>
               {categories.map((cat) => (
                 <option key={cat.slug} value={cat.slug}>
-                  {cat.name}
+                  {categoryLabel(cat.slug, cat.name)}
                 </option>
               ))}
             </select>
@@ -276,7 +281,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
           {mode !== 'central' && (
             <div>
               <label htmlFor="filter-state" className="block text-xs font-semibold text-[#68718A] mb-1.5">
-                State / UT
+                {t('stateUt')}
               </label>
               <select
                 id="filter-state"
@@ -288,7 +293,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
                 }}
                 className="w-full px-3 py-2.5 text-sm border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
               >
-                <option value="">All States & UTs</option>
+                <option value="">{t('allStatesUts')}</option>
                 {states.map((st) => (
                   <option key={st.slug} value={st.slug}>
                     {st.name}
@@ -301,7 +306,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
           {/* Beneficiary */}
           <div>
             <label htmlFor="filter-beneficiary" className="block text-xs font-semibold text-[#68718A] mb-1.5">
-              Beneficiary Group
+              {t('beneficiary')}
             </label>
             <select
               id="filter-beneficiary"
@@ -312,10 +317,10 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
               }}
               className="w-full px-3 py-2.5 text-sm border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
             >
-              <option value="">All Beneficiaries</option>
+              <option value="">{t('allBeneficiaries')}</option>
               {BENEFICIARY_OPTIONS.map((b) => (
-                <option key={b} value={b}>
-                  {b}
+                <option key={b.value} value={b.value}>
+                  {t(b.key)}
                 </option>
               ))}
             </select>
@@ -324,7 +329,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
           {/* Sort */}
           <div>
             <label htmlFor="filter-sort" className="block text-xs font-semibold text-[#68718A] mb-1.5">
-              Sort By
+              {t('sortBy')}
             </label>
             <select
               id="filter-sort"
@@ -332,9 +337,9 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
               onChange={(e) => setSortBy(e.target.value as 'relevance' | 'newest' | 'name-asc')}
               className="w-full px-3 py-2.5 text-sm border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
             >
-              <option value="relevance">Featured & Relevance</option>
-              <option value="newest">Recently Updated</option>
-              <option value="name-asc">Name (A–Z)</option>
+              <option value="relevance">{t('sortRelevance')}</option>
+              <option value="newest">{t('sortNewest')}</option>
+              <option value="name-asc">{t('sortName')}</option>
             </select>
           </div>
         </div>
@@ -343,8 +348,7 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
       {/* Results Count */}
       <div className="flex items-center justify-between mb-4">
         <p className="text-sm text-[#68718A] tabular-nums">
-          Showing <span className="font-bold text-[#252A42]">{schemes.length}</span> of{' '}
-          <span className="font-bold text-[#252A42]">{totalCount}</span> matching schemes
+          {t('showing', { shown: schemes.length, total: totalCount })}
         </p>
       </div>
 
@@ -355,8 +359,8 @@ export function SchemesDirectoryPage({ mode }: SchemesDirectoryPageProps) {
         <ErrorState message={error} onRetry={resetFilters} />
       ) : schemes.length === 0 ? (
         <EmptyState
-          title="No matching schemes found"
-          description="Try broadening your search keywords or clearing one or more filters to explore available government schemes."
+          title={t('noSchemes')}
+          description={t('noSchemesHint')}
           actionLabel="Clear All Filters"
           onAction={resetFilters}
         />

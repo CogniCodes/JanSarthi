@@ -6,6 +6,8 @@ import type {
   HouseholdProfile,
 } from '../../types';
 import { hasAnyDisabledMember } from '../../utils/householdCalculations';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
+import type { HKey } from '../../i18n/householdCopy';
 
 interface Step5Props {
   profile: HouseholdProfile;
@@ -14,55 +16,32 @@ interface Step5Props {
 
 interface DocumentRow {
   key: keyof GovernmentDocumentAvailability;
-  label: string;
-  helper: string;
+  label: HKey;
+  helper: HKey;
   conditional?: boolean;
 }
 
 export function Step5DocumentAvailability({ profile, onChange }: Step5Props) {
+  const { h } = useHouseholdCopy();
   const showDisabilityCertificate = hasAnyDisabledMember(profile.members);
 
   const documentRows: DocumentRow[] = [
-    {
-      key: 'aadhaarCard',
-      label: 'Aadhaar Card',
-      helper: 'Availability of Aadhaar card for household members.',
-    },
-    {
-      key: 'casteCertificate',
-      label: 'Caste Certificate',
-      helper: 'Issued by the competent state/district revenue authority, if applicable.',
-    },
-    {
-      key: 'incomeCertificate',
-      label: 'Income Certificate',
-      helper: 'Official household income certificate issued by state e-District / Tehsil.',
-    },
-    {
-      key: 'domicileCertificate',
-      label: 'Domicile Certificate',
-      helper: 'State residence / domicile proof used for state-specific welfare schemes.',
-    },
-    {
-      key: 'rationCard',
-      label: 'Ration Card',
-      helper: 'State or NFSA family ration card.',
-    },
+    { key: 'aadhaarCard', label: 'docAadhaar', helper: 'docAadhaarH' },
+    { key: 'casteCertificate', label: 'docCaste', helper: 'docCasteH' },
+    { key: 'incomeCertificate', label: 'docIncome', helper: 'docIncomeH' },
+    { key: 'domicileCertificate', label: 'docDom', helper: 'docDomH' },
+    { key: 'rationCard', label: 'docRation', helper: 'docRationH' },
     ...(showDisabilityCertificate
       ? [
           {
             key: 'disabilityCertificate' as const,
-            label: 'Disability Certificate (UDID / Medical Board)',
-            helper: 'Shown because a household member reported a disability in Step 1.',
+            label: 'docDis' as const,
+            helper: 'docDisH' as const,
             conditional: true,
           },
         ]
       : []),
-    {
-      key: 'landOwnershipDocuments',
-      label: 'Land Ownership Documents',
-      helper: 'Khatauni, 7/12 extract, patta, or state agricultural land record.',
-    },
+    { key: 'landOwnershipDocuments', label: 'docLand', helper: 'docLandH' },
   ];
 
   function setDocAvailability(
@@ -85,13 +64,9 @@ export function Step5DocumentAvailability({ profile, onChange }: Step5Props) {
         <ShieldCheck className="w-5 h-5 text-[#16834B] shrink-0 mt-0.5" aria-hidden="true" />
         <div className="text-xs text-[#252A42] leading-relaxed">
           <p className="font-extrabold text-[#16834B]">
-            Availability Only — No Uploads or Document Numbers Needed
+            {h('availTitle')}
           </p>
-          <p className="mt-0.5 text-[#252A42]/80">
-            Please select only <strong>YES</strong> or <strong>NO</strong> to indicate whether your
-            household currently has each document. JanSarthi never asks for Aadhaar numbers,
-            certificate numbers, photographs, or file uploads.
-          </p>
+          <p className="mt-0.5 text-[#252A42]/80">{h('availBody')}</p>
         </div>
       </div>
 
@@ -110,15 +85,15 @@ export function Step5DocumentAvailability({ profile, onChange }: Step5Props) {
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-[#22256F]">
-                    {doc.label} <span className="text-red-600">*</span>
+                    {h(doc.label)} <span className="text-red-600">*</span>
                   </h3>
-                  <p className="text-xs text-[#68718A] mt-0.5">{doc.helper}</p>
+                  <p className="text-xs text-[#68718A] mt-0.5">{h(doc.helper)}</p>
                 </div>
               </div>
 
               <div
                 role="radiogroup"
-                aria-label={`${doc.label} availability`}
+                aria-label={h('docAvail', { name: h(doc.label) })}
                 className="grid grid-cols-2 gap-2.5 sm:w-52 shrink-0"
               >
                 {(['Yes', 'No'] as const).map((choice) => {
@@ -138,7 +113,7 @@ export function Step5DocumentAvailability({ profile, onChange }: Step5Props) {
                           : 'bg-white border-[#D4DAE8] text-[#252A42] hover:bg-slate-50'
                       }`}
                     >
-                      {choice.toUpperCase()}
+                      {choice === 'Yes' ? h('optYes') : h('optNo')}
                     </button>
                   );
                 })}

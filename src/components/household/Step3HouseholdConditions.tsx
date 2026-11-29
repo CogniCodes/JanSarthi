@@ -9,6 +9,7 @@ import type {
   StateInfo,
   YesNoOption,
 } from '../../types';
+import { useHouseholdCopy } from '../../i18n/householdCopy';
 
 interface Step3Props {
   profile: HouseholdProfile;
@@ -37,6 +38,7 @@ const DEFAULT_RATION_CATEGORIES = [
 ];
 
 export function Step3HouseholdConditions({ profile, states, onChange }: Step3Props) {
+  const { h, c: label } = useHouseholdCopy();
   const c = profile.conditions;
 
   // Use backend-supplied state-specific ration card categories if a state has been selected
@@ -64,7 +66,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
       {/* Basic Needs */}
       <fieldset className="space-y-3">
         <legend className="text-sm font-extrabold text-[#22256F]">
-          Is your family able to meet its basic needs? <span className="text-red-600">*</span>
+          {h('basicNeeds')} <span className="text-red-600">*</span>
         </legend>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {BASIC_NEEDS_OPTIONS.map((opt) => {
@@ -81,7 +83,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                     : 'bg-white border-[#E5E7EF] text-[#252A42] hover:border-[#22256F]/40'
                 }`}
               >
-                {opt}
+                {label(opt)}
               </button>
             );
           })}
@@ -91,7 +93,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
       {/* Type of House */}
       <fieldset className="space-y-3">
         <legend className="text-sm font-extrabold text-[#22256F]">
-          Type of House <span className="text-red-600">*</span>
+          {h('houseType')} <span className="text-red-600">*</span>
         </legend>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {HOUSE_TYPES.map((ht) => {
@@ -110,9 +112,11 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
               >
                 <div className="flex items-center gap-2 font-extrabold text-sm text-[#22256F]">
                   <Home className="w-4 h-4 text-[#F28C28]" aria-hidden="true" />
-                  {ht.value}
+                  {label(ht.value)}
                 </div>
-                <p className="text-xs text-[#68718A] mt-1">{ht.desc}</p>
+                <p className="text-xs text-[#68718A] mt-1">
+                  {ht.value === 'Pucca' ? h('puccaDesc') : ht.value === 'Semi-pucca' ? h('semiDesc') : h('kutchaDesc')}
+                </p>
               </button>
             );
           })}
@@ -123,7 +127,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-extrabold text-[#22256F]">
-            House Ownership <span className="text-red-600">*</span>
+            {h('houseOwn')} <span className="text-red-600">*</span>
           </legend>
           <div className="grid grid-cols-2 gap-3">
             {(['Own house', 'Rented house'] as HouseOwnershipOption[]).map((own) => {
@@ -140,7 +144,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                       : 'bg-white border-[#E5E7EF] text-[#252A42] hover:bg-slate-50'
                   }`}
                 >
-                  {own}
+                  {label(own)}
                 </button>
               );
             })}
@@ -149,7 +153,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
 
         <div>
           <label htmlFor="num-rooms" className="block text-sm font-extrabold text-[#22256F] mb-2">
-            Number of Living Rooms <span className="text-red-600">*</span>
+            {h('rooms')} <span className="text-red-600">*</span>
           </label>
           <input
             id="num-rooms"
@@ -163,7 +167,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                 e.target.value === '' ? '' : Number(e.target.value)
               )
             }
-            placeholder="e.g. 2"
+            placeholder={h('roomsPh')}
             className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42] tabular-nums"
           />
         </div>
@@ -174,7 +178,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
         <fieldset className="bg-[#FFFCF7] border border-[#E5E7EF] rounded-2xl p-4 space-y-3">
           <legend className="text-sm font-extrabold text-[#22256F] flex items-center gap-2">
             <Zap className="w-4 h-4 text-[#F28C28]" aria-hidden="true" />
-            Electricity Availability <span className="text-red-600">*</span>
+            {h('electricity')} <span className="text-red-600">*</span>
           </legend>
           <div className="grid grid-cols-2 gap-2.5">
             {(['Yes', 'No'] as YesNoOption[]).map((opt) => (
@@ -189,7 +193,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                     : 'bg-white border-[#E5E7EF] text-[#252A42]'
                 }`}
               >
-                {opt}
+                {label(opt)}
               </button>
             ))}
           </div>
@@ -198,7 +202,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
         <fieldset className="bg-[#FFFCF7] border border-[#E5E7EF] rounded-2xl p-4 space-y-3">
           <legend className="text-sm font-extrabold text-[#22256F] flex items-center gap-2">
             <Droplets className="w-4 h-4 text-[#0284C7]" aria-hidden="true" />
-            Drinking Water Availability <span className="text-red-600">*</span>
+            {h('water')} <span className="text-red-600">*</span>
           </legend>
           <div className="grid grid-cols-2 gap-2.5">
             {(['Yes', 'No'] as YesNoOption[]).map((opt) => (
@@ -213,7 +217,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                     : 'bg-white border-[#E5E7EF] text-[#252A42]'
                 }`}
               >
-                {opt}
+                {label(opt)}
               </button>
             ))}
           </div>
@@ -224,7 +228,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
       <div className="bg-white border border-[#E5E7EF] rounded-2xl p-5 space-y-4">
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-extrabold text-[#22256F]">
-            Does your household have a Ration Card? <span className="text-red-600">*</span>
+            {h('rationQ')} <span className="text-red-600">*</span>
           </legend>
           <div className="grid grid-cols-3 gap-2.5">
             {(['Yes', 'No', 'Not sure'] as const).map((opt) => (
@@ -239,7 +243,7 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
                     : 'bg-white border-[#E5E7EF] text-[#252A42] hover:bg-slate-50'
                 }`}
               >
-                {opt === 'No' ? 'No ration card' : opt}
+                {opt === 'No' ? h('noRation') : label(opt)}
               </button>
             ))}
           </div>
@@ -251,8 +255,8 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
               htmlFor="ration-category"
               className="block text-xs font-semibold text-[#252A42] mb-1.5"
             >
-              Ration Card Category{' '}
-              {matchedState ? `(Categories used in ${matchedState.name})` : '(Select applicable category)'}
+              {h('rationCat')}{' '}
+              {matchedState ? h('rationIn', { name: matchedState.name }) : h('rationPick')}
             </label>
             <select
               id="ration-category"
@@ -260,17 +264,16 @@ export function Step3HouseholdConditions({ profile, states, onChange }: Step3Pro
               onChange={(e) => updateCondition('rationCardCategory', e.target.value)}
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4DAE8] bg-white text-[#252A42]"
             >
-              <option value="">Not sure / Select category</option>
+              <option value="">{h('notSureCat')}</option>
               {rationCategories.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat}
+                  {label(cat)}
                 </option>
               ))}
-              <option value="Other / State-specific">Other / State-specific</option>
+              <option value="Other / State-specific">{label('Other / State-specific')}</option>
             </select>
             <p className="text-xs text-[#68718A] mt-1.5">
-              Ration card categories vary across Indian States and Union Territories. Choose the
-              closest match shown on your card or leave as “Not sure”.
+              {h('rationHint')}
             </p>
           </div>
         )}

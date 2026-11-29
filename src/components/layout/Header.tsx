@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
+  Globe,
   Info,
   LogOut,
   Menu,
@@ -12,19 +13,26 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { JanSarthiLogo } from '../illustrations/CivicIllustrations';
+import { useI18n } from '../../i18n/useI18n';
 
 export function Header() {
-  const { user, logout } = useApp();
+  const { user, logout, languages, selectedLanguage, setSelectedLanguage } = useApp();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   const profileRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
       if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
         setProfileMenuOpen(false);
+      }
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
       }
     }
     document.addEventListener('mousedown', handleOutside);
@@ -41,12 +49,14 @@ export function Header() {
     : 'JS';
 
   const navItems = [
-    { label: 'Home', to: '/' },
-    { label: 'All Schemes', to: '/schemes' },
-    { label: 'Central', to: '/central' },
-    { label: 'States', to: '/states' },
-    { label: 'About', to: '/about' },
+    { label: t('navHome'), to: '/' },
+    { label: t('navSchemes'), to: '/schemes' },
+    { label: t('navCentral'), to: '/central' },
+    { label: t('navStates'), to: '/states' },
+    { label: t('navAbout'), to: '/about' },
   ];
+
+  const activeLanguage = languages.find((lang) => lang.code === selectedLanguage);
 
   async function handleLogout() {
     await logout();
@@ -62,17 +72,15 @@ export function Header() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-slate-100">
             <Info className="w-3.5 h-3.5 text-[#F28C28] shrink-0" aria-hidden="true" />
-            <span className="leading-snug">
-              JanSarthi is an independent citizen information platform and is not an official website of the Government of India.
-            </span>
+            <span className="leading-snug">{t('disclaimerBanner')}</span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-slate-200 shrink-0">
             <Link to="/about#accessibility" className="hover:text-white transition-colors whitespace-nowrap">
-              Accessibility
+              {t('accessibility')}
             </Link>
             <span className="text-white/25" aria-hidden="true">|</span>
             <Link to="/about#sitemap" className="hover:text-white transition-colors whitespace-nowrap">
-              Sitemap
+              {t('sitemap')}
             </Link>
           </div>
         </div>
@@ -106,6 +114,49 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="relative" ref={langRef}>
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((v) => !v)}
+              aria-expanded={langMenuOpen}
+              aria-haspopup="listbox"
+              aria-label={t('langPreference')}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#252A42] hover:bg-slate-50"
+            >
+              <Globe className="w-4 h-4 text-[#22256F]" aria-hidden="true" />
+              <span>{activeLanguage?.nativeLabel ?? 'English'}</span>
+              <ChevronDown className="w-4 h-4 text-[#68718A]" aria-hidden="true" />
+            </button>
+            {langMenuOpen && (
+              <ul
+                role="listbox"
+                aria-label={t('langPreference')}
+                className="absolute right-0 mt-2 w-56 max-h-80 overflow-y-auto bg-white rounded-xl border border-[#E5E7EF] shadow-lg py-1.5 z-50"
+              >
+                {languages.map((lang) => (
+                  <li key={lang.code}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={lang.code === selectedLanguage}
+                      onClick={() => {
+                        setSelectedLanguage(lang.code);
+                        setLangMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-4 py-2 text-sm hover:bg-slate-50 ${
+                        lang.code === selectedLanguage
+                          ? 'font-bold text-[#22256F] bg-[#FFFCF7]'
+                          : 'font-medium text-[#252A42]'
+                      }`}
+                    >
+                      {lang.nativeLabel}
+                      <span className="block text-xs font-normal text-[#68718A]">{lang.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           {user ? (
             <div className="relative" ref={profileRef}>
               <button
@@ -140,7 +191,7 @@ export function Header() {
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-[#252A42] hover:bg-slate-50"
                   >
                     <UserIcon className="w-4 h-4 text-[#22256F]" />
-                    My Profile
+                    {t('myProfile')}
                   </Link>
                   <Link
                     to="/profile/setup"
@@ -149,7 +200,7 @@ export function Header() {
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-[#252A42] hover:bg-slate-50"
                   >
                     <Users className="w-4 h-4 text-[#16834B]" />
-                    Household Information
+                    {t('householdInfo')}
                   </Link>
                   <Link
                     to="/recommendations"
@@ -158,7 +209,7 @@ export function Header() {
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-[#252A42] hover:bg-slate-50"
                   >
                     <Sparkles className="w-4 h-4 text-[#F28C28]" />
-                    Recommended Schemes
+                    {t('recommended')}
                   </Link>
                   <div className="border-t border-[#E5E7EF] mt-1 pt-1">
                     <button
@@ -168,7 +219,7 @@ export function Header() {
                       className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50"
                     >
                       <LogOut className="w-4 h-4" />
-                      Logout
+                      {t('logout')}
                     </button>
                   </div>
                 </div>
@@ -180,7 +231,7 @@ export function Header() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-semibold hover:bg-[#171B54] whitespace-nowrap shrink-0"
             >
               <UserIcon className="w-4 h-4" aria-hidden="true" />
-              Login
+              {t('login')}
             </Link>
           )}
         </div>
@@ -219,6 +270,21 @@ export function Header() {
           </nav>
 
           <div className="pt-3 border-t border-[#E5E7EF] space-y-3">
+            <label className="block px-1">
+              <span className="sr-only">{t('langPreference')}</span>
+              <select
+                value={selectedLanguage}
+                aria-label={t('langPreference')}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                className="w-full px-3 py-2.5 text-sm font-semibold border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
+              >
+                {languages.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.nativeLabel}
+                  </option>
+                ))}
+              </select>
+            </label>
             {user ? (
               <div className="space-y-1.5 pt-2">
                 <div className="px-3 py-2 rounded-xl bg-[#FFFCF7] border border-[#E5E7EF]">
@@ -230,28 +296,28 @@ export function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#252A42] hover:bg-slate-50"
                 >
-                  My Profile
+                  {t('myProfile')}
                 </Link>
                 <Link
                   to="/profile/setup"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#252A42] hover:bg-slate-50"
                 >
-                  Household Information
+                  {t('householdInfo')}
                 </Link>
                 <Link
                   to="/recommendations"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#252A42] hover:bg-slate-50"
                 >
-                  Recommended Schemes
+                  {t('recommended')}
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
                   className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-red-700 hover:bg-red-50"
                 >
-                  Logout
+                  {t('logout')}
                 </button>
               </div>
             ) : (
@@ -261,14 +327,14 @@ export function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-center px-4 py-3 rounded-xl bg-[#22256F] text-white text-sm font-semibold"
                 >
-                  Login
+                  {t('login')}
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-center px-4 py-3 rounded-xl border border-[#22256F] text-[#22256F] text-sm font-semibold"
                 >
-                  Create Account
+                  {t('createAccount')}
                 </Link>
               </div>
             )}

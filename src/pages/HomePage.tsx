@@ -32,20 +32,23 @@ import { SearchBar } from '../components/common/SearchBar';
 import { CategoryCard } from '../components/common/CategoryCard';
 import { SchemeCard } from '../components/common/SchemeCard';
 import { UpdateCard } from '../components/common/UpdateCard';
-import { ErrorState, LoadingSkeleton } from '../components/ui/StateComponents';
+import { EmptyState, ErrorState, LoadingSkeleton } from '../components/ui/StateComponents';
+import { useI18n } from '../i18n/useI18n';
+import type { MessageKey } from '../i18n/messages';
 
-const POPULAR_SEARCHES = [
-  { label: 'Farmer', query: 'Farmer', icon: Sprout, color: 'text-[#16834B]' },
-  { label: 'Scholarship', query: 'Scholarship', icon: BookOpen, color: 'text-[#F28C28]' },
-  { label: 'Women', query: 'Women', icon: Users, color: 'text-[#7C3AED]' },
-  { label: 'Housing', query: 'Housing', icon: Home, color: 'text-[#EA580C]' },
-  { label: 'Loan', query: 'Loan', icon: Coins, color: 'text-[#D97706]' },
-  { label: 'Skill Training', query: 'Skill', icon: Wrench, color: 'text-[#22256F]' },
+const POPULAR_SEARCHES: { labelKey: MessageKey; query: string; icon: typeof Sprout; color: string }[] = [
+  { labelKey: 'farmer', query: 'Farmer', icon: Sprout, color: 'text-[#16834B]' },
+  { labelKey: 'scholarship', query: 'Scholarship', icon: BookOpen, color: 'text-[#F28C28]' },
+  { labelKey: 'women', query: 'Women', icon: Users, color: 'text-[#7C3AED]' },
+  { labelKey: 'housing', query: 'Housing', icon: Home, color: 'text-[#EA580C]' },
+  { labelKey: 'loan', query: 'Loan', icon: Coins, color: 'text-[#D97706]' },
+  { labelKey: 'skill', query: 'Skill', icon: Wrench, color: 'text-[#22256F]' },
 ];
 
 export function HomePage() {
   const navigate = useNavigate();
   const { user, stats, dataSources } = useApp();
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [allSchemes, setAllSchemes] = useState<Scheme[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -107,10 +110,10 @@ export function HomePage() {
             {/* Left Copy & Search */}
             <div className="lg:col-span-7 z-10 space-y-5">
               <h1 className="text-[36px] sm:text-[46px] lg:text-[50px] font-extrabold tracking-tight text-[#22256F] leading-[1.12] [text-wrap:balance]">
-                Government schemes,{' '}
-                <span className="text-[#F28C28]">made simple</span> for{' '}
+                {t('heroLead')}{' '}
+                <span className="text-[#F28C28]">{t('heroSimple')}</span> {t('heroFor')}{' '}
                 <span className="text-[#16834B] inline-block relative">
-                  every citizen.
+                  {t('heroCitizen')}
                   <svg
                     viewBox="0 0 240 12"
                     fill="none"
@@ -134,8 +137,7 @@ export function HomePage() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#252A42]/80 leading-relaxed max-w-xl">
-                Explore, understand and apply for Central and State government welfare schemes — all
-                in one place, in your language.
+                {t('heroSub')}
               </p>
 
               {/* Hero Search Bar */}
@@ -152,18 +154,18 @@ export function HomePage() {
 
               {/* Popular Search Controls */}
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-xs font-bold text-[#68718A] mr-1">Popular:</span>
+                <span className="text-xs font-bold text-[#68718A] mr-1">{t('popular')}</span>
                 {POPULAR_SEARCHES.map((item) => {
                   const Icon = item.icon;
                   return (
                     <button
-                      key={item.label}
+                      key={item.labelKey}
                       type="button"
                       onClick={() => handleSearchSubmit(item.query)}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-[#E5E7EF] text-xs font-semibold text-[#252A42] hover:border-[#22256F]/40 hover:text-[#22256F] shadow-2xs whitespace-nowrap"
                     >
                       <Icon className={`w-3.5 h-3.5 ${item.color}`} aria-hidden="true" />
-                      {item.label}
+                      {t(item.labelKey)}
                     </button>
                   );
                 })}
@@ -188,7 +190,7 @@ export function HomePage() {
                   <p className="text-xl sm:text-2xl font-extrabold text-[#22256F] tabular-nums leading-none">
                     {stats ? stats.totalSchemesLabel : '—'}
                   </p>
-                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">Schemes Indexed</p>
+                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">{t('schemesIndexed')}</p>
                 </div>
               </div>
 
@@ -200,7 +202,7 @@ export function HomePage() {
                   <p className="text-xl sm:text-2xl font-extrabold text-[#22256F] tabular-nums leading-none">
                     {stats ? stats.totalStatesLabel : '—'}
                   </p>
-                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">States / UTs</p>
+                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">{t('statesUt')}</p>
                 </div>
               </div>
 
@@ -212,7 +214,7 @@ export function HomePage() {
                   <p className="text-xl sm:text-2xl font-extrabold text-[#22256F] tabular-nums leading-none">
                     {stats ? stats.supportedLanguagesLabel : '—'}
                   </p>
-                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">Languages</p>
+                  <p className="text-xs font-medium text-[#68718A] mt-1 truncate">{t('languagesLabel')}</p>
                 </div>
               </div>
             </div>
@@ -220,7 +222,7 @@ export function HomePage() {
             {/* Data Sources */}
             <div className="lg:col-span-6 bg-white border border-[#E5E7EF] rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
               <span className="text-xs font-bold text-[#252A42] whitespace-nowrap">
-                Data Sources:
+                {t('dataSourcesLabel')}
               </span>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 {dataSources.map((src) => (
@@ -254,26 +256,29 @@ export function HomePage() {
                 <span className="h-[3px] w-full rounded-full bg-[#F28C28]" />
                 <span className="h-[3px] w-full rounded-full bg-[#16834B]" />
               </span>
-              <span className="text-xs font-bold text-[#22256F]">Browse by Category</span>
+              <span className="text-xs font-bold text-[#22256F]">{t('browseCategory')}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#22256F] tracking-tight">
-              Find the right scheme for your need
+              {t('findNeed')}
             </h2>
-            <p className="text-sm text-[#68718A] mt-1">
-              From agriculture to finance, education to social security — explore schemes by category.
-            </p>
+            <p className="text-sm text-[#68718A] mt-1">{t('findNeedSub')}</p>
           </div>
           <Link
             to="/schemes"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#22256F] hover:bg-slate-50 whitespace-nowrap self-start sm:self-auto"
           >
-            View all categories
+            {t('viewCategories')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
         {loading ? (
           <LoadingSkeleton count={6} />
+        ) : categories.length === 0 ? (
+          <EmptyState
+            title="No categories to show"
+            description="Categories appear here when the catalogue includes at least one scheme in that category."
+          />
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {categories.map((cat) => (
@@ -292,18 +297,16 @@ export function HomePage() {
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#22256F] tracking-tight">
-                Featured Schemes
+                {t('featured')}
               </h2>
-              <p className="text-sm text-[#68718A] mt-0.5">
-                Widely accessed Central and State government welfare programmes.
-              </p>
+              <p className="text-sm text-[#68718A] mt-0.5">{t('featuredSub')}</p>
             </div>
           </div>
           <Link
             to="/schemes"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#22256F] hover:bg-slate-50 whitespace-nowrap self-start sm:self-auto"
           >
-            Browse all schemes
+            {t('browseAll')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -330,9 +333,9 @@ export function HomePage() {
                   <div className="w-9 h-9 rounded-xl bg-white text-[#F28C28] flex items-center justify-center shadow-2xs">
                     <Megaphone className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xl font-extrabold text-[#22256F]">Latest Updates</h2>
+                  <h2 className="text-xl font-extrabold text-[#22256F]">{t('latestUpdates')}</h2>
                 </div>
-                <span className="text-xs font-bold text-[#16834B]">Recently updated</span>
+                <span className="text-xs font-bold text-[#16834B]">{t('recentlyUpdated')}</span>
               </div>
 
               <div className="space-y-3">
@@ -347,7 +350,7 @@ export function HomePage() {
                 to="/schemes?sort=newest"
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#22256F] hover:text-[#F28C28] transition-colors"
               >
-                View all recently updated schemes
+                {t('viewRecent')}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -361,18 +364,17 @@ export function HomePage() {
                 <IndiaMapIcon className="w-16 h-16 shrink-0" />
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#22256F]">
-                    Browse by State / Union Territory
+                    {t('browseState')}
                   </h2>
                   <p className="text-sm text-[#68718A] mt-1.5 max-w-md leading-relaxed">
-                    Explore welfare schemes available across all 28 States and 8 Union Territories of
-                    India.
+                    {t('browseStateSub')}
                   </p>
                   <div className="mt-4">
                     <Link
                       to="/states"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-semibold hover:bg-[#171B54] whitespace-nowrap"
                     >
-                      Explore States
+                      {t('exploreStates')}
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -391,11 +393,10 @@ export function HomePage() {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#22256F]">
-                    Get Personalised Scheme Recommendations
+                    {t('personalTitle')}
                   </h2>
                   <p className="text-sm text-[#68718A] mt-1.5 max-w-lg leading-relaxed">
-                    Create an account, share your household details, and discover schemes that may be
-                    relevant to your profile, occupation and needs.
+                    {t('personalSub')}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     {user ? (
@@ -403,9 +404,7 @@ export function HomePage() {
                         to={user.hasCompletedHouseholdProfile ? '/recommendations' : '/profile/setup'}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-semibold hover:bg-[#171B54] whitespace-nowrap"
                       >
-                        {user.hasCompletedHouseholdProfile
-                          ? 'View My Recommendations'
-                          : 'Complete Household Profile'}
+                        {user.hasCompletedHouseholdProfile ? t('viewRecs') : t('completeProfile')}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     ) : (
@@ -413,7 +412,7 @@ export function HomePage() {
                         to="/register"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22256F] text-white text-sm font-semibold hover:bg-[#171B54] whitespace-nowrap"
                       >
-                        Login / Create Account
+                        {t('loginCreate')}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     )}
@@ -421,7 +420,7 @@ export function HomePage() {
                       to="/about#how-it-works"
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#22256F] hover:bg-slate-50 whitespace-nowrap"
                     >
-                      How It Works
+                      {t('howItWorks')}
                     </Link>
                   </div>
                 </div>
@@ -439,45 +438,44 @@ export function HomePage() {
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="h-0.5 w-8 bg-[#16834B] rounded-full" aria-hidden="true" />
             <span className="text-xs font-extrabold tracking-widest text-[#F28C28]">
-              OUR MISSION
+              {t('mission')}
             </span>
             <span className="h-0.5 w-8 bg-[#F28C28] rounded-full" aria-hidden="true" />
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#22256F] tracking-tight [text-wrap:balance]">
-            One Nation. One Platform. Your Scheme Partner.
+            {t('missionTitle')}
           </h2>
           <p className="text-[15px] text-[#68718A] max-w-2xl mx-auto mt-3 leading-relaxed">
-            JanSarthi brings government welfare programmes from across India to one place, making
-            information simple, accessible, and useful for every household.
+            {t('missionSub')}
           </p>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             {[
               {
-                title: 'Unified',
-                subtitle: 'Central + State schemes together',
+                title: t('unified'),
+                subtitle: t('unifiedSub'),
                 icon: Handshake,
                 bg: 'bg-[#FEF6E8]',
                 color: 'text-[#F28C28]',
               },
               {
-                title: 'Multilingual',
-                subtitle: 'Designed for 22+ Indian languages',
+                title: t('multi'),
+                subtitle: t('multiSub'),
                 icon: Languages,
                 bg: 'bg-[#EDF3FE]',
                 color: 'text-[#22256F]',
               },
               {
-                title: 'Verified Sources',
-                subtitle: 'Referenced from official portals',
+                title: t('verified'),
+                subtitle: t('verifiedSub'),
                 icon: ShieldCheck,
                 bg: 'bg-[#EEF7ED]',
                 color: 'text-[#16834B]',
               },
               {
-                title: 'Free & Open',
-                subtitle: 'No paywall. Independent citizen guide.',
+                title: t('free'),
+                subtitle: t('freeSub'),
                 icon: Coins,
                 bg: 'bg-[#FEF5E7]',
                 color: 'text-[#EA580C]',
