@@ -86,8 +86,22 @@ def create_app():
     def health():
         return jsonify({"status": "ok"})
 
+    @app.get("/api/public/schemes")
+    def public_schemes():
+        from public_schemes import load_public_schemes
+        from turso_client import TursoError
+
+        try:
+            schemes = load_public_schemes()
+        except TursoError as error:
+            return jsonify({"error": str(error), "schemes": []}), 503
+        return jsonify({"schemes": schemes})
+
     return app
 
 
+app = create_app()
+
+
 if __name__ == "__main__":
-    create_app().run(debug=True, port=5000)
+    app.run(debug=True, port=5000)

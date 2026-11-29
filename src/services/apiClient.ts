@@ -13,6 +13,7 @@ import type {
 } from '../types';
 import type { FilteredSchemesResult } from '../utils/schemeFilters';
 import { devDataProvider } from '../mock/devDataProvider';
+import { filterAndSortSchemes } from '../utils/schemeFilters';
 
 /**
  * Backend integration contract for JanSarthi.
@@ -133,6 +134,82 @@ const productionApiClient: JanSarthiApiService = {
     requestJson<Recommendation[]>(`/recommendations/${encodeURIComponent(userId)}`),
 };
 
+let hostedCatalogue: Promise<Scheme[] | null> | null = null;
+
+function hostedSchemes(): Promise<Scheme[] | null> {
+  if (!hostedCatalogue) {
+    hostedCatalogue = fetch('/api/public/schemes')
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const body = (await response.json()) as { schemes?: Scheme[] };
+        return body.schemes && body.schemes.length > 0 ? body.schemes : null;
+      })
+      .catch(() => null);
+  }
+  return hostedCatalogue;
+}
+
+function withHostedCatalogue(base: JanSarthiApiService): JanSarthiApiService {
+  return {
+    ...base,
+    async getPlatformStats() {
+      const schemes = await hostedSchemes();
+      const stats = await base.getPlatformStats();
+      if (!schemes) return stats;
+      return {
+        ...stats,
+        totalSchemesCount: schemes.length,
+        totalSchemesLabel: schemes.length.toLocaleString('en-IN'),
+      };
+    },
+    async getCategories() {
+      const schemes = await hostedSchemes();
+      const categories = await base.getCategories();
+      if (!schemes) return categories;
+      return categories.map((category) => ({
+        ...category,
+        schemeCount: schemes.filter((scheme) => scheme.categorySlug === category.slug).length,
+      }));
+    },
+    async getFeaturedSchemes() {
+      const schemes = await hostedSchemes();
+      if (!schemes) return base.getFeaturedSchemes();
+      const featured = schemes.filter((scheme) => scheme.featured);
+      return featured.length > 0 ? featured : schemes.slice(0, 6);
+    },
+    async getAllSchemesList() {
+      const schemes = await hostedSchemes();
+      return schemes ?? base.getAllSchemesList();
+    },
+    async searchSchemes(params) {
+      const schemes = await hostedSchemes();
+      if (!schemes) return base.searchSchemes(params);
+      return filterAndSortSchemes(schemes, params);
+    },
+    async getSchemeById(idOrSlug) {
+      const schemes = await hostedSchemes();
+      if (!schemes) return base.getSchemeById(idOrSlug);
+      const key = idOrSlug.toLowerCase();
+      return (
+        schemes.find((scheme) => scheme.slug === key || scheme.id.toLowerCase() === key) ?? null
+      );
+    },
+    async getLatestUpdates() {
+      const schemes = await hostedSchemes();
+      if (!schemes) return base.getLatestUpdates();
+      return schemes.slice(0, 3).map((scheme) => ({
+        id: scheme.id,
+        schemeId: scheme.id,
+        schemeName: scheme.name,
+        stateName: scheme.stateName,
+        updatedDate: scheme.lastUpdated || 'Recently updated',
+        iconType: 'shield' as const,
+        summary: scheme.shortDescription,
+      }));
+    },
+  };
+}
+
 export const janSarthiApi: JanSarthiApiService = API_BASE_URL
   ? productionApiClient
-  : devDataProvider;
+  : withHostedCatalogue(devDataProvider);
