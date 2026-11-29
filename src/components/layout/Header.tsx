@@ -2,11 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
-  Globe,
   Info,
   LogOut,
   Menu,
-  Phone,
   Sparkles,
   User as UserIcon,
   Users,
@@ -16,20 +14,15 @@ import { useApp } from '../../context/AppContext';
 import { JanSarthiLogo } from '../illustrations/CivicIllustrations';
 
 export function Header() {
-  const { user, logout, languages, selectedLanguage, setSelectedLanguage, stats } = useApp();
+  const { user, logout } = useApp();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
-  const langRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) {
-        setLangMenuOpen(false);
-      }
       if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
         setProfileMenuOpen(false);
       }
@@ -37,12 +30,6 @@ export function Header() {
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
-
-  const currentLang = languages.find((l) => l.code === selectedLanguage) ?? {
-    code: 'en',
-    label: 'EN',
-    nativeLabel: 'English',
-  };
 
   const initials = user?.fullName
     ? user.fullName
@@ -80,13 +67,6 @@ export function Header() {
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-slate-200 shrink-0">
-            {stats?.helplineNumber && (
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Phone className="w-3 h-3 text-slate-300" aria-hidden="true" />
-                Helpline {stats.helplineNumber}
-              </span>
-            )}
-            <span className="text-white/25" aria-hidden="true">|</span>
             <Link to="/about#accessibility" className="hover:text-white transition-colors whitespace-nowrap">
               Accessibility
             </Link>
@@ -125,57 +105,7 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Right: Language Selector + Login / Profile Dropdown */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          {/* Language Dropdown */}
-          <div className="relative" ref={langRef}>
-            <button
-              type="button"
-              onClick={() => setLangMenuOpen((v) => !v)}
-              aria-expanded={langMenuOpen}
-              aria-haspopup="listbox"
-              aria-label="Select display language"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[#E5E7EF] bg-white text-sm font-semibold text-[#252A42] hover:bg-slate-50 whitespace-nowrap"
-            >
-              <Globe className="w-4 h-4 text-[#22256F]" aria-hidden="true" />
-              <span>{currentLang.label}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#68718A]" aria-hidden="true" />
-            </button>
-
-            {langMenuOpen && (
-              <div
-                role="listbox"
-                aria-label="Supported languages"
-                className="absolute right-0 mt-2 w-56 max-h-72 overflow-y-auto bg-white rounded-xl border border-[#E5E7EF] shadow-lg py-1.5 z-50"
-              >
-                <div className="px-3 py-1.5 text-[11px] font-semibold text-[#68718A] border-b border-[#E5E7EF]">
-                  Language preference
-                </div>
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    role="option"
-                    aria-selected={lang.code === selectedLanguage}
-                    onClick={() => {
-                      setSelectedLanguage(lang.code);
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3.5 py-2 text-sm flex items-center justify-between hover:bg-slate-50 ${
-                      lang.code === selectedLanguage
-                        ? 'font-bold text-[#22256F] bg-[#22256F]/5'
-                        : 'text-[#252A42]'
-                    }`}
-                  >
-                    <span>{lang.nativeLabel}</span>
-                    <span className="text-xs text-[#68718A]">{lang.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Auth / Profile Control */}
           {user ? (
             <div className="relative" ref={profileRef}>
               <button
@@ -289,24 +219,6 @@ export function Header() {
           </nav>
 
           <div className="pt-3 border-t border-[#E5E7EF] space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              <label htmlFor="mobile-lang-select" className="text-xs font-semibold text-[#68718A]">
-                Language
-              </label>
-              <select
-                id="mobile-lang-select"
-                value={selectedLanguage}
-                onChange={(e) => setSelectedLanguage(e.target.value)}
-                className="px-3 py-2 text-sm font-medium border border-[#E5E7EF] rounded-xl bg-white text-[#252A42]"
-              >
-                {languages.map((lang) => (
-                  <option key={lang.code} value={lang.code}>
-                    {lang.nativeLabel}
-                  </option>
-                ))}
-              </select>
-            </div>
-
             {user ? (
               <div className="space-y-1.5 pt-2">
                 <div className="px-3 py-2 rounded-xl bg-[#FFFCF7] border border-[#E5E7EF]">

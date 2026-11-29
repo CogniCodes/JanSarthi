@@ -80,7 +80,6 @@ export interface PlatformStats {
   totalStatesCount: number;
   supportedLanguagesLabel: string;
   supportedLanguagesCount: number;
-  helplineNumber: string;
 }
 
 export interface DataSourceInfo {

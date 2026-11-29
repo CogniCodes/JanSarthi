@@ -14,7 +14,6 @@ export const MOCK_PLATFORM_STATS: PlatformStats = {
   totalStatesCount: 36,
   supportedLanguagesLabel: '22+',
   supportedLanguagesCount: 22,
-  helplineNumber: '14400',
 };
 
 export const MOCK_DATA_SOURCES: DataSourceInfo[] = [
