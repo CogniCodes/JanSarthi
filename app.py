@@ -10,6 +10,10 @@ to create instance/jansarthi.db from schema.sql.
 """
 import os
 
+# Vercel can write only under /tmp. The hosted scheme catalogue is read from Turso.
+if os.environ.get("VERCEL"):
+    os.environ.setdefault("JANSARTHI_DB_PATH", "/tmp/jansarthi.db")
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
