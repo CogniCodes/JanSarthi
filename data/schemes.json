@@ -73,11 +73,6 @@
     ],
     "sources": [
       {
-        "name": "PM-KISAN Operational Guidelines",
-        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
-        "type": "official_guidelines"
-      },
-      {
         "name": "PM-KISAN Portal",
         "url": "https://pmkisan.gov.in/",
         "type": "official_portal"
@@ -567,7 +562,7 @@
       "Parents or Guardians"
     ],
     "scheme_status": "active",
-    "application_url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Account.aspx",
+    "application_url": "https://www.nsiindia.gov.in/(S(4jl3hf55oocxos55wa1sq2am))/InternalPage.aspx?Id_Pk=89",
     "rules": [
       {
         "type": "account_owner",
@@ -624,8 +619,13 @@
     ],
     "sources": [
       {
-        "name": "India Post Sukanya Samriddhi Account",
-        "url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Account.aspx",
+        "name": "India Post - Sukanya Samriddhi Account Scheme, 2019 (Gazette notification, G.S.R. 914(E))",
+        "url": "https://indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf",
+        "type": "official_scheme_rules"
+      },
+      {
+        "name": "National Savings Institute - Sukanya Samriddhi Account",
+        "url": "https://www.nsiindia.gov.in/(S(4jl3hf55oocxos55wa1sq2am))/InternalPage.aspx?Id_Pk=89",
         "type": "official_scheme_details"
       }
     ]
@@ -645,7 +645,7 @@
       "Women in Rural Self-Help Groups"
     ],
     "scheme_status": "active",
-    "application_url": "https://aajeevika.gov.in/lakhpati-didi",
+    "application_url": "https://lakhpatididi.gov.in/hi/",
     "rules": [
       {
         "type": "membership",
@@ -698,9 +698,9 @@
     ],
     "sources": [
       {
-        "name": "DAY-NRLM Lakhpati Didi",
-        "url": "https://aajeevika.gov.in/lakhpati-didi",
-        "type": "official_scheme_details"
+        "name": "Lakhpati Didi portal",
+        "url": "https://lakhpatididi.gov.in/hi/",
+        "type": "official_portal"
       }
     ]
   },
@@ -719,7 +719,7 @@
       "Eligible Rural Households"
     ],
     "scheme_status": "active",
-    "application_url": "https://pmayg.nic.in/",
+    "application_url": "https://pmayg.dord.gov.in/netiayHome/home.aspx",
     "rules": [
       {
         "type": "residence",
@@ -777,7 +777,7 @@
     "sources": [
       {
         "name": "PMAY-G official portal",
-        "url": "https://pmayg.nic.in/",
+        "url": "https://pmayg.dord.gov.in/netiayHome/home.aspx",
         "type": "official_scheme_details"
       }
     ]
@@ -953,7 +953,7 @@
       "Youth and Job Seekers"
     ],
     "scheme_status": "active",
-    "application_url": "https://www.pmkvyofficial.org/",
+    "application_url": "https://www.skillindiadigital.gov.in/home",
     "rules": [
       {
         "type": "applicant",
@@ -1010,8 +1010,18 @@
     ],
     "sources": [
       {
-        "name": "PMKVY official portal",
-        "url": "https://www.pmkvyofficial.org/",
+        "name": "Skill India Digital Hub (PMKVY 4.0 registration)",
+        "url": "https://www.skillindiadigital.gov.in/home",
+        "type": "official_portal"
+      },
+      {
+        "name": "MSDE - PMKVY 4.0 guidelines and manuals",
+        "url": "https://msde.gov.in/schemes-initiatives/short-term-training/pmkvy-4.0",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "NSDC - Pradhan Mantri Kaushal Vikas Yojana",
+        "url": "https://nsdcindia.org/products/pradhan-mantri-kaushal-vikas-yojana",
         "type": "official_scheme_details"
       }
     ]
@@ -1031,7 +1041,7 @@
       "Eligible Families"
     ],
     "scheme_status": "active",
-    "application_url": "https://pmjay.gov.in/",
+    "application_url": "https://beneficiary.nha.gov.in/",
     "rules": [
       {
         "type": "family_status",
@@ -1081,9 +1091,9 @@
     ],
     "sources": [
       {
-        "name": "PM-JAY official portal",
-        "url": "https://pmjay.gov.in/",
-        "type": "official_scheme_details"
+        "name": "PM-JAY Beneficiary Portal (NHA)",
+        "url": "https://beneficiary.nha.gov.in/",
+        "type": "official_portal"
       }
     ]
   },
@@ -1412,14 +1422,9 @@
     ],
     "sources": [
       {
-        "name": "Ministry of Women and Child Development",
-        "url": "https://www.wcd.gov.in/women/pradhan-mantri-matru-vandana-yojna",
-        "type": "official_scheme_details"
-      },
-      {
-        "name": "PMMVY FAQs",
-        "url": "https://spniwcd.wcd.gov.in/pradhan-mantri-matru-vandana-yojna/faqs",
-        "type": "official_faq"
+        "name": "PMMVY official portal",
+        "url": "https://pmmvy.wcd.gov.in/",
+        "type": "official_portal"
       }
     ]
   },
@@ -1702,11 +1707,6 @@
         "name": "eJalShakti JJM Dashboard - Har Ghar Jal definition and stages",
         "url": "https://ejalshakti.gov.in/JJMReport/JJMDistrictView.aspx",
         "type": "official_scheme_details"
-      },
-      {
-        "name": "Lok Sabha reply - role of Gram Panchayat/VWSC under JJM",
-        "url": "https://eparlib.sansad.in/bitstream/123456789/2988905/1/AU1541_5MbhFQ.pdf",
-        "type": "official_parliament_reply"
       },
       {
         "name": "Jal Jeevan Mission portal",
@@ -2088,7 +2088,7 @@
       "Women Self-Help Groups"
     ],
     "scheme_status": "verification_pending",
-    "application_url": "https://aajeevika.gov.in/",
+    "application_url": "https://nrlm-mis.lokos.in/outerReportAction.do?methodName=showIndex#gsc.tab=0",
     "rules": [
       {
         "type": "residence",
@@ -2193,8 +2193,8 @@
         "type": "official_scheme_details"
       },
       {
-        "name": "DAY-NRLM official portal",
-        "url": "https://aajeevika.gov.in/",
+        "name": "DAY-NRLM MIS portal",
+        "url": "https://nrlm-mis.lokos.in/outerReportAction.do?methodName=showIndex#gsc.tab=0",
         "type": "official_portal"
       },
       {
@@ -2210,6 +2210,133 @@
       {
         "name": "Government of West Bengal - DAY-NRLM scheme page",
         "url": "https://wb.gov.in/government-schemes-details-deen-dayal-upadhyana-national-rural-livelihoods-mission.aspx",
+        "type": "official_scheme_details"
+      }
+    ]
+  },
+  {
+    "scheme_code": "APY",
+    "scheme_name": "Atal Pension Yojana",
+    "description": "Old age income security scheme for savings account holders aged 18-40 years who are not income tax payers, providing a guaranteed minimum monthly pension from age 60.",
+    "category": "Social Security",
+    "subcategory": "Pension",
+    "government_level": "Central",
+    "applicable_states": [
+      "ALL"
+    ],
+    "ministry": "Department of Financial Services",
+    "target_beneficiaries": [
+      "Bank Account Holders",
+      "Unorganised Workers"
+    ],
+    "scheme_status": "verification_pending",
+    "application_url": "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+    "rules": [
+      {
+        "type": "citizenship",
+        "operator": "equals",
+        "value": "indian_citizen",
+        "description": "APY is open to all citizens of India who fulfil the eligibility criteria."
+      },
+      {
+        "type": "age",
+        "operator": "between",
+        "value": "18_to_40_years",
+        "description": "Minimum age of joining APY is 18 years and maximum age is 40 years. A minor cannot open an APY account."
+      },
+      {
+        "type": "bank_account",
+        "operator": "required",
+        "value": "savings_bank_account",
+        "description": "Applicant must have a savings bank account or a post office savings bank account; it is mandatory for joining APY."
+      },
+      {
+        "type": "income_tax",
+        "operator": "must_not_be",
+        "value": "income_tax_payer",
+        "description": "From 1 October 2022, any Indian citizen who is or has been an income-tax payer under the Income-tax Act, 1961, as on the date of application is not eligible to open a new APY account."
+      }
+    ],
+    "benefits": [
+      {
+        "type": "pension",
+        "description": "Central Government guaranteed minimum pension of Rs 1,000, Rs 2,000, Rs 3,000, Rs 4,000 or Rs 5,000 per month after the age of 60 years until death, depending on contributions made for the chosen pension amount.",
+        "amount": null,
+        "frequency": "monthly_from_age_60"
+      },
+      {
+        "type": "pension",
+        "description": "After the subscriber's demise, the spouse receives the same pension amount until the death of the spouse; after both, the nominee receives the pension wealth accumulated till the subscriber's age of 60.",
+        "amount": null,
+        "frequency": null
+      },
+      {
+        "type": "tax_benefit",
+        "description": "Tax benefits available under NPS are also applicable to APY as per Notification No. 7/2016 dated 19 February 2016; subscribers opting for the new tax regime should refer to the provisions of the new tax regime.",
+        "amount": null,
+        "frequency": null
+      }
+    ],
+    "documents": [
+      {
+        "name": "APY Registration Form (available at bank branches and post offices)",
+        "mandatory": 1
+      },
+      {
+        "name": "Savings Bank or Post Office Savings Bank Account Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Nominee Details",
+        "mandatory": 1
+      },
+      {
+        "name": "Aadhaar Number (desirable, not mandatory; can be submitted later)",
+        "mandatory": 0
+      },
+      {
+        "name": "Mobile Number (may be provided for periodic updates)",
+        "mandatory": 0
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Approach the bank branch or post office where your savings account is held, or open a savings account in a bank or post office if you do not have one."
+      },
+      {
+        "instruction": "Fill out the APY Registration Form available at bank branches and post offices, and submit it to the corresponding bank branch or post office."
+      },
+      {
+        "instruction": "Alternatively, join online through eAPY, where your details are fetched as per Aadhaar and submitted using e-sign."
+      },
+      {
+        "instruction": "Choose the pension amount (Rs 1,000 to Rs 5,000 per month) and pay the prescribed contribution monthly, quarterly or half-yearly through auto-debit from your savings account until age 60."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Department of Financial Services - Atal Pension Yojana",
+        "url": "https://financialservices.gov.in/atal-pension-yojana-apy",
+        "type": "official_portal"
+      },
+      {
+        "name": "PFRDA - Atal Pension Yojana",
+        "url": "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+        "type": "official_portal"
+      },
+      {
+        "name": "PFRDA - APY FAQs",
+        "url": "https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana",
+        "type": "official_faq"
+      },
+      {
+        "name": "myScheme - Atal Pension Yojana",
+        "url": "https://www.myscheme.gov.in/schemes/apy",
+        "type": "official_scheme_details"
+      },
+      {
+        "name": "NPS Trust - About APY",
+        "url": "https://npstrust.org.in/about-apy",
         "type": "official_scheme_details"
       }
     ]
