@@ -63,7 +63,6 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
-  const stopTimerRef = useRef<number | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -91,10 +90,6 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
   }, []);
 
   function releaseMicrophone() {
-    if (stopTimerRef.current != null) {
-      window.clearTimeout(stopTimerRef.current);
-      stopTimerRef.current = null;
-    }
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
   }
@@ -205,10 +200,8 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
         void uploadRecording(recorded);
       };
       recorderRef.current = recorder;
-      recorder.start();
-      stopTimerRef.current = window.setTimeout(() => {
-        if (recorder.state === 'recording') recorder.stop();
-      }, 45000);
+      // One continuous take. Timeslice events only append chunks; Stop uploads them together.
+      recorder.start(1000);
       setNotice(null);
       setPhase('recording');
     } catch (error) {
@@ -352,6 +345,12 @@ export function VoiceHouseholdCapture({ states, onApply }: VoiceHouseholdCapture
         >
           {reply.source === 'gemini' ? 'Gemini reply: ' : 'Spoken confirmation: '}
           {reply.text}
+        </p>
+      )}
+
+      {recording && (
+        <p role="status" data-testid="voice-listening" className="text-xs font-medium text-[#16834B]">
+          Listening. Click Stop when you finish. Recording stays open while you pause.
         </p>
       )}
 
